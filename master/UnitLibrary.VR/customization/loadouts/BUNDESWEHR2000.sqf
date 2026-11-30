@@ -1,4 +1,4 @@
-//AUTHOR: ParaffinOil
+//AUTHOR: Kurt
 //
 //[this, "GER_CO"] call FNC_GearScript;
 //[this, "GER_2IC"] call FNC_GearScript;
