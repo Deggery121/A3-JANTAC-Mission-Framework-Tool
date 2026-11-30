@@ -12,7 +12,7 @@ class EditorData
 	};
 	class ItemIDProvider
 	{
-		nextID=472;
+		nextID=508;
 	};
 	class LayerIndexProvider
 	{
@@ -114,7 +114,7 @@ class Mission
 	};
 	class Entities
 	{
-		items=12;
+		items=13;
 		class Item0
 		{
 			dataType="Layer";
@@ -15558,6 +15558,1231 @@ class Mission
 				};
 			};
 			id=471;
+		};
+		class Item12
+		{
+			dataType="Layer";
+			name="GER_ | BUNDESWEHR2000 | HQ + 4 squads";
+			class Entities
+			{
+				items=5;
+				class Item0
+				{
+					dataType="Group";
+					side="West";
+					class Entities
+					{
+						items=4;
+						class Item0
+						{
+							dataType="Object";
+							class PositionInfo
+							{
+								position[]={6213.7192,5.001441,4750.7583};
+							};
+							side="West";
+							flags=7;
+							class Attributes
+							{
+								init="[this, ""GER_SL""] call FNC_GearScript;";
+								description="Platoon Leader@1'0";
+								isPlayable=1;
+								class Inventory
+								{
+								};
+							};
+							id=474;
+							type="B_Soldier_SL_F";
+							atlOffset=1.9073486e-06;
+							class CustomAttributes
+							{
+								class Attribute0
+								{
+									property="acre_sys_radio_edenSetup";
+									expression="_this setVariable [""acre_sys_radio_setup"", _value, true]";
+									class Value
+									{
+										class data
+										{
+											singleType="STRING";
+											value="[[""ACRE_PRC343"",[1,5]],[""ACRE_PRC152"",1],[""ACRE_PRC117F"",1]]";
+										};
+									};
+								};
+								nAttributes=1;
+							};
+						};
+						class Item1
+						{
+							dataType="Object";
+							class PositionInfo
+							{
+								position[]={6214.6392,5.001441,4748.2642};
+							};
+							side="West";
+							flags=5;
+							class Attributes
+							{
+								init="[this, ""GER_SL""] call FNC_GearScript;";
+								description="Platoon Sergeant";
+								isPlayable=1;
+								class Inventory
+								{
+								};
+							};
+							id=475;
+							type="B_Soldier_SL_F";
+							atlOffset=1.9073486e-06;
+							class CustomAttributes
+							{
+								class Attribute0
+								{
+									property="acre_sys_radio_edenSetup";
+									expression="_this setVariable [""acre_sys_radio_setup"", _value, true]";
+									class Value
+									{
+										class data
+										{
+											singleType="STRING";
+											value="[[""ACRE_PRC343"",[1,5]],[""ACRE_PRC152"",1],[""ACRE_PRC117F"",1]]";
+										};
+									};
+								};
+								nAttributes=1;
+							};
+						};
+						class Item2
+						{
+							dataType="Object";
+							class PositionInfo
+							{
+								position[]={6211.8223,5.0014391,4746.0796};
+							};
+							side="West";
+							flags=5;
+							class Attributes
+							{
+								init="[this, ""GER_MD""] call FNC_GearScript; [this, ""GREEN""] call FNC_Autocolor;";
+								description="Platoon Medic";
+								isPlayable=1;
+								class Inventory
+								{
+								};
+							};
+							id=476;
+							type="B_medic_F";
+							class CustomAttributes
+							{
+								class Attribute0
+								{
+									property="acre_sys_radio_edenSetup";
+									expression="_this setVariable [""acre_sys_radio_setup"", _value, true]";
+									class Value
+									{
+										class data
+										{
+											singleType="STRING";
+											value="[[""ACRE_PRC343"",[1,5]],[""ACRE_PRC152"",1],[""ACRE_PRC117F"",1]]";
+										};
+									};
+								};
+								nAttributes=1;
+							};
+						};
+						class Item3
+						{
+							dataType="Object";
+							class PositionInfo
+							{
+								position[]={6209.7192,5.0014429,4748.0923};
+							};
+							side="West";
+							flags=5;
+							class Attributes
+							{
+								init="[this, ""GER_MD""] call FNC_GearScript; [this, ""GREEN""] call FNC_Autocolor;";
+								description="Platoon Medic";
+								isPlayable=1;
+								class Inventory
+								{
+								};
+							};
+							id=477;
+							type="B_medic_F";
+							atlOffset=3.8146973e-06;
+							class CustomAttributes
+							{
+								class Attribute0
+								{
+									property="acre_sys_radio_edenSetup";
+									expression="_this setVariable [""acre_sys_radio_setup"", _value, true]";
+									class Value
+									{
+										class data
+										{
+											singleType="STRING";
+											value="[[""ACRE_PRC343"",[1,5]],[""ACRE_PRC152"",1],[""ACRE_PRC117F"",1]]";
+										};
+									};
+								};
+								nAttributes=1;
+							};
+						};
+					};
+					class Attributes
+					{
+					};
+					id=473;
+					atlOffset=1.9073486e-06;
+				};
+				class Item1
+				{
+					dataType="Group";
+					side="West";
+					class Entities
+					{
+						items=11;
+						class Item0
+						{
+							dataType="Object";
+							class PositionInfo
+							{
+								position[]={6206.6348,5.0014391,4761.2368};
+							};
+							side="West";
+							flags=7;
+							class Attributes
+							{
+								init="[this, ""GER_SL""] call FNC_GearScript;";
+								description="Weapons Squad Leader@1'1";
+								isPlayable=1;
+								class Inventory
+								{
+								};
+							};
+							id=479;
+							type="B_Soldier_SL_F";
+							class CustomAttributes
+							{
+								class Attribute0
+								{
+									property="acre_sys_radio_edenSetup";
+									expression="_this setVariable [""acre_sys_radio_setup"", _value, true]";
+									class Value
+									{
+										class data
+										{
+											singleType="STRING";
+											value="[[""ACRE_PRC343"",[1,1]],[""ACRE_PRC152"",1],[""ACRE_PRC117F"",1]]";
+										};
+									};
+								};
+								nAttributes=1;
+							};
+						};
+						class Item1
+						{
+							dataType="Object";
+							class PositionInfo
+							{
+								position[]={6206.2437,5.001441,4753.4722};
+							};
+							side="West";
+							flags=5;
+							class Attributes
+							{
+								init="[this, ""GER_TL""] call FNC_GearScript; [this, ""RED""] call FNC_Autocolor;";
+								description="Red Team Leader";
+								isPlayable=1;
+								class Inventory
+								{
+								};
+							};
+							id=485;
+							type="B_Soldier_TL_F";
+							atlOffset=1.9073486e-06;
+							class CustomAttributes
+							{
+								class Attribute0
+								{
+									property="acre_sys_radio_edenSetup";
+									expression="_this setVariable [""acre_sys_radio_setup"", _value, true]";
+									class Value
+									{
+										class data
+										{
+											singleType="STRING";
+											value="[[""ACRE_PRC343"",[1,1]],[""ACRE_PRC152"",1],[""ACRE_PRC117F"",1]]";
+										};
+									};
+								};
+								nAttributes=1;
+							};
+						};
+						class Item2
+						{
+							dataType="Object";
+							class PositionInfo
+							{
+								position[]={6205.3428,5.0014391,4748.5825};
+							};
+							side="West";
+							flags=5;
+							class Attributes
+							{
+								init="[this, ""GER_MG""] call FNC_GearScript; [this, ""RED""] call FNC_Autocolor;";
+								description="Red Machinegunner";
+								isPlayable=1;
+								class Inventory
+								{
+								};
+							};
+							id=486;
+							type="B_soldier_AR_F";
+							class CustomAttributes
+							{
+								class Attribute0
+								{
+									property="acre_sys_radio_edenSetup";
+									expression="_this setVariable [""acre_sys_radio_setup"", _value, true]";
+									class Value
+									{
+										class data
+										{
+											singleType="STRING";
+											value="[[""ACRE_PRC343"",[1,1]],[""ACRE_PRC152"",1],[""ACRE_PRC117F"",1]]";
+										};
+									};
+								};
+								nAttributes=1;
+							};
+						};
+						class Item3
+						{
+							dataType="Object";
+							class PositionInfo
+							{
+								position[]={6202.3276,5.001441,4746.1812};
+							};
+							side="West";
+							flags=5;
+							class Attributes
+							{
+								init="[this, ""GER_MGA""] call FNC_GearScript; [this, ""RED""] call FNC_Autocolor;";
+								description="Red Machinegunner Asst.";
+								isPlayable=1;
+								class Inventory
+								{
+								};
+							};
+							id=487;
+							type="B_Soldier_F";
+							atlOffset=1.9073486e-06;
+							class CustomAttributes
+							{
+								class Attribute0
+								{
+									property="acre_sys_radio_edenSetup";
+									expression="_this setVariable [""acre_sys_radio_setup"", _value, true]";
+									class Value
+									{
+										class data
+										{
+											singleType="STRING";
+											value="[[""ACRE_PRC343"",[1,1]],[""ACRE_PRC152"",1],[""ACRE_PRC117F"",1]]";
+										};
+									};
+								};
+								nAttributes=1;
+							};
+						};
+						class Item4
+						{
+							dataType="Object";
+							class PositionInfo
+							{
+								position[]={6204.1411,5.0014429,4743.4878};
+							};
+							side="West";
+							flags=5;
+							class Attributes
+							{
+								init="[this, ""GER_LAT""] call FNC_GearScript; [this, ""RED""] call FNC_Autocolor;";
+								description="Red Rifleman (AT)";
+								isPlayable=1;
+								class Inventory
+								{
+								};
+							};
+							id=488;
+							type="B_soldier_LAT_F";
+							atlOffset=3.8146973e-06;
+							class CustomAttributes
+							{
+								class Attribute0
+								{
+									property="acre_sys_radio_edenSetup";
+									expression="_this setVariable [""acre_sys_radio_setup"", _value, true]";
+									class Value
+									{
+										class data
+										{
+											singleType="STRING";
+											value="[[""ACRE_PRC343"",[1,1]],[""ACRE_PRC152"",1],[""ACRE_PRC117F"",1]]";
+										};
+									};
+								};
+								nAttributes=1;
+							};
+						};
+						class Item5
+						{
+							dataType="Object";
+							class PositionInfo
+							{
+								position[]={6201.5249,5.0014391,4742.1401};
+							};
+							side="West";
+							flags=5;
+							class Attributes
+							{
+								init="[this, ""GER_LAT""] call FNC_GearScript; [this, ""RED""] call FNC_Autocolor;";
+								description="Red Rifleman (AT)";
+								isPlayable=1;
+								class Inventory
+								{
+								};
+							};
+							id=489;
+							type="B_soldier_LAT_F";
+							class CustomAttributes
+							{
+								class Attribute0
+								{
+									property="acre_sys_radio_edenSetup";
+									expression="_this setVariable [""acre_sys_radio_setup"", _value, true]";
+									class Value
+									{
+										class data
+										{
+											singleType="STRING";
+											value="[[""ACRE_PRC343"",[1,1]],[""ACRE_PRC152"",1],[""ACRE_PRC117F"",1]]";
+										};
+									};
+								};
+								nAttributes=1;
+							};
+						};
+						class Item6
+						{
+							dataType="Object";
+							class PositionInfo
+							{
+								position[]={6201.5757,5.0014391,4758.23};
+							};
+							side="West";
+							flags=5;
+							class Attributes
+							{
+								init="[this, ""GER_TL""] call FNC_GearScript; [this, ""BLUE""] call FNC_Autocolor;";
+								description="Blue Team Leader";
+								isPlayable=1;
+								class Inventory
+								{
+								};
+							};
+							id=480;
+							type="B_Soldier_TL_F";
+							class CustomAttributes
+							{
+								class Attribute0
+								{
+									property="acre_sys_radio_edenSetup";
+									expression="_this setVariable [""acre_sys_radio_setup"", _value, true]";
+									class Value
+									{
+										class data
+										{
+											singleType="STRING";
+											value="[[""ACRE_PRC343"",[1,1]],[""ACRE_PRC152"",1],[""ACRE_PRC117F"",1]]";
+										};
+									};
+								};
+								nAttributes=1;
+							};
+						};
+						class Item7
+						{
+							dataType="Object";
+							class PositionInfo
+							{
+								position[]={6198.7808,5.0014391,4756.4634};
+							};
+							side="West";
+							flags=5;
+							class Attributes
+							{
+								init="[this, ""GER_MG""] call FNC_GearScript; [this, ""BLUE""] call FNC_Autocolor;";
+								description="Blue Machinegunner";
+								isPlayable=1;
+								class Inventory
+								{
+								};
+							};
+							id=481;
+							type="B_soldier_AR_F";
+							class CustomAttributes
+							{
+								class Attribute0
+								{
+									property="acre_sys_radio_edenSetup";
+									expression="_this setVariable [""acre_sys_radio_setup"", _value, true]";
+									class Value
+									{
+										class data
+										{
+											singleType="STRING";
+											value="[[""ACRE_PRC343"",[1,1]],[""ACRE_PRC152"",1],[""ACRE_PRC117F"",1]]";
+										};
+									};
+								};
+								nAttributes=1;
+							};
+						};
+						class Item8
+						{
+							dataType="Object";
+							class PositionInfo
+							{
+								position[]={6194.2388,5.0014391,4753.6748};
+							};
+							side="West";
+							flags=5;
+							class Attributes
+							{
+								init="[this, ""GER_MGA""] call FNC_GearScript; [this, ""BLUE""] call FNC_Autocolor;";
+								description="Blue Machinegunner Asst.";
+								isPlayable=1;
+								class Inventory
+								{
+								};
+							};
+							id=482;
+							type="B_Soldier_F";
+							class CustomAttributes
+							{
+								class Attribute0
+								{
+									property="acre_sys_radio_edenSetup";
+									expression="_this setVariable [""acre_sys_radio_setup"", _value, true]";
+									class Value
+									{
+										class data
+										{
+											singleType="STRING";
+											value="[[""ACRE_PRC343"",[1,1]],[""ACRE_PRC152"",1],[""ACRE_PRC117F"",1]]";
+										};
+									};
+								};
+								nAttributes=1;
+							};
+						};
+						class Item9
+						{
+							dataType="Object";
+							class PositionInfo
+							{
+								position[]={6192.2544,5.0014391,4748.9097};
+							};
+							side="West";
+							flags=5;
+							class Attributes
+							{
+								init="[this, ""GER_LAT""] call FNC_GearScript; [this, ""BLUE""] call FNC_Autocolor;";
+								description="Blue Rifleman (AT)";
+								isPlayable=1;
+								class Inventory
+								{
+								};
+							};
+							id=483;
+							type="B_soldier_LAT_F";
+							class CustomAttributes
+							{
+								class Attribute0
+								{
+									property="acre_sys_radio_edenSetup";
+									expression="_this setVariable [""acre_sys_radio_setup"", _value, true]";
+									class Value
+									{
+										class data
+										{
+											singleType="STRING";
+											value="[[""ACRE_PRC343"",[1,1]],[""ACRE_PRC152"",1],[""ACRE_PRC117F"",1]]";
+										};
+									};
+								};
+								nAttributes=1;
+							};
+						};
+						class Item10
+						{
+							dataType="Object";
+							class PositionInfo
+							{
+								position[]={6193.7544,5.001441,4745.1011};
+							};
+							side="West";
+							flags=5;
+							class Attributes
+							{
+								init="[this, ""GER_LAT""] call FNC_GearScript; [this, ""BLUE""] call FNC_Autocolor;";
+								description="Blue Rifleman (AT)";
+								isPlayable=1;
+								class Inventory
+								{
+								};
+							};
+							id=484;
+							type="B_soldier_LAT_F";
+							atlOffset=1.9073486e-06;
+							class CustomAttributes
+							{
+								class Attribute0
+								{
+									property="acre_sys_radio_edenSetup";
+									expression="_this setVariable [""acre_sys_radio_setup"", _value, true]";
+									class Value
+									{
+										class data
+										{
+											singleType="STRING";
+											value="[[""ACRE_PRC343"",[1,1]],[""ACRE_PRC152"",1],[""ACRE_PRC117F"",1]]";
+										};
+									};
+								};
+								nAttributes=1;
+							};
+						};
+					};
+					class Attributes
+					{
+					};
+					id=478;
+				};
+				class Item2
+				{
+					dataType="Group";
+					side="West";
+					class Entities
+					{
+						items=5;
+						class Item0
+						{
+							dataType="Object";
+							class PositionInfo
+							{
+								position[]={6225.8237,5.0014391,4770.3428};
+							};
+							side="West";
+							flags=7;
+							class Attributes
+							{
+								init="[this, ""GER_SL""] call FNC_GearScript;";
+								description="Engineer Squad Leader@1'2";
+								isPlayable=1;
+								class Inventory
+								{
+								};
+							};
+							id=491;
+							type="B_Soldier_SL_F";
+							class CustomAttributes
+							{
+								class Attribute0
+								{
+									property="acre_sys_radio_edenSetup";
+									expression="_this setVariable [""acre_sys_radio_setup"", _value, true]";
+									class Value
+									{
+										class data
+										{
+											singleType="STRING";
+											value="[[""ACRE_PRC343"",[1,2]],[""ACRE_PRC152"",1],[""ACRE_PRC117F"",1]]";
+										};
+									};
+								};
+								nAttributes=1;
+							};
+						};
+						class Item1
+						{
+							dataType="Object";
+							class PositionInfo
+							{
+								position[]={6226.4028,5.0014391,4764.9033};
+							};
+							side="West";
+							flags=5;
+							class Attributes
+							{
+								init="[this, ""GER_ENG""] call FNC_GearScript; [this, ""RED""] call FNC_Autocolor;";
+								description="Red Engineer";
+								isPlayable=1;
+								class Inventory
+								{
+								};
+							};
+							id=494;
+							type="B_engineer_F";
+							class CustomAttributes
+							{
+								class Attribute0
+								{
+									property="acre_sys_radio_edenSetup";
+									expression="_this setVariable [""acre_sys_radio_setup"", _value, true]";
+									class Value
+									{
+										class data
+										{
+											singleType="STRING";
+											value="[[""ACRE_PRC343"",[1,2]],[""ACRE_PRC152"",1],[""ACRE_PRC117F"",1]]";
+										};
+									};
+								};
+								nAttributes=1;
+							};
+						};
+						class Item2
+						{
+							dataType="Object";
+							class PositionInfo
+							{
+								position[]={6225.5361,5.0014391,4762.0273};
+							};
+							side="West";
+							flags=5;
+							class Attributes
+							{
+								init="[this, ""GER_ENG""] call FNC_GearScript; [this, ""RED""] call FNC_Autocolor;";
+								description="Red Engineer";
+								isPlayable=1;
+								class Inventory
+								{
+								};
+							};
+							id=495;
+							type="B_engineer_F";
+							class CustomAttributes
+							{
+								class Attribute0
+								{
+									property="acre_sys_radio_edenSetup";
+									expression="_this setVariable [""acre_sys_radio_setup"", _value, true]";
+									class Value
+									{
+										class data
+										{
+											singleType="STRING";
+											value="[[""ACRE_PRC343"",[1,2]],[""ACRE_PRC152"",1],[""ACRE_PRC117F"",1]]";
+										};
+									};
+								};
+								nAttributes=1;
+							};
+						};
+						class Item3
+						{
+							dataType="Object";
+							class PositionInfo
+							{
+								position[]={6221.707,5.001441,4767.6113};
+							};
+							side="West";
+							flags=5;
+							class Attributes
+							{
+								init="[this, ""GER_ENG""] call FNC_GearScript; [this, ""BLUE""] call FNC_Autocolor;";
+								description="Blue Engineer";
+								isPlayable=1;
+								class Inventory
+								{
+								};
+							};
+							id=492;
+							type="B_engineer_F";
+							atlOffset=1.9073486e-06;
+							class CustomAttributes
+							{
+								class Attribute0
+								{
+									property="acre_sys_radio_edenSetup";
+									expression="_this setVariable [""acre_sys_radio_setup"", _value, true]";
+									class Value
+									{
+										class data
+										{
+											singleType="STRING";
+											value="[[""ACRE_PRC343"",[1,2]],[""ACRE_PRC152"",1],[""ACRE_PRC117F"",1]]";
+										};
+									};
+								};
+								nAttributes=1;
+							};
+						};
+						class Item4
+						{
+							dataType="Object";
+							class PositionInfo
+							{
+								position[]={6220.6343,5.001441,4763.5703};
+							};
+							side="West";
+							flags=5;
+							class Attributes
+							{
+								init="[this, ""GER_ENG""] call FNC_GearScript; [this, ""BLUE""] call FNC_Autocolor;";
+								description="Blue Engineer";
+								isPlayable=1;
+								class Inventory
+								{
+								};
+							};
+							id=493;
+							type="B_engineer_F";
+							atlOffset=1.9073486e-06;
+							class CustomAttributes
+							{
+								class Attribute0
+								{
+									property="acre_sys_radio_edenSetup";
+									expression="_this setVariable [""acre_sys_radio_setup"", _value, true]";
+									class Value
+									{
+										class data
+										{
+											singleType="STRING";
+											value="[[""ACRE_PRC343"",[1,2]],[""ACRE_PRC152"",1],[""ACRE_PRC117F"",1]]";
+										};
+									};
+								};
+								nAttributes=1;
+							};
+						};
+					};
+					class Attributes
+					{
+					};
+					id=490;
+				};
+				class Item3
+				{
+					dataType="Group";
+					side="West";
+					class Entities
+					{
+						items=5;
+						class Item0
+						{
+							dataType="Object";
+							class PositionInfo
+							{
+								position[]={6250.4136,5.0014391,4772.4512};
+							};
+							side="West";
+							flags=7;
+							class Attributes
+							{
+								init="[this, ""GER_SL""] call FNC_GearScript;";
+								description="Engineer Squad Leader@1'3";
+								isPlayable=1;
+								class Inventory
+								{
+								};
+							};
+							id=497;
+							type="B_Soldier_SL_F";
+							class CustomAttributes
+							{
+								class Attribute0
+								{
+									property="acre_sys_radio_edenSetup";
+									expression="_this setVariable [""acre_sys_radio_setup"", _value, true]";
+									class Value
+									{
+										class data
+										{
+											singleType="STRING";
+											value="[[""ACRE_PRC343"",[1,3]],[""ACRE_PRC152"",1],[""ACRE_PRC117F"",1]]";
+										};
+									};
+								};
+								nAttributes=1;
+							};
+						};
+						class Item1
+						{
+							dataType="Object";
+							class PositionInfo
+							{
+								position[]={6251.6704,5.0014391,4766.9648};
+							};
+							side="West";
+							flags=5;
+							class Attributes
+							{
+								init="[this, ""GER_ENG""] call FNC_GearScript; [this, ""RED""] call FNC_Autocolor;";
+								description="Red Engineer";
+								isPlayable=1;
+								class Inventory
+								{
+								};
+							};
+							id=500;
+							type="B_engineer_F";
+							class CustomAttributes
+							{
+								class Attribute0
+								{
+									property="acre_sys_radio_edenSetup";
+									expression="_this setVariable [""acre_sys_radio_setup"", _value, true]";
+									class Value
+									{
+										class data
+										{
+											singleType="STRING";
+											value="[[""ACRE_PRC343"",[1,3]],[""ACRE_PRC152"",1],[""ACRE_PRC117F"",1]]";
+										};
+									};
+								};
+								nAttributes=1;
+							};
+						};
+						class Item2
+						{
+							dataType="Object";
+							class PositionInfo
+							{
+								position[]={6251.0757,5.0014391,4763.6143};
+							};
+							side="West";
+							flags=5;
+							class Attributes
+							{
+								init="[this, ""GER_ENG""] call FNC_GearScript; [this, ""RED""] call FNC_Autocolor;";
+								description="Red Engineer";
+								isPlayable=1;
+								class Inventory
+								{
+								};
+							};
+							id=501;
+							type="B_engineer_F";
+							class CustomAttributes
+							{
+								class Attribute0
+								{
+									property="acre_sys_radio_edenSetup";
+									expression="_this setVariable [""acre_sys_radio_setup"", _value, true]";
+									class Value
+									{
+										class data
+										{
+											singleType="STRING";
+											value="[[""ACRE_PRC343"",[1,3]],[""ACRE_PRC152"",1],[""ACRE_PRC117F"",1]]";
+										};
+									};
+								};
+								nAttributes=1;
+							};
+						};
+						class Item3
+						{
+							dataType="Object";
+							class PositionInfo
+							{
+								position[]={6247.3198,5.0014391,4766.6143};
+							};
+							side="West";
+							flags=5;
+							class Attributes
+							{
+								init="[this, ""GER_ENG""] call FNC_GearScript; [this, ""BLUE""] call FNC_Autocolor;";
+								description="Blue Engineer";
+								isPlayable=1;
+								class Inventory
+								{
+								};
+							};
+							id=498;
+							type="B_engineer_F";
+							class CustomAttributes
+							{
+								class Attribute0
+								{
+									property="acre_sys_radio_edenSetup";
+									expression="_this setVariable [""acre_sys_radio_setup"", _value, true]";
+									class Value
+									{
+										class data
+										{
+											singleType="STRING";
+											value="[[""ACRE_PRC343"",[1,3]],[""ACRE_PRC152"",1],[""ACRE_PRC117F"",1]]";
+										};
+									};
+								};
+								nAttributes=1;
+							};
+						};
+						class Item4
+						{
+							dataType="Object";
+							class PositionInfo
+							{
+								position[]={6247.0269,5.0014391,4763.8311};
+							};
+							side="West";
+							flags=5;
+							class Attributes
+							{
+								init="[this, ""GER_ENG""] call FNC_GearScript; [this, ""BLUE""] call FNC_Autocolor;";
+								description="Blue Engineer";
+								isPlayable=1;
+								class Inventory
+								{
+								};
+							};
+							id=499;
+							type="B_engineer_F";
+							class CustomAttributes
+							{
+								class Attribute0
+								{
+									property="acre_sys_radio_edenSetup";
+									expression="_this setVariable [""acre_sys_radio_setup"", _value, true]";
+									class Value
+									{
+										class data
+										{
+											singleType="STRING";
+											value="[[""ACRE_PRC343"",[1,3]],[""ACRE_PRC152"",1],[""ACRE_PRC117F"",1]]";
+										};
+									};
+								};
+								nAttributes=1;
+							};
+						};
+					};
+					class Attributes
+					{
+					};
+					id=496;
+				};
+				class Item4
+				{
+					dataType="Group";
+					side="West";
+					class Entities
+					{
+						items=5;
+						class Item0
+						{
+							dataType="Object";
+							class PositionInfo
+							{
+								position[]={6238.7593,5.0014391,4753.75};
+							};
+							side="West";
+							flags=7;
+							class Attributes
+							{
+								init="[this, ""GER_SL""] call FNC_GearScript;";
+								description="Engineer Squad Leader@1'4";
+								isPlayable=1;
+								class Inventory
+								{
+								};
+							};
+							id=503;
+							type="B_Soldier_SL_F";
+							class CustomAttributes
+							{
+								class Attribute0
+								{
+									property="acre_sys_radio_edenSetup";
+									expression="_this setVariable [""acre_sys_radio_setup"", _value, true]";
+									class Value
+									{
+										class data
+										{
+											singleType="STRING";
+											value="[[""ACRE_PRC343"",[1,4]],[""ACRE_PRC152"",1],[""ACRE_PRC117F"",1]]";
+										};
+									};
+								};
+								nAttributes=1;
+							};
+						};
+						class Item1
+						{
+							dataType="Object";
+							class PositionInfo
+							{
+								position[]={6239.3384,5.0014391,4748.311};
+							};
+							side="West";
+							flags=5;
+							class Attributes
+							{
+								init="[this, ""GER_ENG""] call FNC_GearScript; [this, ""RED""] call FNC_Autocolor;";
+								description="Red Engineer";
+								isPlayable=1;
+								class Inventory
+								{
+								};
+							};
+							id=506;
+							type="B_engineer_F";
+							class CustomAttributes
+							{
+								class Attribute0
+								{
+									property="acre_sys_radio_edenSetup";
+									expression="_this setVariable [""acre_sys_radio_setup"", _value, true]";
+									class Value
+									{
+										class data
+										{
+											singleType="STRING";
+											value="[[""ACRE_PRC343"",[1,4]],[""ACRE_PRC152"",1],[""ACRE_PRC117F"",1]]";
+										};
+									};
+								};
+								nAttributes=1;
+							};
+						};
+						class Item2
+						{
+							dataType="Object";
+							class PositionInfo
+							{
+								position[]={6238.4712,5.0014391,4745.4351};
+							};
+							side="West";
+							flags=5;
+							class Attributes
+							{
+								init="[this, ""GER_ENG""] call FNC_GearScript; [this, ""RED""] call FNC_Autocolor;";
+								description="Red Engineer";
+								isPlayable=1;
+								class Inventory
+								{
+								};
+							};
+							id=507;
+							type="B_engineer_F";
+							class CustomAttributes
+							{
+								class Attribute0
+								{
+									property="acre_sys_radio_edenSetup";
+									expression="_this setVariable [""acre_sys_radio_setup"", _value, true]";
+									class Value
+									{
+										class data
+										{
+											singleType="STRING";
+											value="[[""ACRE_PRC343"",[1,4]],[""ACRE_PRC152"",1],[""ACRE_PRC117F"",1]]";
+										};
+									};
+								};
+								nAttributes=1;
+							};
+						};
+						class Item3
+						{
+							dataType="Object";
+							class PositionInfo
+							{
+								position[]={6234.6426,5.0014391,4751.019};
+							};
+							side="West";
+							flags=5;
+							class Attributes
+							{
+								init="[this, ""GER_ENG""] call FNC_GearScript; [this, ""BLUE""] call FNC_Autocolor;";
+								description="Blue Engineer";
+								isPlayable=1;
+								class Inventory
+								{
+								};
+							};
+							id=504;
+							type="B_engineer_F";
+							class CustomAttributes
+							{
+								class Attribute0
+								{
+									property="acre_sys_radio_edenSetup";
+									expression="_this setVariable [""acre_sys_radio_setup"", _value, true]";
+									class Value
+									{
+										class data
+										{
+											singleType="STRING";
+											value="[[""ACRE_PRC343"",[1,4]],[""ACRE_PRC152"",1],[""ACRE_PRC117F"",1]]";
+										};
+									};
+								};
+								nAttributes=1;
+							};
+						};
+						class Item4
+						{
+							dataType="Object";
+							class PositionInfo
+							{
+								position[]={6233.5693,5.0014391,4746.978};
+							};
+							side="West";
+							flags=5;
+							class Attributes
+							{
+								init="[this, ""GER_ENG""] call FNC_GearScript; [this, ""BLUE""] call FNC_Autocolor;";
+								description="Blue Engineer";
+								isPlayable=1;
+								class Inventory
+								{
+								};
+							};
+							id=505;
+							type="B_engineer_F";
+							class CustomAttributes
+							{
+								class Attribute0
+								{
+									property="acre_sys_radio_edenSetup";
+									expression="_this setVariable [""acre_sys_radio_setup"", _value, true]";
+									class Value
+									{
+										class data
+										{
+											singleType="STRING";
+											value="[[""ACRE_PRC343"",[1,4]],[""ACRE_PRC152"",1],[""ACRE_PRC117F"",1]]";
+										};
+									};
+								};
+								nAttributes=1;
+							};
+						};
+					};
+					class Attributes
+					{
+					};
+					id=502;
+				};
+			};
+			id=472;
 		};
 	};
 };

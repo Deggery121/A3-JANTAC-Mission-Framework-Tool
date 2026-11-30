@@ -119,6 +119,15 @@
       ],
       "by": "Deggery",
       "description": "1991 Gulf War US \u00b7 6-color desert, PASGT, M16A2, M249, M203, M72 LAW"
+    },
+    "GER_": {
+      "name": "Modern Bundeswehr",
+      "loadout": "BUNDESWEHR2000.sqf",
+      "requiredAddons": [
+        "A3_Characters_F"
+      ],
+      "by": "ParaffinOil",
+      "description": "Modern German Army \u00b7 Flecktarn, G36/AG36, MG3, Panzerfaust 3, engineers with AT mines"
     }
   }
 }

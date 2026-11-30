@@ -27,4 +27,5 @@ switch (_type) do {
 	#include "loadouts\RUSD.sqf"
 	#include "loadouts\CHIN.sqf"
 	#include "loadouts\GULF.sqf"
+	#include "loadouts\BUNDESWEHR2000.sqf"
 };
