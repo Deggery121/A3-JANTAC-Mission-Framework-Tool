@@ -847,8 +847,8 @@ legend { font-family: var(--font-display); font-weight: 700; font-size: 17px; pa
           </div>
           <label class="check"><input type="checkbox" id="lb-medic"><span>Medic<small>Adds <code>_unit call FNC_defineMedic;</code> and the medic supplies from Shared groups. ACE medical items in the exported backpack are replaced by these.</small></span></label>
           <label class="check"><input type="checkbox" id="lb-lr"><span>Long range radio<small>Adds <code>["ACRE_PRC148", 1] call FNC_AddItem; //Long range radio</code> right after the uniform. A PRC-148 in the export is left out so it isn't doubled.</small></span></label>
-          <fieldset class="toolset"><legend>Tools</legend>
-            <p class="hint" style="margin:0 0 4px">Each ticked tool adds its own line to this role. The same item in the export is left out so it isn't doubled.</p>
+          <fieldset class="toolset"><legend>Tools and NVGs</legend>
+            <p class="hint" style="margin:0 0 4px">Each ticked item adds its own line to this role. The same item in the export is left out so it isn't doubled; ticking NVGs replaces any night vision in the export.</p>
             <div class="toolgrid" id="lb-tools"></div>
           </fieldset>
           <div class="field"><label for="lb-src">Arsenal export</label><textarea id="lb-src" rows="7" spellcheck="false" placeholder="ACE Arsenal: Export button. Virtual Arsenal: Export (Ctrl+C). Or in the debug console: copyToClipboard str getUnitLoadout player"></textarea></div>
@@ -2421,7 +2421,9 @@ legend { font-family: var(--font-display); font-weight: 700; font-size: 17px; pa
     ["MGA", "MG assistant"], ["MAT", "MAT gunner"], ["MATA", "MAT assistant"], ["RTO", "Radio operator"], ["CREW", "Crewman"], ["PIL", "Pilot"]];
   // Tools a role can carry, ticked one by one in the role form. Each becomes one FNC_AddItem line.
   const LB_TOOLS = [["ACE_EntrenchingTool", "Entrenching tool"], ["ACE_Flashlight_XL50", "Maglite XL50"], ["ACE_DefusalKit", "Defusal kit"],
-    ["ACE_wirecutter", "Wirecutter"], ["ACE_M26_Clacker", "M152 firing device"]];
+    ["ACE_wirecutter", "Wirecutter"], ["ACE_M26_Clacker", "M152 firing device"], ["CUP_NVG_PVS15_black", "NVGs (PVS-15)", true]];
+  // NVGs are a linked item: no count, and any night vision in the export's linked items is replaced.
+  const NVG_RE = /nvg|nightvision|night_vision|pvs|gpnvg|nvgoggles/i;
   $("lb-tools").innerHTML = LB_TOOLS.map(([c, l]) => '<label class="check"><input type="checkbox" data-tool="' + c + '"><span>' + l + "<small><code>" + c + "</code></small></span></label>").join("");
   const getTools = () => [...$("lb-tools").querySelectorAll("[data-tool]")].filter((x) => x.checked).map((x) => x.dataset.tool);
   const setTools = (list) => $("lb-tools").querySelectorAll("[data-tool]").forEach((x) => (x.checked = (list || []).includes(x.dataset.tool)));
@@ -2431,6 +2433,7 @@ legend { font-family: var(--font-display); font-weight: 700; font-size: 17px; pa
     if (tools.length) {
       const tl = new Set(tools.map(([c]) => c.toLowerCase())), noT = (list) => list.filter(([c]) => !tl.has(String(c).toLowerCase()));
       L = Object.assign({}, L, { contents: { uniform: noT(L.contents.uniform), vest: noT(L.contents.vest), backpack: noT(L.contents.backpack) } });
+      if (tools.some((t) => t[2])) L = Object.assign({}, L, { linked: L.linked.filter((c) => !NVG_RE.test(c)) });
     }
     if (lr) {
       const noLR = (list) => list.filter(([c]) => !/^ACRE_PRC148$/i.test(c));
@@ -2466,7 +2469,10 @@ legend { font-family: var(--font-display); font-weight: 700; font-size: 17px; pa
       const cat = k === "uniform" ? (/^ACE_/.test(c) ? "ifak" : mag ? "kit" : "items") : "kit";
       add(cat, "[" + q(c) + ", " + n + ', "' + k + '"] call FNC_AddItem;', note);
     }));
-    tools.forEach(([c, label]) => out.push({ cat: "tools", key: "[" + q(c) + ", 1] call FNC_AddItem;", text: "[" + q(c) + ", 1] call FNC_AddItem; //" + label }));
+    tools.forEach(([c, label, linked]) => {
+      const code = "[" + q(c) + (linked ? "" : ", 1") + "] call FNC_AddItem;";
+      out.push({ cat: "tools", key: code, text: code + " //" + (linked ? "NVGs" : label) });
+    });
     L.weapons.forEach((w) => {
       add("weapon", "[" + q(w.cls) + "] call FNC_AddItem;", { primary: "Primary rifle", launcher: "Launcher", handgun: "Sidearm" }[w.kind]);
       w.attach.forEach((c) => add("weapon", "[" + q(c) + "] call FNC_AddItem;"));
