@@ -72,7 +72,7 @@ is left) gets its own platoon, composition, loadout and briefing.
 **Loadout builder** tab: turns Arma's own arsenal exports (ACE Arsenal **Export**, Virtual Arsenal
 **Export**, or `copyToClipboard str getUnitLoadout player`) into a framework loadout `.sqf`, one role per
 export, in the same layout as `CHIN.sqf`: header with every init line, `#define package`, shared
-`SET_GROUP` blocks (uniform, IFAK, items; IFAK, items and medic supplies are editable) and a `case` per role. Optional: random uniform items (`FNC_AddItemRandom` lists) and a long range radio per role. Copy or download the file, then put it in
+`SET_GROUP` blocks (uniform, IFAK, items; IFAK, items and medic supplies are editable) and a `case` per role. Optional: random uniform items (`FNC_AddItemRandom` lists) a long range radio per role, and per-role tools (entrenching tool, Maglite XL50, defusal kit, wirecutter, M152 firing device), each its own `FNC_AddItem` line. Copy or download the file, then put it in
 `customization\loadouts` and add its `#include` to `gear.sqf`.
 The builder's roles also appear in the **Custom units** unit list as "My loadout", and **Make a platoon from
 this loadout** builds an HQ + 1-4 squad design from them (Eden classes picked from the role codes). A custom

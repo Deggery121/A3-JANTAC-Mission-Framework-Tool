@@ -205,6 +205,11 @@ h1 {
 .gdrop textarea { width: 100%; box-sizing: border-box; }
 .rand-box { display: flex; flex-direction: column; gap: 10px; margin: -4px 0 4px 28px; }
 .lbl-sm { font-size: 13px; font-weight: 600; }
+.toolset { border: 0; margin: 0; padding: 0; min-width: 0; }
+.toolset legend { float: left; width: 100%; font-size: 13px; font-weight: 600; padding: 0; margin: 0 0 4px; }
+.toolset legend + * { clear: both; }
+.toolgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 2px 12px; }
+.toolgrid .check { padding: 4px 0; }
 .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
 .chip { font: 500 12.5px var(--font-body); border: 1px solid var(--line); background: var(--surface); color: var(--fg); border-radius: 999px; padding: 4px 10px; cursor: pointer; }
 .chip:hover { border-color: var(--friendly); }
@@ -842,6 +847,10 @@ legend { font-family: var(--font-display); font-weight: 700; font-size: 17px; pa
           </div>
           <label class="check"><input type="checkbox" id="lb-medic"><span>Medic<small>Adds <code>_unit call FNC_defineMedic;</code> and the medic supplies from Shared groups. ACE medical items in the exported backpack are replaced by these.</small></span></label>
           <label class="check"><input type="checkbox" id="lb-lr"><span>Long range radio<small>Adds <code>["ACRE_PRC148", 1] call FNC_AddItem; //Long range radio</code> right after the uniform. A PRC-148 in the export is left out so it isn't doubled.</small></span></label>
+          <fieldset class="toolset"><legend>Tools</legend>
+            <p class="hint" style="margin:0 0 4px">Each ticked tool adds its own line to this role. The same item in the export is left out so it isn't doubled.</p>
+            <div class="toolgrid" id="lb-tools"></div>
+          </fieldset>
           <div class="field"><label for="lb-src">Arsenal export</label><textarea id="lb-src" rows="7" spellcheck="false" placeholder="ACE Arsenal: Export button. Virtual Arsenal: Export (Ctrl+C). Or in the debug console: copyToClipboard str getUnitLoadout player"></textarea></div>
           <div class="toolbar"><button type="button" class="btn" id="lb-add" style="width:auto">Add role</button><button type="button" class="tbtn" id="lb-cancel" hidden>Cancel edit</button><span class="hint" id="lb-msg" role="status"></span></div>
           </div>
@@ -2410,8 +2419,19 @@ legend { font-family: var(--font-display); font-weight: 700; font-size: 17px; pa
   const COMMON_ROLES = [["PL", "Officer"], ["SL", "Squad leader"], ["TL", "Team leader"], ["RF", "Rifleman"], ["RFG", "Rifleman (grenadier)"],
     ["AT", "Rifleman (AT)"], ["HEAVY", "Autorifleman"], ["AHEAVY", "Asst. autorifleman"], ["MD", "Medic"], ["MG", "Machinegunner"],
     ["MGA", "MG assistant"], ["MAT", "MAT gunner"], ["MATA", "MAT assistant"], ["RTO", "Radio operator"], ["CREW", "Crewman"], ["PIL", "Pilot"]];
-  function roleLines(L, medic, lr) {
+  // Tools a role can carry, ticked one by one in the role form. Each becomes one FNC_AddItem line.
+  const LB_TOOLS = [["ACE_EntrenchingTool", "Entrenching tool"], ["ACE_Flashlight_XL50", "Maglite XL50"], ["ACE_DefusalKit", "Defusal kit"],
+    ["ACE_wirecutter", "Wirecutter"], ["ACE_M26_Clacker", "M152 firing device"]];
+  $("lb-tools").innerHTML = LB_TOOLS.map(([c, l]) => '<label class="check"><input type="checkbox" data-tool="' + c + '"><span>' + l + "<small><code>" + c + "</code></small></span></label>").join("");
+  const getTools = () => [...$("lb-tools").querySelectorAll("[data-tool]")].filter((x) => x.checked).map((x) => x.dataset.tool);
+  const setTools = (list) => $("lb-tools").querySelectorAll("[data-tool]").forEach((x) => (x.checked = (list || []).includes(x.dataset.tool)));
+  function roleLines(L, medic, lr, tools) {
     const out = [];
+    tools = LB_TOOLS.filter(([c]) => (tools || []).includes(c));
+    if (tools.length) {
+      const tl = new Set(tools.map(([c]) => c.toLowerCase())), noT = (list) => list.filter(([c]) => !tl.has(String(c).toLowerCase()));
+      L = Object.assign({}, L, { contents: { uniform: noT(L.contents.uniform), vest: noT(L.contents.vest), backpack: noT(L.contents.backpack) } });
+    }
     if (lr) {
       const noLR = (list) => list.filter(([c]) => !/^ACRE_PRC148$/i.test(c));
       L = Object.assign({}, L, { contents: { uniform: noLR(L.contents.uniform), vest: noLR(L.contents.vest), backpack: noLR(L.contents.backpack) } });
@@ -2446,6 +2466,7 @@ legend { font-family: var(--font-display); font-weight: 700; font-size: 17px; pa
       const cat = k === "uniform" ? (/^ACE_/.test(c) ? "ifak" : mag ? "kit" : "items") : "kit";
       add(cat, "[" + q(c) + ", " + n + ', "' + k + '"] call FNC_AddItem;', note);
     }));
+    tools.forEach(([c, label]) => out.push({ cat: "tools", key: "[" + q(c) + ", 1] call FNC_AddItem;", text: "[" + q(c) + ", 1] call FNC_AddItem; //" + label }));
     L.weapons.forEach((w) => {
       add("weapon", "[" + q(w.cls) + "] call FNC_AddItem;", { primary: "Primary rifle", launcher: "Launcher", handgun: "Sidearm" }[w.kind]);
       w.attach.forEach((c) => add("weapon", "[" + q(c) + "] call FNC_AddItem;"));
@@ -2462,7 +2483,7 @@ legend { font-family: var(--font-display); font-weight: 700; font-size: 17px; pa
   const GROUP_OF = { dress: "uniform" };
   function genLoadoutFile() {
     const prefix = LB.prefix, CRLF = "\r\n";
-    const roles = LB.roles.map((r) => { try { return { r, lines: roleLines(parseLoadout(r.src), r.medic, r.lr) }; } catch (e) { return { r, err: e.message }; } });
+    const roles = LB.roles.map((r) => { try { return { r, lines: roleLines(parseLoadout(r.src), r.medic, r.lr, r.tools) }; } catch (e) { return { r, err: e.message }; } });
     const ok = roles.filter((x) => x.lines);
     const groups = {};
     const rq = (c) => '"' + String(c).replace(/"/g, '""') + '"';
@@ -2558,6 +2579,7 @@ legend { font-family: var(--font-display); font-weight: 700; font-size: 17px; pa
       return '<li class="' + (i === lbEdit ? "editing" : "") + '"><button type="button" class="role-tog" data-tog="' + esc(r.name) + '" aria-expanded="' + open + '">' +
         '<span class="tri" aria-hidden="true">' + (open ? "▼" : "▶") + '</span><span class="nm">' + esc(LB.prefix + r.name) + "</span></button>" +
         (r.medic ? '<span class="meta">medic</span>' : "") + (r.lr ? '<span class="meta">LR radio</span>' : "") +
+        LB_TOOLS.filter(([c]) => (r.tools || []).includes(c)).map(([, l]) => '<span class="meta">' + esc(l) + "</span>").join("") +
         '<span class="meta edited" data-edited="' + i + '"' + (typeof r.code === "string" ? "" : " hidden") + ">code edited</span>" + '<span class="meta">' + esc(info) + "</span>" +
         '<span class="acts"><button class="tbtn" type="button" data-up="' + i + '"' + (i ? "" : " disabled") + ' aria-label="Move up">↑</button>' +
         '<button class="tbtn" type="button" data-edit="' + i + '">Edit</button><button class="tbtn" type="button" data-del="' + i + '">Delete</button></span>' +
@@ -2602,7 +2624,7 @@ legend { font-family: var(--font-display); font-weight: 700; font-size: 17px; pa
     }));
     $("lb-roles").querySelectorAll("[data-edit]").forEach((b) => b.addEventListener("click", () => {
       const r = LB.roles[lbEdit = Number(b.dataset.edit)];
-      $("lb-name").value = r.name; $("lb-desc").value = r.desc || ""; $("lb-medic").checked = !!r.medic; $("lb-lr").checked = !!r.lr; $("lb-src").value = r.src;
+      $("lb-name").value = r.name; $("lb-desc").value = r.desc || ""; $("lb-medic").checked = !!r.medic; $("lb-lr").checked = !!r.lr; setTools(r.tools); $("lb-src").value = r.src;
       $("lb-msg").textContent = ""; renderLB(); $("lb-name").focus();
     }));
     $("lb-roles").querySelectorAll("[data-up]").forEach((b) => b.addEventListener("click", () => {
@@ -2649,17 +2671,17 @@ legend { font-family: var(--font-display); font-weight: 700; font-size: 17px; pa
     $("lb-defgroups").addEventListener("click", () => { LB.ifak = LB_IFAK; LB.items = LB_ITEMS; LB.medic = LB_MEDIC; $("lb-ifak").value = LB.ifak; $("lb-items").value = LB.items; $("lb-medsup").value = LB.medic; saveLB(); renderLB(); });
     $("lb-author").addEventListener("input", (e) => { LB.author = e.target.value; saveLB(); renderLB(); });
     $("lb-groups").addEventListener("change", (e) => { LB.groups = e.target.checked; saveLB(); renderLB(); });
-    const clearForm = () => { lbEdit = -1; ["lb-name", "lb-desc", "lb-src"].forEach((k) => ($(k).value = "")); $("lb-medic").checked = false; $("lb-lr").checked = false; };
+    const clearForm = () => { lbEdit = -1; ["lb-name", "lb-desc", "lb-src"].forEach((k) => ($(k).value = "")); $("lb-medic").checked = false; $("lb-lr").checked = false; setTools([]); };
     $("lb-add").addEventListener("click", () => {
       if (!lbReady()) return;
       const name = $("lb-name").value.trim().toUpperCase(), src = $("lb-src").value.trim(), msg = $("lb-msg");
       if (!/^[A-Z0-9]+$/.test(name)) { msg.textContent = "Role names are letters and numbers only, e.g. AR or MD."; return; }
       if (LB.roles.some((r, i) => r.name === name && i !== lbEdit)) { msg.textContent = name + " is already in the list."; return; }
       try { parseLoadout(src); } catch (e) { msg.textContent = "Could not read the export: " + e.message + "."; return; }
-      const role = { name, desc: $("lb-desc").value.trim(), medic: $("lb-medic").checked, lr: $("lb-lr").checked, src };
+      const role = { name, desc: $("lb-desc").value.trim(), medic: $("lb-medic").checked, lr: $("lb-lr").checked, tools: getTools(), src };
       // A changed export or option replaces code that was edited by hand.
       const old = lbEdit >= 0 ? LB.roles[lbEdit] : null;
-      const kept = old && typeof old.code === "string" && old.src === src && old.medic === role.medic && old.lr === role.lr;
+      const kept = old && typeof old.code === "string" && old.src === src && old.medic === role.medic && old.lr === role.lr && (old.tools || []).join() === role.tools.join();
       if (kept) role.code = old.code;
       if (old && old.name !== name && lbOpen.delete(old.name)) lbOpen.add(name);
       if (lbEdit >= 0) LB.roles[lbEdit] = role; else LB.roles.push(role);
