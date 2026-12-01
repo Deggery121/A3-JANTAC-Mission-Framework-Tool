@@ -15,8 +15,8 @@ Inside each tier the existing order is kept. site/template.html has the same rul
 """
 import re
 
-LEADER_ROLES = {"PL", "SL", "CO", "XO", "PSG", "RTO", "RTO1", "RTO2", "FO", "JTAC", "FAC"}
-LEADER_DESC = re.compile(r"leader|sergeant|commander|officer|\bRTO\b|radio", re.I)
+LEADER_ROLES = {"PL", "SL", "CO", "XO", "PSG", "PLTSGT", "RTO", "RTO1", "RTO2", "FO", "JTAC", "FAC"}
+LEADER_DESC = re.compile(r"leader|sergeant|\bsgt\b|commander|officer|\bRTO\b|radio", re.I)
 TL_DESC = re.compile(r"team leader|\bTL\b", re.I)
 
 

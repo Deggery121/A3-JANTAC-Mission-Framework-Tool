@@ -128,6 +128,15 @@
       ],
       "by": "Kurt",
       "description": "Modern German Army \u00b7 Flecktarn, G36/AG36, MG3, Panzerfaust 3, engineers with AT mines"
+    },
+    "USMC1968_": {
+      "name": "Vietnam USMC (1968)",
+      "loadout": "USMC1968.sqf",
+      "requiredAddons": [
+        "A3_Characters_F"
+      ],
+      "by": "ParaffinOil",
+      "description": "1968 USMC \u00b7 OG-107, M1 helmet, M16A1, M60, M79, M21, Huey crew, 105mm battery"
     }
   }
 }

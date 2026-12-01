@@ -28,4 +28,5 @@ switch (_type) do {
 	#include "loadouts\CHIN.sqf"
 	#include "loadouts\GULF.sqf"
 	#include "loadouts\BUNDESWEHR2000.sqf"
+	#include "loadouts\USMC1968.sqf"
 };

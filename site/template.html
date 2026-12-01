@@ -3095,14 +3095,14 @@ legend { font-family: var(--font-display); font-weight: 700; font-size: 17px; pa
   // Eden sorts a group's units alphabetically by class when they are placed or grouped, and the lobby lists
   // them in mission.sqm order. This rewrites the order of each JANTAC group's units in a text mission.sqm.
   // Same rule as tools/slot_order.py: leader, command, red (TL first), blue (TL first), medics, the rest.
-  const LEADER_ROLES = new Set(["PL", "SL", "CO", "XO", "PSG", "RTO", "RTO1", "RTO2", "FO", "JTAC", "FAC"]);
+  const LEADER_ROLES = new Set(["PL", "SL", "CO", "XO", "PSG", "PLTSGT", "RTO", "RTO1", "RTO2", "FO", "JTAC", "FAC"]);
   function slotTier(desc, role, color) {
     if (desc.includes("@")) return [0, 0];
     const tl = role === "TL" || /team leader|\bTL\b/i.test(desc) ? 0 : 1;
     if (color === "RED") return [2, tl];
     if (color === "BLUE") return [3, tl];
     if (color === "GREEN") return [4, 0];
-    if (LEADER_ROLES.has(role) || /leader|sergeant|commander|officer|\bRTO\b|radio/i.test(desc)) return [1, 0];
+    if (LEADER_ROLES.has(role) || /leader|sergeant|\bsgt\b|commander|officer|\bRTO\b|radio/i.test(desc)) return [1, 0];
     return [5, 0];
   }
   // A light reader for text mission.sqm: class blocks with their spans and direct value statements.
