@@ -4,7 +4,8 @@ Eden's role selection screen lists a group's units in the order they appear in m
 so every group in the master mission (and every composition) keeps this order:
 
   0  the group leader (description tagged @1'N)
-  1  other command slots without a team color (platoon sergeant, RTO, ...)
+  1  other command slots without a team color: the platoon sergeant always first,
+     right after the platoon leader, then RTO, FO, ...
   2  red team, team leader first
   3  blue team, team leader first
   4  medics (green)
@@ -17,6 +18,8 @@ import re
 
 LEADER_ROLES = {"PL", "SL", "CO", "XO", "PSG", "PLTSGT", "RTO", "RTO1", "RTO2", "FO", "JTAC", "FAC"}
 LEADER_DESC = re.compile(r"leader|sergeant|\bsgt\b|commander|officer|\bRTO\b|radio", re.I)
+SGT_ROLES = {"PSG", "PLTSGT"}
+SGT_DESC = re.compile(r"sergeant|\bsgt\b", re.I)
 TL_DESC = re.compile(r"team leader|\bTL\b", re.I)
 
 
@@ -32,8 +35,10 @@ def tier(desc, role, color):
         return (3, tl)
     if color == "GREEN":
         return (4, 0)
-    if role in LEADER_ROLES or LEADER_DESC.search(desc):
+    if role in SGT_ROLES or SGT_DESC.search(desc):
         return (1, 0)
+    if role in LEADER_ROLES or LEADER_DESC.search(desc):
+        return (1, 1)
     return (5, 0)
 
 

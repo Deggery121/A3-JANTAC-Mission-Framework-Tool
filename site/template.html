@@ -3102,7 +3102,8 @@ legend { font-family: var(--font-display); font-weight: 700; font-size: 17px; pa
     if (color === "RED") return [2, tl];
     if (color === "BLUE") return [3, tl];
     if (color === "GREEN") return [4, 0];
-    if (LEADER_ROLES.has(role) || /leader|sergeant|\bsgt\b|commander|officer|\bRTO\b|radio/i.test(desc)) return [1, 0];
+    if (role === "PSG" || role === "PLTSGT" || /sergeant|\bsgt\b/i.test(desc)) return [1, 0]; // platoon sergeant right after the PL
+    if (LEADER_ROLES.has(role) || /leader|sergeant|\bsgt\b|commander|officer|\bRTO\b|radio/i.test(desc)) return [1, 1];
     return [5, 0];
   }
   // A light reader for text mission.sqm: class blocks with their spans and direct value statements.
