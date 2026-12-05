@@ -2270,12 +2270,14 @@ legend { font-family: var(--font-display); font-weight: 700; font-size: 17px; pa
     const author = String((brief.v && brief.v.author) || "").trim();
     const out = [
       "version=54;", "class EditorData", "{", "\tmoveGridStep=1;", "\tangleGridStep=0.2617994;", "\tscaleGridStep=1;", "\tautoGroupingDist=10;", "\ttoggles=1;",
-      "\tclass ItemIDProvider", "\t{", "\t\tnextID=0;", "\t};", "\tclass MarkerIDProvider", "\t{", "\t\tnextID=0;", "\t};", "\tclass LayerIndexProvider", "\t{", "\t\tnextID=0;", "\t};", "};",
+      "\tclass ItemIDProvider", "\t{", "\t\tnextID=0;", "\t};", "\tclass MarkerIDProvider", "\t{", "\t\tnextID=0;", "\t};", "\tclass LayerIndexProvider", "\t{", "\t\tnextID=0;", "\t};",
+      // Eden will not open a scenario without a saved camera. Near the map's south-west corner, high up, looking in.
+      "\tclass Camera", "\t{", "\t\tpos[]={800,250,800};", "\t\tdir[]={0.5,-0.5,0.7071068};", "\t\tup[]={0.35355338,0.70710677,0.5};", "\t\taside[]={0.81649655,0,-0.57735026};", "\t};", "};",
       "binarizationWanted=0;", "sourceName=" + q(scenarioName() || "JANTAC_Mission") + ";", "addons[]={};", "randomSeed=" + Math.floor(Math.random() * 16777215) + ";",
       "class ScenarioData", "{", ...(author ? ["\tauthor=" + q(author) + ";"] : []), "};",
       "class CustomAttributes", "{", "\tclass Category0", "\t{", '\t\tname="Scenario";', "\t\tclass Attribute0", "\t\t{", '\t\t\tproperty="cba_settings_hash";', '\t\t\texpression="false";',
       "\t\t\tclass Value", "\t\t\t{", ...data(hash, 4), "\t\t\t};", "\t\t};", "\t\tnAttributes=1;", "\t};", "};",
-      "class Mission", "{", "\tclass Intel", "\t{", "\t\ttimeOfChanges=1800.0002;", "\t\tstartWeather=0.30000001;", "\t\tstartWind=0.1;", "\t\tstartWaves=0.1;",
+      "class Mission", "{", '\tassetType="Free";', "\tclass Intel", "\t{", "\t\ttimeOfChanges=1800.0002;", "\t\tstartWeather=0.30000001;", "\t\tstartWind=0.1;", "\t\tstartWaves=0.1;",
       "\t\tforecastWeather=0.30000001;", "\t\tforecastWind=0.1;", "\t\tforecastWaves=0.1;", "\t\tforecastLightnings=0.1;", "\t\tyear=2035;", "\t\tmonth=6;", "\t\tday=24;", "\t\thour=12;", "\t\tminute=0;",
       "\t\tstartFogDecay=0.014;", "\t\tforecastFogDecay=0.014;", "\t};", "};", ""];
     return out.join("\r\n");
