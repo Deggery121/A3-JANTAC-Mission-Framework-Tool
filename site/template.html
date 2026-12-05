@@ -354,6 +354,8 @@ legend { font-family: var(--font-display); font-weight: 700; font-size: 17px; pa
 .teamrow.off .field { opacity: .5; }
 @media (max-width: 560px) { .teamrow { grid-template-columns: 1fr 1fr; } .teamrow .check { grid-column: 1 / -1; } }
 .check.sub { margin-left: 26px; }
+#f-env.off { opacity: .6; }
+#f-time-chips .chip.on { border-color: var(--friendly); background: color-mix(in srgb, var(--friendly) 14%, var(--surface)); }
 .resetbar { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; justify-content: space-between; margin: 0 0 12px; font-size: 13px; color: var(--muted); }
 .tbtn.armed, .btn.armed { border-color: #c0392b; color: #c0392b; }
 .toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: end; }
@@ -690,6 +692,24 @@ legend { font-family: var(--font-display); font-weight: 700; font-size: 17px; pa
           <div class="field"><label for="f-name">Mission name</label><input id="f-name" placeholder="Low_Rider"></div>
           <div class="field"><label for="f-map">Map</label><select id="f-map"></select></div>
           <div class="field" id="f-other-row" hidden><label for="f-other">Map's world name <span class="aux">the part after the dot</span></label><input id="f-other" placeholder="VTF_Korsac_Winter"></div>
+        </fieldset>
+        <fieldset id="f-env">
+          <legend>New mission: time, weather, sides</legend>
+          <p class="hint" style="margin:0" id="f-env-note"></p>
+          <div class="own-grid">
+            <div class="field"><label for="f-date">Date</label><input id="f-date" type="date" min="1900-01-01" max="2099-12-31"></div>
+            <div class="field"><label for="f-time">Time of day</label><input id="f-time" type="time" step="60"></div>
+          </div>
+          <div class="chips" id="f-time-chips" role="group" aria-label="Time of day presets"></div>
+          <div class="field"><label for="f-weather">Weather</label><select id="f-weather"></select></div>
+          <div class="field"><label for="f-indep">Independent (INDFOR) is</label>
+            <select id="f-indep">
+              <option value="west">Friendly to BLUFOR, enemy to OPFOR</option>
+              <option value="east">Friendly to OPFOR, enemy to BLUFOR</option>
+              <option value="both">Friendly to both</option>
+              <option value="none">Enemy to both</option>
+            </select>
+          </div>
         </fieldset>
         <p class="hint">Arma ties a mission to its map by the part after the dot: a mission on Korsac (Winter) lives in a folder called <code>MissionName.VTF_Korsac_Winter</code>. If the world name doesn't match the map, Arma won't show the mission on that map.</p>
         <p class="hint">The prefix shows the game type and player slots, like <code>CO30_</code> or <code>TVT40_</code>. Mission names use letters, numbers, <code>_</code> and <code>-</code>. Spaces become <code>_</code>, and anything else is removed.</p>
@@ -2150,7 +2170,7 @@ legend { font-family: var(--font-display); font-weight: 700; font-size: 17px; pa
 
   // ---- mission folder ------------------------------------------------------------------------------
   // Arma matches a mission to its map by the folder's suffix: MissionName.WorldName.
-  const mf = Object.assign({ type: "CO", slots: "", slotsEdited: false, name: "", world: "", other: "", include: false, includeTouched: false, sqm: true }, load("jantac-folder") || {});
+  const mf = Object.assign({ type: "CO", slots: "", slotsEdited: false, name: "", world: "", other: "", include: false, includeTouched: false, sqm: true, date: "2035-06-24", time: "12:00", weather: "clear", indep: "west" }, load("jantac-folder") || {});
   if (!["CO", "TVT", ""].includes(mf.type)) mf.type = "CO";
   const saveMf = () => store("jantac-folder", mf);
 
@@ -2247,6 +2267,35 @@ legend { font-family: var(--font-display); font-weight: 700; font-size: 17px; pa
     });
     return out;
   }
+  // Weather presets: overcast, rain, fog, wind, lightning. Start and forecast are the same so it holds.
+  const WEATHER = [
+    { id: "clear", name: "Clear", o: 0.1, r: 0, f: 0, w: 0.1, l: 0 },
+    { id: "fair", name: "Fair (a few clouds)", o: 0.3, r: 0, f: 0, w: 0.1, l: 0.1 },
+    { id: "cloudy", name: "Cloudy", o: 0.55, r: 0, f: 0, w: 0.25, l: 0.1 },
+    { id: "overcast", name: "Overcast", o: 0.75, r: 0, f: 0.05, w: 0.3, l: 0.1 },
+    { id: "rain", name: "Rain", o: 0.85, r: 0.6, f: 0.1, w: 0.4, l: 0.2 },
+    { id: "storm", name: "Stormy", o: 1, r: 1, f: 0.1, w: 0.8, l: 1 },
+    { id: "fog", name: "Foggy", o: 0.6, r: 0, f: 0.5, w: 0.05, l: 0 },
+  ];
+  const TIME_PRESETS = [["Dawn", "05:30"], ["Morning", "08:00"], ["Noon", "12:00"], ["Afternoon", "15:30"], ["Dusk", "19:30"], ["Night", "23:00"]];
+  function intelLines() {
+    const W = WEATHER.find((x) => x.id === mf.weather) || WEATHER[0];
+    const d = /^(\d{4})-(\d{2})-(\d{2})$/.exec(mf.date || "") || [0, "2035", "06", "24"];
+    const t = /^(\d{1,2}):(\d{2})/.exec(mf.time || "") || [0, "12", "00"];
+    const rel = { west: [1, 0], east: [0, 1], both: [1, 1], none: [0, 0] }[mf.indep] || [1, 0];
+    const n = (x) => String(x);
+    return [
+      "\t\tresistanceWest=" + rel[0] + ";", "\t\tresistanceEast=" + rel[1] + ";", "\t\ttimeOfChanges=1800.0002;",
+      "\t\tstartWeather=" + n(W.o) + ";", "\t\tstartWind=" + n(W.w) + ";", "\t\tstartWaves=" + n(Math.min(1, W.w)) + ";", "\t\tstartRain=" + n(W.r) + ";",
+      "\t\tstartFog=" + n(W.f) + ";", "\t\tstartLightnings=" + n(W.l) + ";",
+      "\t\tforecastWeather=" + n(W.o) + ";", "\t\tforecastWind=" + n(W.w) + ";", "\t\tforecastWaves=" + n(Math.min(1, W.w)) + ";", "\t\tforecastRain=" + n(W.r) + ";",
+      "\t\tforecastFog=" + n(W.f) + ";", "\t\tforecastLightnings=" + n(W.l) + ";",
+      "\t\trainForced=1;", "\t\tlightningsForced=1;", "\t\twavesForced=1;", "\t\twindForced=1;",
+      "\t\tyear=" + Number(d[1]) + ";", "\t\tmonth=" + Number(d[2]) + ";", "\t\tday=" + Number(d[3]) + ";",
+      "\t\thour=" + Number(t[1]) + ";", "\t\tminute=" + Number(t[2]) + ";",
+      "\t\tstartFogDecay=0.014;", "\t\tforecastFogDecay=0.014;",
+    ];
+  }
   function genMissionSqm() {
     const T = (n) => "\t".repeat(n), q = (x) => '"' + String(x).replace(/"/g, '""') + '"';
     const data = (v, n) => {
@@ -2277,9 +2326,7 @@ legend { font-family: var(--font-display); font-weight: 700; font-size: 17px; pa
       "class ScenarioData", "{", ...(author ? ["\tauthor=" + q(author) + ";"] : []), "};",
       "class CustomAttributes", "{", "\tclass Category0", "\t{", '\t\tname="Scenario";', "\t\tclass Attribute0", "\t\t{", '\t\t\tproperty="cba_settings_hash";', '\t\t\texpression="false";',
       "\t\t\tclass Value", "\t\t\t{", ...data(hash, 4), "\t\t\t};", "\t\t};", "\t\tnAttributes=1;", "\t};", "};",
-      "class Mission", "{", '\tassetType="Free";', "\tclass Intel", "\t{", "\t\ttimeOfChanges=1800.0002;", "\t\tstartWeather=0.30000001;", "\t\tstartWind=0.1;", "\t\tstartWaves=0.1;",
-      "\t\tforecastWeather=0.30000001;", "\t\tforecastWind=0.1;", "\t\tforecastWaves=0.1;", "\t\tforecastLightnings=0.1;", "\t\tyear=2035;", "\t\tmonth=6;", "\t\tday=24;", "\t\thour=12;", "\t\tminute=0;",
-      "\t\tstartFogDecay=0.014;", "\t\tforecastFogDecay=0.014;", "\t};", "};", ""];
+      "class Mission", "{", '\tassetType="Free";', "\tclass Intel", "\t{", ...intelLines(), "\t};", "};", ""];
     return out.join("\r\n");
   }
   window.__jantacMissionSqm = { gen: genMissionSqm, list: missionSettingsList }; // exposed for testing
@@ -2301,12 +2348,22 @@ legend { font-family: var(--font-display); font-weight: 700; font-size: 17px; pa
     $("mf-inc").checked = mf.include;
     $("msqm-row").hidden = !mf.include;
     $("msqm-inc").checked = mf.sqm !== false;
+    $("f-env-note").textContent = sqmOn() ? "These go into the mission.sqm of the new mission, and can be changed later in Eden (Attributes > Environment / General)."
+      : "Used only when the mission comes with a mission.sqm: tick “Put it in a mission folder” and “Include mission.sqm” on the Units tab.";
+    $("f-env").classList.toggle("off", !sqmOn());
+    $("f-date").value = mf.date; $("f-time").value = mf.time; $("f-weather").value = mf.weather; $("f-indep").value = mf.indep;
+    $("f-time-chips").querySelectorAll("button").forEach((b) => b.classList.toggle("on", b.dataset.t === mf.time));
     $("mf-note").innerHTML = !iss.length
       ? "Files go in <b>" + esc(folderName()) + "</b> (" + esc(mapLabel(worldNow())) + '). <a href="#mission-folder">Change</a>'
       : 'Name the mission and pick a map in <a href="#mission-folder">Mission folder</a>.';
   }
 
   function bindFolder() {
+    $("f-weather").innerHTML = WEATHER.map((w) => '<option value="' + w.id + '">' + esc(w.name) + "</option>").join("");
+    $("f-time-chips").innerHTML = TIME_PRESETS.map(([l, t]) => '<button type="button" class="chip" data-t="' + t + '">' + l + " <small>" + t + "</small></button>").join("");
+    $("f-time-chips").addEventListener("click", (e) => { const b = e.target.closest("[data-t]"); if (!b) return; mf.time = b.dataset.t; saveMf(); updateFolder(); });
+    [["f-date", "date"], ["f-time", "time"], ["f-weather", "weather"], ["f-indep", "indep"]].forEach(([id, k]) =>
+      $(id).addEventListener("change", (e) => { if (e.target.value) mf[k] = e.target.value; saveMf(); updateFolder(); }));
     $("f-map").innerHTML = '<option value="">Choose a map…</option>' +
       MAPS.map((m) => '<option value="' + esc(m.world) + '">' + esc(m.name) + " — " + esc(m.world) + "</option>").join("") +
       '<option value="__other">Other map…</option>';

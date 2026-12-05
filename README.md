@@ -87,7 +87,9 @@ MISSION → IMPORT). To update them, export from that tab in Eden and replace `a
 JANFU_Tactical_Training_2026, cardiac arrest time 3 minutes and forced). When a new mission is made with
 **Put it in a mission folder**, the option **Include mission.sqm with the JANTAC addon settings** (on by
 default) adds an empty, unbinarized `mission.sqm` with these settings already set; open it in Eden with
-Scenario → Open. "Get the framework" on its own, with or without addons, never adds a `mission.sqm`, and
+Scenario → Open. The Mission folder tab sets that mission's date, time of day (with presets from dawn to night),
+weather (Clear, Fair, Cloudy, Overcast, Rain, Stormy, Foggy) and whether Independent is friendly to BLUFOR, OPFOR, both or
+neither. "Get the framework" on its own, with or without addons, never adds a `mission.sqm`, and
 an existing `mission.sqm` is never replaced. **Copy mission settings** on the Addon settings tab copies
 the same list.
 
