@@ -253,6 +253,38 @@ details.howto code { font: 12.5px var(--font-mono); background: var(--sunken); p
   font-family: var(--font-display); font-weight: 500; font-size: 16px; letter-spacing: 0.02em;
   padding: 8px 14px; color: var(--muted); text-decoration: none; border-bottom: 3px solid transparent; margin-bottom: -1px;
 }
+.tabs .step i { font-style: normal; font: 600 11px/1 var(--font-body); display: inline-flex; align-items: center; justify-content: center; width: 18px; height: 18px; border-radius: 50%; border: 1px solid currentColor; margin-right: 6px; vertical-align: middle; position: relative; top: -1px; }
+.tabs .step.done i { background: var(--friendly); border-color: var(--friendly); color: transparent; }
+.tabs .step.done i::after { content: "✓"; color: #fff; position: absolute; inset: 0; display: grid; place-items: center; font-size: 11px; }
+.tabsep { flex: 1 0 12px; }
+.tabs .tool { font-size: 13.5px; }
+.sect { font-family: var(--font-display); font-size: 20px; margin: 8px 0 12px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
+.sect small { font: 400 13px var(--font-body); color: var(--muted); }
+#view-fwsettings, #view-env { margin-top: 36px; padding-top: 20px; border-top: 1px solid var(--line); }
+.nextbar { display: flex; justify-content: flex-end; margin: 24px 0 8px; }
+.nextbar .btn { width: auto; text-decoration: none; padding-inline: 22px; }
+.nextbar .btn::after { content: " →"; }
+.manifest .nextbar { margin: 0; }
+.manifest .nextbar .btn { width: 100%; text-align: center; }
+.unitmode { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; padding: 3px; margin: 0 0 16px; background: var(--surface); }
+.unitmode a { padding: 6px 16px; border-radius: 999px; color: var(--muted); text-decoration: none; font-size: 14px; }
+.unitmode a[aria-current="page"] { background: var(--friendly); color: #fff; }
+.modebar { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin-bottom: 20px; }
+.modebtn { text-align: left; font: inherit; color: var(--fg); background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 14px; cursor: pointer; display: grid; gap: 2px; }
+.modebtn small { color: var(--muted); font-size: 13px; }
+.modebtn[aria-pressed="true"] { border-color: var(--friendly); box-shadow: inset 0 0 0 1px var(--friendly); }
+.buildpanel { position: static; margin-top: 20px; }
+.starts { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin: 4px 0 24px; }
+.startcard { display: flex; flex-direction: column; gap: 8px; padding: 18px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); color: var(--fg); text-decoration: none; }
+.startcard b { font-family: var(--font-display); font-size: 19px; }
+.startcard span { color: var(--muted); font-size: 14.5px; flex: 1; }
+.startcard em { font-style: normal; color: var(--friendly); font-weight: 600; }
+.startcard em::after { content: " →"; }
+.startcard:hover, .startcard:focus-visible { border-color: var(--friendly); }
+.startcard.alt b { font-weight: 600; }
+.stepsum { margin: 0 0 12px; padding-left: 22px; display: grid; gap: 6px; max-width: 760px; }
+.toolspage { max-width: 760px; }
+.tools.card { border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); padding: 16px; border-top: 1px solid var(--line); }
 .tabs a[aria-current="page"] { color: var(--fg); border-bottom-color: var(--friendly); }
 .tabs a:focus-visible { outline: 2px solid var(--friendly); outline-offset: 2px; }
 
@@ -354,7 +386,7 @@ legend { font-family: var(--font-display); font-weight: 700; font-size: 17px; pa
 .teamrow.off .field { opacity: .5; }
 @media (max-width: 560px) { .teamrow { grid-template-columns: 1fr 1fr; } .teamrow .check { grid-column: 1 / -1; } }
 .check.sub { margin-left: 26px; }
-#f-env.off { opacity: .6; }
+#f-env.off, #view-env.muted { opacity: .6; }
 #f-time-chips .chip.on { border-color: var(--friendly); background: color-mix(in srgb, var(--friendly) 14%, var(--surface)); }
 .resetbar { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; justify-content: space-between; margin: 0 0 12px; font-size: 13px; color: var(--muted); }
 .tbtn.armed, .btn.armed { border-color: #c0392b; color: #c0392b; }
@@ -430,18 +462,20 @@ legend { font-family: var(--font-display); font-weight: 700; font-size: 17px; pa
     <div class="build" id="build"></div>
   </header>
 
-  <nav class="tabs" aria-label="Views">
-    <a href="#units" id="tab-units">Units</a>
-    <a href="#custom-units" id="tab-custom">Custom units</a>
-    <a href="#loadout-builder" id="tab-builder">Loadout builder</a>
-    <a href="#briefing" id="tab-briefing">Briefing</a>
-    <a href="#mission-settings" id="tab-settings">Mission settings</a>
-    <a href="#framework-settings" id="tab-fwsettings">Framework settings</a>
-    <a href="#mission-folder" id="tab-folder">Mission folder</a>
-    <a href="#addon-settings" id="tab-addons">Addon settings</a>
+  <nav class="tabs" aria-label="Steps">
+    <a href="#start" id="tab-start">Start</a>
+    <a href="#units" id="tab-units" class="step"><i>1</i>Units</a>
+    <a href="#briefing" id="tab-briefing" class="step"><i>2</i>Briefing</a>
+    <a href="#settings" id="tab-settings" class="step"><i>3</i>Settings</a>
+    <a href="#build" id="tab-build" class="step"><i>4</i>Build</a>
+    <span class="tabsep" aria-hidden="true"></span>
+    <a href="#loadout-builder" id="tab-builder" class="tool">Loadout builder</a>
+    <a href="#addon-settings" id="tab-addons" class="tool">Addon settings</a>
+    <a href="#tools" id="tab-tools" class="tool">Compositions &amp; slot order</a>
   </nav>
 
-  <div id="view-units">
+  <div id="view-units" hidden>
+  <div class="unitmode" role="group" aria-label="Units"><a href="#units" data-um="units">Library platoon</a><a href="#custom-units" data-um="custom">Build your own</a></div>
   <div class="board">
     <section aria-labelledby="pk-h">
       <p class="eyebrow" id="pk-h">Units for this mission</p>
@@ -462,109 +496,23 @@ legend { font-family: var(--font-display); font-weight: 700; font-size: 17px; pa
 
     <aside class="manifest" aria-labelledby="m-h">
       <div>
-        <p class="eyebrow" id="m-h">Mission manifest</p>
+        <p class="eyebrow" id="m-h">Your units</p>
         <h2 class="m-title" id="m-title"></h2>
       </div>
       <dl class="facts" id="facts"></dl>
       <label class="check" id="sys-row"><input type="checkbox" id="sys" checked><span>Include JANTAC SYSTEM<small>Headless client, respawn logic and ACE headless module</small></span></label>
-      <label class="check" id="fw-row"><input type="checkbox" id="fw-inc"><span>Get the framework<small id="fw-note"></small></span></label>
-      <div class="fwpick" id="fw-pick" hidden><label for="fw-var">Framework</label><select id="fw-var"></select></div>
-      <ul class="fwlist" id="fw-list" hidden></ul>
-      <label class="check"><input type="checkbox" id="brief-inc"><span>Include briefing.sqf<small>Replaces the mission's customization\briefing.sqf. <a href="#briefing">Write the briefing</a></small></span></label>
-      <label class="check"><input type="checkbox" id="set-inc"><span>Include missionSettings.hpp<small>Replaces the mission's customization\missionSettings.hpp. <a href="#mission-settings">Edit settings</a></small></span></label>
-      <label class="check"><input type="checkbox" id="fset-inc"><span>Include settings.sqf<small>Replaces the mission's customization\settings.sqf (teams, time limit, view distance, respawn tickets). <a href="#framework-settings">Edit settings</a></small></span></label>
-      <label class="check"><input type="checkbox" id="mf-inc"><span>Put it in a mission folder<small id="mf-note"></small></span></label>
-      <label class="check sub" id="msqm-row" hidden><input type="checkbox" id="msqm-inc"><span>Include mission.sqm with the JANTAC addon settings<small>A new, empty Eden mission with the CBA addon settings already set (<a href="#addon-settings">see them</a>). Open it in Eden with Scenario &gt; Open. An existing mission.sqm is never replaced.</small></span></label>
-      <div class="actions">
-        <button class="btn" id="zip" type="button">Download zip</button>
-        <button class="btn secondary" id="inst-comp" type="button" hidden>Install compositions… (Not Required)</button>
-        <button class="btn secondary" id="inst-new" type="button" hidden>Create mission folder…</button>
-        <button class="btn secondary" id="inst-miss" type="button" hidden>Add to a mission…</button>
-        <p class="hint" id="fs-hint"></p>
-      </div>
       <div id="incl-box">
         <p class="eyebrow" style="margin-bottom:6px" id="incl-h">gear.sqf line</p>
         <div class="code-row"><pre class="code" id="incl"></pre><button class="copy" id="copy" type="button">Copy</button></div>
       </div>
-      <div class="tools">
-        <p class="eyebrow">All compositions</p>
-        <p class="hint" style="margin:0" id="all-note"></p>
-        <div class="row">
-          <button class="btn secondary" id="inst-all" type="button" hidden>Install all compositions…</button>
-          <button class="btn secondary" id="zip-all" type="button">Download all compositions</button>
-        </div>
-        <p class="eyebrow">Slot order</p>
-        <p class="hint" style="margin:0">Eden sorts the units in a group alphabetically when you place them, and the lobby shows that order. This puts every JANTAC group in a mission back in the standard order: leader, command, red team, blue team, medics, then the rest. Do it after your last save in Eden. Save the scenario with <i>Binarize the scenario file</i> unticked.</p>
-        <div class="row">
-          <button class="btn secondary" id="so-dir" type="button" hidden>Fix slot order in a mission…</button>
-          <label class="btn secondary filebtn" id="so-file-btn">Fix a mission.sqm file<input type="file" id="so-file" accept=".sqm"></label>
-        </div>
-      </div>
-      <ul class="log" id="log" aria-live="polite"></ul>
+      <div class="nextbar"><a class="btn" href="#briefing">Next: Briefing</a></div>
     </aside>
   </div>
 
-  <details class="howto">
-    <summary>How this works</summary>
-    <p>This page sets up the player side of a JANTAC (Olsen-based) mission: the playable units with their gear, the briefing and the mission settings. It doesn't make objectives. Everything runs in your browser. Nothing you type is uploaded, and your drafts are kept in this browser until you clear them.</p>
-
-    <h3>1. Pick your units (Units tab)</h3>
-    <ul>
-      <li><b>BLUFOR, OPFOR and INDFOR</b> list the ready-made platoon packages for each side. Pick one and choose how many squads go under 1'0. Every slot already has its gear script, team color, lobby name and ACRE radio channel.</li>
-      <li><b>Custom options</b> has two more choices. Every <b>custom platoon</b> you've saved in the Custom units tab is listed there, with Edit and Delete. <b>My mission already has units</b> is for missions that already have their loadout and units placed: you get only the briefing and mission settings.</li>
-      <li>Click a selected card again to unselect it.</li>
-    </ul>
-
-    <h3>2. Build your own platoon (Custom units tab, optional)</h3>
-    <ul>
-      <li>Use <b>New design</b> to start empty or from a package, and choose a side. Pick a group on the right and click units on the left to add them. You can reorder, rename, set red or blue teams, duplicate squads and add squads.</li>
-      <li>Press <b>Save</b> to keep the design. Saved designs are listed at the top of the tab and under Custom options on the Units tab, where you can edit or delete them. They're kept in this browser.</li>
-      <li>The first slot in each group is its leader. Medics are always green, and SL and PL roles stay on the default team.</li>
-      <li>You can mix units from different packages of the same side. Each unit keeps its own gear script, and every loadout the design uses is added.</li>
-      <li>Press <b>Save and use this design</b> to save it and select it for the mission.</li>
-    </ul>
-
-    <h3>3. Write the briefing (Briefing tab, optional)</h3>
-    <p>First choose <b>COOP</b> or <b>TVT</b>. COOP is one briefing for your side. TVT gives each team its own briefing: pick team 2's side, then switch between <b>Team 1</b> and <b>Team 2</b> to write each one. The mission title, mission notes and CO-only tab are shared. Picking one also sets the COOP/TVT prefix in the Mission folder tab, and the other way round.</p>
-    <p>Fill in the sections you need and leave the rest empty. Empty sections are left out. Friendly composition and the radio list fill in from your units. The CO-only tab is shown only to the platoon commander's unit. The preview shows the exact <code>briefing.sqf</code> you'll get.</p>
-
-    <h3>4. Set the mission settings (Mission settings tab, optional)</h3>
-    <p>Loading screen name and messages, an optional loading image, game type and player limits. <code>maxPlayers</code> fills in from your units: player slots plus the headless client.</p>
-
-    <h3>5. Name the mission folder (Mission folder tab, optional)</h3>
-    <p>Pick COOP or TVT and the player slots for the prefix (the slots fill in from your units), type a mission name and pick the map. Arma needs the folder to end in the map's world name, for example <code>MyMission.VTF_Korsac_Winter</code> for Korsac (Winter); the page builds that for you. Tick <b>Put it in a mission folder</b> and the download puts everything inside that folder, and <b>Create mission folder…</b> (Chrome or Edge) makes it in your profile's missions folder. While it's ticked, <b>Add to a mission…</b> is turned off.</p>
-
-    <h3>TVT: Team 2 and playing a platoon as another side</h3>
-    <p>Open a package and use <b>Play as</b> to place it as BLUFOR, OPFOR or INDFOR. The gear and roles stay the same; the units become that side's classes, so faces and voices follow the new side. For a TVT mission, tick <b>Add a Team 2 (TVT)</b> under the list: pick the other platoon, its side and squad count. Both compositions and both loadouts go into the mission, maxPlayers counts both teams, and the briefing switches to TVT with Team 2's side, composition and radios filled in. If either side is INDFOR, set who INDFOR is enemy to in Eden (Attributes &gt; General); INSTALL.txt reminds you.</p>
-    <p>For a 3-way TVT, tick <b>Add a Team 3</b> inside the Team 2 box. Team 3 is always the side neither team 1 nor team 2 is on, so BLUFOR, OPFOR and INDFOR all play. The briefing gets a third team to write (a Team 3 button appears next to Team 1 and Team 2), and INDFOR has to be set enemy to both other sides in Eden.</p>
-    <h3>6. Take it to your mission (manifest on the Units tab)</h3>
-    <ul>
-      <li><b>Get the framework</b> adds the whole JANTAC framework (pick the version with modules or without when there's more than one), so you get a complete mission folder without copying the framework yourself. The framework needs four files the page makes for you: <code>gear.sqf</code> and a loadout (from your units), <code>briefing.sqf</code> (Briefing tab) and <code>missionSettings.hpp</code> (Mission settings tab). While it's ticked, the briefing and mission settings are always included, and the download stays off until the Units, Briefing and Mission settings tabs are filled in; the list under the checkbox shows what's left.</li>
-      <li>Tick <b>Include briefing.sqf</b> and <b>Include missionSettings.hpp</b> to add them. They tick themselves once you start editing.</li>
-      <li><b>Download zip</b> works in any browser. It holds the compositions, the loadout files, a <code>gear.sqf</code>, your briefing and settings, and an <code>INSTALL.txt</code>.</li>
-      <li><b>Add to a mission…</b> (Chrome or Edge, on the GitHub page) writes into a mission folder you pick. It copies the loadouts, adds their lines to <code>gear.sqf</code> without touching your other lines, and replaces the briefing and settings. Any file it replaces is kept with <code>.bak</code> added to its name.</li>
-      <li><b>Install compositions…</b> (not required) copies the compositions straight into your profile's compositions folder. You can copy them from the zip instead.</li>
-    </ul>
-
-    <h3>7. Place the units in Eden</h3>
-    <p>Open Compositions → JANTAC Mission Framework and place your package or custom platoon. Squad 1'N is on PRC-343 channel N and 1'0 is on the channel after the last squad. Then set the mission up as usual.</p>
-  </details>
-
-  <details class="howto">
-    <summary>Installing by hand</summary>
-    <ol>
-      <li>Unzip the download.</li>
-      <li>Copy the folders inside <code>compositions</code> to your Arma profile's compositions folder: <code>Documents\Arma 3 - Other Profiles\&lt;profile&gt;\compositions</code> (or <code>Documents\Arma 3\compositions</code>). If your Documents folder lives in OneDrive, look under <code>OneDrive\Documents</code>.</li>
-      <li>Copy the loadout files to your mission's <code>customization\loadouts</code> folder and add their gear.sqf lines inside <code>switch (_type) do { … }</code>. A ready-made <code>gear.sqf</code> is in the zip if your mission has no custom lines.</li>
-      <li>In Eden, open Compositions → JANTAC Mission Framework and place your units.</li>
-      <li>If you wrote a briefing, copy <code>customization\briefing.sqf</code> over your mission's.</li>
-      <li>If you ticked <b>Get the framework</b>, the mission folder in the zip is already complete: copy it into your profile's <code>missions</code> folder.</li>
-      <li>Copy <code>customization\missionSettings.hpp</code> over your mission's, or set <code>maxPlayers</code> in yours to the number shown in the manifest (it counts the headless client).</li>
-    </ol>
-  </details>
   </div>
 
   <div id="view-custom" hidden>
+  <div class="unitmode" role="group" aria-label="Units"><a href="#units" data-um="units">Library platoon</a><a href="#custom-units" data-um="custom">Build your own</a></div>
     <div class="designer">
       <aside class="palette" aria-labelledby="pal-h">
         <p class="eyebrow" id="pal-h" style="margin:0">Available units</p>
@@ -598,6 +546,54 @@ legend { font-family: var(--font-display); font-weight: 700; font-size: 17px; pa
         </div>
       </section>
     </div>
+    <div class="nextbar"><a class="btn" href="#briefing">Next: Briefing</a></div>
+  </div>
+
+  <div id="view-tools" hidden>
+    <div class="toolspage">
+      <div class="tools card">
+        <p class="eyebrow">All compositions</p>
+        <p class="hint" style="margin:0" id="all-note"></p>
+        <div class="row">
+          <button class="btn secondary" id="inst-all" type="button" hidden>Install all compositions…</button>
+          <button class="btn secondary" id="zip-all" type="button">Download all compositions</button>
+        </div>
+        <p class="eyebrow">Slot order</p>
+        <p class="hint" style="margin:0">Eden sorts the units in a group alphabetically when you place them, and the lobby shows that order. This puts every JANTAC group in a mission back in the standard order: leader, command, red team, blue team, medics, then the rest. Do it after your last save in Eden. Save the scenario with <i>Binarize the scenario file</i> unticked.</p>
+        <div class="row">
+          <button class="btn secondary" id="so-dir" type="button" hidden>Fix slot order in a mission…</button>
+          <label class="btn secondary filebtn" id="so-file-btn">Fix a mission.sqm file<input type="file" id="so-file" accept=".sqm"></label>
+        </div>
+      </div>
+      <ul class="log" id="log-tools" aria-live="polite"></ul>
+    </div>
+  </div>
+
+  <div id="view-start" hidden>
+    <div class="starts">
+      <a class="startcard" href="#units" data-mode="new"><b>Make a new mission</b><span>Pick units, write the briefing and settings, and get a complete mission folder: framework, loadouts and a mission.sqm with the JANTAC addon settings.</span><em>Start</em></a>
+      <a class="startcard" href="#units" data-mode="update"><b>Update a mission I have</b><span>Add units and loadouts, or a new briefing or settings, to a mission you already made. Only what you fill in is written.</span><em>Start</em></a>
+      <a class="startcard alt" href="#tools"><b>Tools</b><span>Install every composition, fix the lobby slot order of a mission, turn arsenal exports into loadouts, copy the addon settings.</span><em>Open</em></a>
+    </div>
+    <ol class="stepsum">
+      <li><b>Units.</b> A ready-made platoon from the library, or build your own from any package's roles. Add a Team 2 or Team 3 for TVT.</li>
+      <li><b>Briefing.</b> COOP or TVT. Empty sections are left out; your units fill in the friendly forces and radios.</li>
+      <li><b>Settings.</b> Mission name and loading screen, team names, time limit, respawn tickets, view distance, and for a new mission the date, time, weather and side relations.</li>
+      <li><b>Build.</b> Name the folder and pick the map, then download a zip or write straight into a folder (Chrome or Edge). Then place the compositions in Eden.</li>
+    </ol>
+    <p class="hint">Everything you enter is saved in this browser between visits. Each step has its own reset button.</p>
+  <details class="howto">
+    <summary>Installing by hand</summary>
+    <ol>
+      <li>Unzip the download.</li>
+      <li>Copy the folders inside <code>compositions</code> to your Arma profile's compositions folder: <code>Documents\Arma 3 - Other Profiles\&lt;profile&gt;\compositions</code> (or <code>Documents\Arma 3\compositions</code>). If your Documents folder lives in OneDrive, look under <code>OneDrive\Documents</code>.</li>
+      <li>Copy the loadout files to your mission's <code>customization\loadouts</code> folder and add their gear.sqf lines inside <code>switch (_type) do { … }</code>. A ready-made <code>gear.sqf</code> is in the zip if your mission has no custom lines.</li>
+      <li>In Eden, open Compositions → JANTAC Mission Framework and place your units.</li>
+      <li>If you wrote a briefing, copy <code>customization\briefing.sqf</code> over your mission's.</li>
+      <li>If you ticked <b>Get the framework</b>, the mission folder in the zip is already complete: copy it into your profile's <code>missions</code> folder.</li>
+      <li>Copy <code>customization\missionSettings.hpp</code> over your mission's, or set <code>maxPlayers</code> in yours to the number shown in the manifest (it counts the headless client).</li>
+    </ol>
+  </details>
   </div>
 
   <div id="view-briefing" hidden>
@@ -678,11 +674,17 @@ legend { font-family: var(--font-display); font-weight: 700; font-size: 17px; pa
     </div>
   </div>
 
+  <div id="view-brnext" hidden><div class="nextbar"><a class="btn" href="#settings">Next: Settings</a></div></div>
+
   <div id="view-folder" hidden>
-    <div class="brief">
+    <div class="modebar" role="group" aria-label="What are you making">
+      <button type="button" class="modebtn" data-mode="new"><b>New mission</b><small>A complete mission folder: framework, your files and a mission.sqm</small></button>
+      <button type="button" class="modebtn" data-mode="update"><b>Update a mission I have</b><small>Only your units, loadouts and the files you filled in</small></button>
+    </div>
+    <div class="brief" id="folder-grid">
       <form class="form" id="fform" autocomplete="off">
         <fieldset>
-          <legend>Mission folder</legend>
+          <legend>Mission folder name</legend>
           <div class="own-grid">
             <div class="field"><label for="f-type">Prefix</label>
               <select id="f-type"><option value="CO">COOP (CO)</option><option value="TVT">TVT</option><option value="">No prefix</option></select>
@@ -692,24 +694,6 @@ legend { font-family: var(--font-display); font-weight: 700; font-size: 17px; pa
           <div class="field"><label for="f-name">Mission name</label><input id="f-name" placeholder="Low_Rider"></div>
           <div class="field"><label for="f-map">Map</label><select id="f-map"></select></div>
           <div class="field" id="f-other-row" hidden><label for="f-other">Map's world name <span class="aux">the part after the dot</span></label><input id="f-other" placeholder="VTF_Korsac_Winter"></div>
-        </fieldset>
-        <fieldset id="f-env">
-          <legend>New mission: time, weather, sides</legend>
-          <p class="hint" style="margin:0" id="f-env-note"></p>
-          <div class="own-grid">
-            <div class="field"><label for="f-date">Date</label><input id="f-date" type="date" min="1900-01-01" max="2099-12-31"></div>
-            <div class="field"><label for="f-time">Time of day</label><input id="f-time" type="time" step="60"></div>
-          </div>
-          <div class="chips" id="f-time-chips" role="group" aria-label="Time of day presets"></div>
-          <div class="field"><label for="f-weather">Weather</label><select id="f-weather"></select></div>
-          <div class="field"><label for="f-indep">Independent (INDFOR) is</label>
-            <select id="f-indep">
-              <option value="west">Friendly to BLUFOR, enemy to OPFOR</option>
-              <option value="east">Friendly to OPFOR, enemy to BLUFOR</option>
-              <option value="both">Friendly to both</option>
-              <option value="none">Enemy to both</option>
-            </select>
-          </div>
         </fieldset>
         <p class="hint">Arma ties a mission to its map by the part after the dot: a mission on Korsac (Winter) lives in a folder called <code>MissionName.VTF_Korsac_Winter</code>. If the world name doesn't match the map, Arma won't show the mission on that map.</p>
         <p class="hint">The prefix shows the game type and player slots, like <code>CO30_</code> or <code>TVT40_</code>. Mission names use letters, numbers, <code>_</code> and <code>-</code>. Spaces become <code>_</code>, and anything else is removed.</p>
@@ -726,9 +710,29 @@ legend { font-family: var(--font-display); font-weight: 700; font-size: 17px; pa
         <p class="hint">It goes in your Arma profile's missions folder: <code>Documents\Arma 3 - Other Profiles\&lt;profile&gt;\missions</code> (or <code>Documents\Arma 3\missions</code>; under <code>OneDrive\Documents</code> if your Documents folder is in OneDrive).</p>
       </section>
     </div>
+    <section class="manifest buildpanel" aria-labelledby="bp-h">
+      <p class="eyebrow" id="bp-h">What gets written</p>
+      <label class="check" id="fw-row"><input type="checkbox" id="fw-inc"><span>Get the framework<small id="fw-note"></small></span></label>
+      <div class="fwpick" id="fw-pick" hidden><label for="fw-var">Framework</label><select id="fw-var"></select></div>
+      <ul class="fwlist" id="fw-list" hidden></ul>
+      <label class="check"><input type="checkbox" id="brief-inc"><span>Include briefing.sqf<small>Replaces the mission's customization\briefing.sqf. <a href="#briefing">Write the briefing</a></small></span></label>
+      <label class="check"><input type="checkbox" id="set-inc"><span>Include missionSettings.hpp<small>Replaces the mission's customization\missionSettings.hpp. <a href="#mission-settings">Edit settings</a></small></span></label>
+      <label class="check"><input type="checkbox" id="fset-inc"><span>Include settings.sqf<small>Replaces the mission's customization\settings.sqf (teams, time limit, view distance, respawn tickets). <a href="#framework-settings">Edit settings</a></small></span></label>
+      <label class="check"><input type="checkbox" id="mf-inc"><span>Put it in a mission folder<small id="mf-note"></small></span></label>
+      <label class="check sub" id="msqm-row" hidden><input type="checkbox" id="msqm-inc"><span>Include mission.sqm with the JANTAC addon settings<small>A new, empty Eden mission with the CBA addon settings already set (<a href="#addon-settings">see them</a>). Open it in Eden with Scenario &gt; Open. An existing mission.sqm is never replaced.</small></span></label>
+      <div class="actions">
+        <button class="btn" id="zip" type="button">Download zip</button>
+        <button class="btn secondary" id="inst-comp" type="button" hidden>Install compositions… (Not Required)</button>
+        <button class="btn secondary" id="inst-new" type="button" hidden>Create mission folder…</button>
+        <button class="btn secondary" id="inst-miss" type="button" hidden>Add to a mission…</button>
+        <p class="hint" id="fs-hint"></p>
+      </div>
+      <ul class="log" id="log" aria-live="polite"></ul>
+    </section>
   </div>
 
   <div id="view-settings" hidden>
+    <h2 class="sect" id="sec-mission">Mission info <small>description.ext · missionSettings.hpp</small></h2>
     <div class="resetbar"><span>Your mission settings are saved in this browser between visits.</span><button type="button" class="tbtn" id="s-reset">Reset mission settings</button></div>
     <p class="note fw" id="s-fwnote" hidden></p>
     <div class="brief">
@@ -774,6 +778,7 @@ legend { font-family: var(--font-display); font-weight: 700; font-size: 17px; pa
     </div>
   </div>
   <div id="view-fwsettings" hidden>
+    <h2 class="sect" id="sec-teams">Teams &amp; rules <small>settings.sqf</small></h2>
     <div class="resetbar"><span>Your framework settings are saved in this browser between visits. They start as the JANTAC defaults (debug messages off).</span><button type="button" class="tbtn" id="fs-reset">Reset framework settings</button></div>
     <p class="note fw" id="fs-fwnote" hidden></p>
     <div class="brief">
@@ -818,6 +823,31 @@ legend { font-family: var(--font-display); font-weight: 700; font-size: 17px; pa
       </section>
     </div>
   </div>
+  <div id="view-env" hidden>
+    <h2 class="sect" id="sec-env">Time, weather &amp; sides <small>mission.sqm · new missions only</small></h2>
+    <div class="brief"><form class="form" autocomplete="off" onsubmit="return false">
+        <fieldset id="f-env">
+          <legend>New mission: time, weather, sides</legend>
+          <p class="hint" style="margin:0" id="f-env-note"></p>
+          <div class="own-grid">
+            <div class="field"><label for="f-date">Date</label><input id="f-date" type="date" min="1900-01-01" max="2099-12-31"></div>
+            <div class="field"><label for="f-time">Time of day</label><input id="f-time" type="time" step="60"></div>
+          </div>
+          <div class="chips" id="f-time-chips" role="group" aria-label="Time of day presets"></div>
+          <div class="field"><label for="f-weather">Weather</label><select id="f-weather"></select></div>
+          <div class="field"><label for="f-indep">Independent (INDFOR) is</label>
+            <select id="f-indep">
+              <option value="west">Friendly to BLUFOR, enemy to OPFOR</option>
+              <option value="east">Friendly to OPFOR, enemy to BLUFOR</option>
+              <option value="both">Friendly to both</option>
+              <option value="none">Enemy to both</option>
+            </select>
+          </div>
+        </fieldset>
+    </form><div></div></div>
+    <div class="nextbar"><a class="btn" href="#build">Next: Build</a></div>
+  </div>
+
   <div id="view-builder" hidden>
     <div class="resetbar"><span>Your loadout file is saved in this browser between visits.</span><button type="button" class="tbtn" id="lb-reset-top">Reset loadout builder</button></div>
     <div class="brief">
@@ -922,7 +952,7 @@ legend { font-family: var(--font-display); font-weight: 700; font-size: 17px; pa
         </fieldset>
         <fieldset>
           <legend>Or start with them set</legend>
-          <p class="hint" style="margin:0">A new mission made here (<b>Put it in a mission folder</b> on the Units tab) can come with a <code>mission.sqm</code> that already has the <span id="a-msum">JANTAC mission settings</span> set, so there is nothing to import. <b>Copy mission settings</b> copies the same list.</p>
+          <p class="hint" style="margin:0">A new mission made here (<b>Put it in a mission folder</b> in the Build step) can come with a <code>mission.sqm</code> that already has the <span id="a-msum">JANTAC mission settings</span> set, so there is nothing to import. <b>Copy mission settings</b> copies the same list.</p>
         </fieldset>
       </div>
       <section class="preview" aria-labelledby="av-h">
@@ -953,7 +983,7 @@ legend { font-family: var(--font-display); font-weight: 700; font-size: 17px; pa
   const LIB = JSON.parse(document.getElementById("lib").textContent);
   const $ = (id) => document.getElementById(id);
   const prefixes = Object.keys(LIB.packages);
-  // The Loadout builder's file acts as one more package for Custom units (not listed on the Units tab).
+  // The Loadout builder's file acts as one more package for Custom units (not listed in the Units step).
   // Its loadout text is read live from the builder.
   let lbPkgPrefix = "";
   function lbRegister(prefix, author, fname) {
@@ -1015,7 +1045,7 @@ legend { font-family: var(--font-display); font-weight: 700; font-size: 17px; pa
 
   // ---- custom designs ------------------------------------------------------------------
   // `saved` is the list of saved custom platoons (this browser only); `design` is the one being edited
-  // in the Custom units tab. The mission always uses a saved design, chosen on the Units tab.
+  // in the Custom units tab. The mission always uses a saved design, chosen in the Units step.
   const newId = () => "d" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
   const cleanDesign = (d) => ({
     id: typeof d.id === "string" ? d.id : null,
@@ -1381,6 +1411,10 @@ legend { font-family: var(--font-display); font-weight: 700; font-size: 17px; pa
   }
 
   function renderManifest() {
+    renderManifestInner();
+    if (typeof renderMode === "function") { try { renderMode(); renderSteps(); } catch (e) { /* before the flow code runs */ } }
+  }
+  function renderManifestInner() {
     const own = state.source === "own", n = squadsNow(), L = loadoutsNow();
     $("m-title").textContent = unitsTitle();
     renderFw();
@@ -1429,7 +1463,7 @@ legend { font-family: var(--font-display); font-weight: 700; font-size: 17px; pa
     $("inst-comp").disabled = broken;
     $("fs-hint").textContent = broken ? "Fix the custom design before downloading." :
       fwBad ? "Get the framework is ticked: finish the items marked ✕ above, or untick it." :
-      folderBad ? "Finish the mission folder name in the Mission folder tab, or untick “Put it in a mission folder”." :
+      folderBad ? "Finish the mission folder name in the Build step." :
       nothing ? "Tick the briefing or mission settings to have something to take to your mission." :
       canFS && useFolder() ? "“Add to a mission…” is off while “Put it in a mission folder” is ticked: “Create mission folder…” makes the folder and writes the files. Nothing else on your computer is touched." :
       canFS ? "Install writes straight into the folders you pick. Nothing else on your computer is touched." :
@@ -1755,9 +1789,9 @@ legend { font-family: var(--font-display); font-weight: 700; font-size: 17px; pa
   // What the framework needs: a mode, and something written for each team.
   const three = () => tvt() && t3On();
   const briefReady = () => !!brief.mode && filled(T1K) && (!tvt() || filled(T2K)) && (!three() || filled(T3K));
-  const briefMissing = () => !brief.mode ? "choose COOP or TVT in the Briefing tab, then write the briefing." :
-    !filled(T1K) ? (tvt() ? "write team 1's briefing in the Briefing tab." : "write the briefing in the Briefing tab.") :
-    !filled(T2K) ? "write team 2's briefing in the Briefing tab." : "write team 3's briefing in the Briefing tab.";
+  const briefMissing = () => !brief.mode ? "choose COOP or TVT in the Briefing step, then write the briefing." :
+    !filled(T1K) ? (tvt() ? "write team 1's briefing in the Briefing step." : "write the briefing in the Briefing step.") :
+    !filled(T2K) ? "write team 2's briefing in the Briefing step." : "write team 3's briefing in the Briefing step.";
   const saveBrief = () => store("jantac-brief", brief);
   const squadText = (n) => (n ? n + "x squad" + (n === 1 ? "" : "s") + " of infantry with a 1x PLT HQ." : "1x PLT HQ.");
   const autoComp = () => squadText(squadsNow());
@@ -1876,7 +1910,7 @@ legend { font-family: var(--font-display); font-weight: 700; font-size: 17px; pa
       .map((k) => '<option value="' + k + '">' + SIDES[k].label + "</option>").join("");
     $("b-sideb").value = sideB();
     $("b-sideb").disabled = t2On();
-    $("b-sideb").title = t2On() ? "Set by Team 2 on the Units tab" : "";
+    $("b-sideb").title = t2On() ? "Set by Team 2 in the Units step" : "";
     const lbl = { 1: "Team 1 · " + SIDES[sideNow()].label, 2: "Team 2 · " + SIDES[sideB()].label, 3: three() ? "Team 3 · " + SIDES[t3Side()].label : "Team 3" };
     $("b-team").querySelector('[data-t="3"]').hidden = !three();
     $("b-team").querySelectorAll("button").forEach((b) => { b.textContent = lbl[b.dataset.t]; b.setAttribute("aria-pressed", String(Number(b.dataset.t) === t)); });
@@ -1896,7 +1930,7 @@ legend { font-family: var(--font-display); font-weight: 700; font-size: 17px; pa
     $("b-out").textContent = brief.mode ? genBriefing() : "// Choose COOP or TVT on the left to start the briefing.";
     $("b-status").textContent = !brief.mode ? "Choose COOP or TVT first: each has its own template." : brief.include
       ? "Included in your download and in “Add to a mission…”. It replaces the mission's briefing.sqf."
-      : "Not included yet. Tick “Include briefing.sqf” on the Units tab to add it.";
+      : "Not included yet. Tick “Include briefing.sqf” in the Build step to add it.";
   }
 
   function bindBriefing() {
@@ -1992,9 +2026,9 @@ legend { font-family: var(--font-display); font-weight: 700; font-size: 17px; pa
     if (!sett.maxEdited) $("s-maxp").value = auto || "";
     $("s-maxp-auto").hidden = !sett.maxEdited;
     let note;
-    if (state.source === "none") note = "Pick units on the Units tab, or type the number here.";
-    else if (state.source === "own") note = auto ? auto + " playable slots, from the Units tab." : "Enter your mission's playable slots on the Units tab, or type the number here.";
-    else note = slotsNow() + " player slots" + (state.sys ? " + 1 headless client" : "") + ", from the Units tab.";
+    if (state.source === "none") note = "Pick units in the Units step, or type the number here.";
+    else if (state.source === "own") note = auto ? auto + " playable slots, from the Units step." : "Enter your mission's playable slots in the Units step, or type the number here.";
+    else note = slotsNow() + " player slots" + (state.sys ? " + 1 headless client" : "") + ", from the Units step.";
     if (sett.maxEdited && auto && maxPlayers() !== auto) note = "Your units have " + auto + " playable slots including the headless client. maxPlayers must match.";
     $("s-maxp-note").textContent = note;
     if (!sett.screenEdited) $("s-screen").value = shot ? "images\\" + shot.name : (sett.v.screen || "");
@@ -2007,7 +2041,7 @@ legend { font-family: var(--font-display); font-weight: 700; font-size: 17px; pa
     $("s-out").textContent = genSettings();
     $("s-status").textContent = sett.include
       ? "Included in your download and in “Add to a mission…”. It replaces the mission's missionSettings.hpp."
-      : "Not included yet. Tick “Include missionSettings.hpp” on the Units tab to add it.";
+      : "Not included yet. Tick “Include missionSettings.hpp” in the Build step to add it.";
   }
 
   function bindSettings() {
@@ -2133,7 +2167,7 @@ legend { font-family: var(--font-display); font-weight: 700; font-size: 17px; pa
     $("fs-out").textContent = genFwSettings();
     $("fs-status").textContent = fsd.include
       ? "Included in your download and in “Add to a mission…”. It replaces the mission's settings.sqf."
-      : "Not included yet. Tick “Include settings.sqf” on the Units tab to add it.";
+      : "Not included yet. Tick “Include settings.sqf” in the Build step to add it.";
     const req = fwOn() && !fsTeamsOn().length;
     $("fs-fwnote").hidden = !req;
     $("fs-fwnote").textContent = "Required: Get the framework is ticked, so the mission needs settings.sqf with at least one named team.";
@@ -2193,9 +2227,9 @@ legend { font-family: var(--font-display); font-weight: 700; font-size: 17px; pa
               src === "none" ? "Units and loadout: pick a package or a custom platoon." : "Units, gear.sqf and loadout" },
       { ok: briefReady(), href: "#briefing", text: briefReady() ? "briefing.sqf (" + (tvt() ? "TVT" : "COOP") + ")" : "briefing.sqf: " + briefMissing() },
       { ok: !!(sett.v.name || "").trim(), href: "#mission-settings",
-        text: (sett.v.name || "").trim() ? "missionSettings.hpp" : "missionSettings.hpp: give the mission a name in the Mission settings tab." },
+        text: (sett.v.name || "").trim() ? "missionSettings.hpp" : "missionSettings.hpp: give the mission a name in the Settings step." },
       { ok: fsTeamsOn().length > 0, href: "#framework-settings",
-        text: fsTeamsOn().length ? "settings.sqf (" + fsTeamsOn().map((T) => fsd.teams[T.key].name.trim()).join(", ") + ")" : "settings.sqf: tick at least one team in the Framework settings tab." },
+        text: fsTeamsOn().length ? "settings.sqf (" + fsTeamsOn().map((T) => fsd.teams[T.key].name.trim()).join(", ") + ")" : "settings.sqf: tick at least one team in the Settings step." },
     ];
   }
   const fwReady = () => fwChecks().every((c) => c.ok);
@@ -2343,13 +2377,13 @@ legend { font-family: var(--font-display); font-weight: 700; font-size: 17px; pa
     $("f-issues").innerHTML = iss.map((x) => "<li>" + esc(x) + "</li>").join("");
     const changed = mf.name.trim() && nm && nm !== mf.name.trim();
     $("f-status").textContent = (changed ? "Your name becomes " + nm + (mf.type ? " after the prefix" : "") + ". " : "") +
-      (mf.include ? "Included: the download and “Create mission folder…” use this folder." : "Not included yet. Tick “Put it in a mission folder” on the Units tab to use it.");
+      (mf.include ? "Included: the download and “Create mission folder…” use this folder." : "Not used yet. Choose New mission in the Build step in the Units step to use it.");
     $("f-other-row").hidden = mf.world !== "__other";
     $("mf-inc").checked = mf.include;
     $("msqm-row").hidden = !mf.include;
     $("msqm-inc").checked = mf.sqm !== false;
     $("f-env-note").textContent = sqmOn() ? "These go into the mission.sqm of the new mission, and can be changed later in Eden (Attributes > Environment / General)."
-      : "Used only when the mission comes with a mission.sqm: tick “Put it in a mission folder” and “Include mission.sqm” on the Units tab.";
+      : "Used only for a new mission with a mission.sqm (Build step: New mission, with “Include mission.sqm” ticked).";
     $("f-env").classList.toggle("off", !sqmOn());
     $("f-date").value = mf.date; $("f-time").value = mf.time; $("f-weather").value = mf.weather; $("f-indep").value = mf.indep;
     $("f-time-chips").querySelectorAll("button").forEach((b) => b.classList.toggle("on", b.dataset.t === mf.time));
@@ -2932,12 +2966,54 @@ legend { font-family: var(--font-display); font-weight: 700; font-size: 17px; pa
   bindCopy("copy", "incl", () => $("incl").textContent);
 
   // ---- views ---------------------------------------------------------------------------------------
+  // Views: four steps, three tools and the start page. Old tab links still land in the right place.
+  const VIEWS = ["start", "units", "custom", "briefing", "brnext", "settings", "fwsettings", "env", "folder", "builder", "addons", "tools"];
+  const ROUTES = {
+    "#start": ["start"], "#units": ["units"], "#custom-units": ["custom"], "#briefing": ["briefing", "brnext"],
+    "#settings": ["settings", "fwsettings", "env"], "#mission-settings": ["settings", "fwsettings", "env"],
+    "#framework-settings": ["settings", "fwsettings", "env"], "#time-weather": ["settings", "fwsettings", "env"],
+    "#build": ["folder"], "#mission-folder": ["folder"], "#loadout-builder": ["builder"], "#addon-settings": ["addons"], "#tools": ["tools"],
+  };
+  const TAB_OF = { start: "start", units: "units", custom: "units", briefing: "briefing", settings: "settings", folder: "build", builder: "builder", addons: "addons", tools: "tools" };
+  const SCROLL_TO = { "#framework-settings": "sec-teams", "#time-weather": "sec-env" };
   function route() {
-    const view = { "#briefing": "briefing", "#mission-settings": "settings", "#framework-settings": "fwsettings", "#custom-units": "custom", "#mission-folder": "folder", "#addon-settings": "addons", "#loadout-builder": "builder" }[location.hash] || "units";
-    ["units", "custom", "builder", "briefing", "settings", "fwsettings", "folder", "addons"].forEach((v) => {
-      $("view-" + v).hidden = v !== view;
-      $("tab-" + v).setAttribute("aria-current", v === view ? "page" : "false");
-    });
+    const h = ROUTES[location.hash] ? location.hash : (location.hash ? "#units" : "#start");
+    const show = ROUTES[h];
+    VIEWS.forEach((v) => ($("view-" + v).hidden = !show.includes(v)));
+    const tab = TAB_OF[show[0]];
+    document.querySelectorAll(".tabs a").forEach((a) => a.setAttribute("aria-current", a.id === "tab-" + tab ? "page" : "false"));
+    document.querySelectorAll(".unitmode a").forEach((a) => a.setAttribute("aria-current", a.dataset.um === show[0] ? "page" : "false"));
+    if (SCROLL_TO[h]) requestAnimationFrame(() => $(SCROLL_TO[h]).scrollIntoView({ block: "start" }));
+  }
+  // New mission or update: presets the build choices; every box can still be changed in the Build step.
+  const flow = Object.assign({ mode: "new" }, load("jantac-flow") || {});
+  function setMode(mode) {
+    flow.mode = mode; store("jantac-flow", flow);
+    const want = mode === "new";
+    const flip = (id, on) => { const c = $(id); if (c && !c.hidden && c.checked !== on) { c.checked = on; c.dispatchEvent(new Event("change")); } };
+    flip("mf-inc", want);
+    if (!$("fw-row").hidden) flip("fw-inc", want);
+    if (want) flip("msqm-inc", true);
+    renderMode();
+  }
+  function renderMode() {
+    const up = flow.mode === "update";
+    document.querySelectorAll(".modebtn").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.mode === flow.mode)));
+    $("folder-grid").hidden = up;
+    $("mf-inc").closest("label").hidden = true;
+    $("msqm-row").hidden = up || !mf.include;
+    $("view-env").classList.toggle("muted", up);
+    $("inst-miss").hidden = !canFS || !up;
+    $("fs-hint").hidden = !up && /^“Add to a mission/.test($("fs-hint").textContent);
+  }
+  document.querySelectorAll(".modebtn").forEach((b) => b.addEventListener("click", () => setMode(b.dataset.mode)));
+  document.querySelectorAll(".startcard[data-mode]").forEach((a) => a.addEventListener("click", () => setMode(a.dataset.mode)));
+  // Step marks: a tick once a step has what the mission needs.
+  function renderSteps() {
+    const c = fwChecks(), ok = (h) => c.filter((x) => h.includes(x.href)).every((x) => x.ok);
+    $("tab-units").classList.toggle("done", ok(["#units"]));
+    $("tab-briefing").classList.toggle("done", ok(["#briefing"]));
+    $("tab-settings").classList.toggle("done", ok(["#mission-settings", "#framework-settings"]));
   }
   bindAddons();
   bindLB();
@@ -3086,9 +3162,9 @@ legend { font-family: var(--font-display); font-weight: 700; font-size: 17px; pa
     const li = document.createElement("li");
     li.innerHTML = '<span class="' + kind + '">' + ({ ok: "✓", warn: "!", err: "✕" }[kind]) + "</span><span></span>";
     li.lastChild.textContent = msg;
-    $("log").appendChild(li);
+    (!$("view-tools").hidden ? $("log-tools") : $("log")).appendChild(li);
   }
-  const clearLog = () => ($("log").innerHTML = "");
+  const clearLog = () => { $("log").innerHTML = ""; $("log-tools").innerHTML = ""; };
 
   // ---- download ----------------------------------------------------------------------------------------------
   let downloads = null;
@@ -3475,6 +3551,9 @@ legend { font-family: var(--font-display); font-weight: 700; font-size: 17px; pa
   bindSettings();
   bindFwSettings();
   bindFolder();
+  // On load, the folder choice follows the mode (everything else stays as the user left it).
+  if ((flow.mode === "new") !== !!mf.include) { $("mf-inc").checked = flow.mode === "new"; $("mf-inc").dispatchEvent(new Event("change")); }
+  renderMode(); renderSteps();
   route();
   render();
 })();

@@ -4,6 +4,21 @@ Ready-made playable units for the JANTAC (Olsen-based) mission framework, with e
 locked to its gear script. Mission makers drop a composition into Eden and every slot already
 has the right init, team color, lobby name and ACRE radio channel.
 
+## How the page flows
+
+The page opens on **Start** with three choices: *Make a new mission*, *Update a mission I have* and *Tools*.
+A mission is made in four steps, shown across the top with a tick once each is ready:
+
+1. **Units**: a library platoon, or *Build your own* (the custom designer), plus Team 2 / Team 3.
+2. **Briefing**: COOP or TVT.
+3. **Settings**: mission info (`missionSettings.hpp`), teams and rules (`settings.sqf`), and for a new
+   mission the date, time, weather and side relations (`mission.sqm`).
+4. **Build**: *New mission* (folder name and map, framework, all files and a `mission.sqm`) or *Update a
+   mission I have* (only the files you tick), then download or write the files.
+
+The Loadout builder, Addon settings and *Compositions & slot order* (install all compositions, fix slot
+order) are tools beside the steps. Old links such as `#mission-settings` or `#mission-folder` still work.
+
 ## For mission makers
 
 Open the **JANTAC Unit Library** page:
