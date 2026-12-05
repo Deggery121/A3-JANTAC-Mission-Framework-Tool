@@ -102,7 +102,10 @@ MISSION → IMPORT). To update them, export from that tab in Eden and replace `a
 JANFU_Tactical_Training_2026, cardiac arrest time 3 minutes and forced). When a new mission is made with
 **Put it in a mission folder**, the option **Include mission.sqm with the JANTAC addon settings** (on by
 default) adds an empty, unbinarized `mission.sqm` with these settings already set; open it in Eden with
-Scenario → Open. The Mission folder tab sets that mission's date, time of day (with presets from dawn to night),
+Scenario → Open. With **Put the units in it** (on by default) the platoon, Team 2 / Team 3 and JANTAC SYSTEM are
+written into that `mission.sqm` in the layer *JANTAC units - move into position*, already in slot order. The web page
+can't know the ground height, so they start at height 0 (under the ground on most maps) near where the Eden camera
+opens; select the layer and drag it to the start position. The Mission folder tab sets that mission's date, time of day (with presets from dawn to night),
 weather (Clear, Fair, Cloudy, Overcast, Rain, Stormy, Foggy) and whether Independent is friendly to BLUFOR, OPFOR, both or
 neither. "Get the framework" on its own, with or without addons, never adds a `mission.sqm`, and
 an existing `mission.sqm` is never replaced. **Copy mission settings** on the Addon settings tab copies
