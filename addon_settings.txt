@@ -83,6 +83,7 @@ force ace_cookoff_enableAmmoCookoff = true;
 ace_cookoff_enableFire = true;
 force ace_cookoff_probabilityCoef = 1;
 ace_cookoff_removeAmmoDuringCookoff = true;
+force ace_cookoff_enable = 2;
 
 // ACE Crew Served Weapons
 ace_csw_ammoHandling = 2;
@@ -155,6 +156,8 @@ force ace_frag_enabled = true;
 force ace_frag_reflectionsEnabled = false;
 force ace_frag_spallEnabled = false;
 ace_frag_spallIntensity = 1;
+force ace_frag_maxTrack = 10;
+force ace_frag_maxTrackPerFrame = 10;
 
 // ACE G-Forces
 ace_gforces_coef = 1;
@@ -195,7 +198,7 @@ acex_headless_transferLoadout = 0;
 
 // ACE Hearing
 ace_hearing_autoAddEarplugsToUnits = 1;
-ace_hearing_disableEarRinging = true;
+force ace_hearing_disableEarRinging = true;
 force ace_hearing_earplugsVolume = 0.5;
 force ace_hearing_enableCombatDeafness = false;
 force ace_hearing_enabledForZeusUnits = true;
@@ -327,7 +330,7 @@ force ace_medical_spontaneousWakeUpChance = 0.5;
 force ace_medical_spontaneousWakeUpEpinephrineBoost = 3;
 force ace_medical_statemachine_AIUnconsciousness = false;
 ace_medical_statemachine_cardiacArrestBleedoutEnabled = true;
-ace_medical_statemachine_cardiacArrestTime = 30;
+force ace_medical_statemachine_cardiacArrestTime = 180;
 ace_medical_statemachine_fatalInjuriesAI = 0;
 ace_medical_statemachine_fatalInjuriesPlayer = 0;
 ace_medical_useLimbDamage = 0;
@@ -550,6 +553,7 @@ ace_laser_showLaserOnMap = 1;
 force ace_noradio_enabled = true;
 ace_overpressure_backblastDistanceCoefficient = 1;
 ace_overpressure_overpressureDistanceCoefficient = 1;
+force ace_overpressure_distanceCoefficient = 1;
 ace_tagging_quickTag = 1;
 force acex_sitting_enable = true;
 
@@ -603,6 +607,7 @@ ace_quickmount_priority = 0;
 force ace_quickmount_speed = 18;
 ace_vehicle_damage_enableCarDamage = false;
 ace_vehicle_damage_enabled = false;
+force ace_vehicle_damage_removeAmmoDuringCookoff = true;
 force ace_vehiclelock_defaultLockpickStrength = 10;
 force ace_vehiclelock_lockVehicleInventory = false;
 force ace_vehiclelock_vehicleStartingLockState = -1;
@@ -2214,3 +2219,6 @@ zen_faction_filter_3_JMSSA_britain_civs = true;
 zen_faction_filter_3_JMSSA_italy_civs = true;
 zen_faction_filter_3_sab_nl_faction_civ = true;
 zen_faction_filter_3_xs_categories = true;
+
+// Grenade drop
+force grenade_drop_types = "HandGrenade,MiniGrenade,rhs_mag_m67";

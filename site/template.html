@@ -353,6 +353,7 @@ legend { font-family: var(--font-display); font-weight: 700; font-size: 17px; pa
 .teamrow .check { align-self: center; font-weight: 600; }
 .teamrow.off .field { opacity: .5; }
 @media (max-width: 560px) { .teamrow { grid-template-columns: 1fr 1fr; } .teamrow .check { grid-column: 1 / -1; } }
+.check.sub { margin-left: 26px; }
 .resetbar { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; justify-content: space-between; margin: 0 0 12px; font-size: 13px; color: var(--muted); }
 .tbtn.armed, .btn.armed { border-color: #c0392b; color: #c0392b; }
 .toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: end; }
@@ -471,6 +472,7 @@ legend { font-family: var(--font-display); font-weight: 700; font-size: 17px; pa
       <label class="check"><input type="checkbox" id="set-inc"><span>Include missionSettings.hpp<small>Replaces the mission's customization\missionSettings.hpp. <a href="#mission-settings">Edit settings</a></small></span></label>
       <label class="check"><input type="checkbox" id="fset-inc"><span>Include settings.sqf<small>Replaces the mission's customization\settings.sqf (teams, time limit, view distance, respawn tickets). <a href="#framework-settings">Edit settings</a></small></span></label>
       <label class="check"><input type="checkbox" id="mf-inc"><span>Put it in a mission folder<small id="mf-note"></small></span></label>
+      <label class="check sub" id="msqm-row" hidden><input type="checkbox" id="msqm-inc"><span>Include mission.sqm with the JANTAC addon settings<small>A new, empty Eden mission with the CBA addon settings already set (<a href="#addon-settings">see them</a>). Open it in Eden with Scenario &gt; Open. An existing mission.sqm is never replaced.</small></span></label>
       <div class="actions">
         <button class="btn" id="zip" type="button">Download zip</button>
         <button class="btn secondary" id="inst-comp" type="button" hidden>Install compositions… (Not Required)</button>
@@ -898,6 +900,10 @@ legend { font-family: var(--font-display); font-weight: 700; font-size: 17px; pa
           </ol>
           <p class="hint" style="margin:0">Arma only reads the clipboard in the editor and singleplayer, not on a multiplayer server. Settings for mods you don't have loaded are skipped.</p>
         </fieldset>
+        <fieldset>
+          <legend>Or start with them set</legend>
+          <p class="hint" style="margin:0">A new mission made here (<b>Put it in a mission folder</b> on the Units tab) can come with a <code>mission.sqm</code> that already has the <span id="a-msum">JANTAC mission settings</span> set, so there is nothing to import. <b>Copy mission settings</b> copies the same list.</p>
+        </fieldset>
       </div>
       <section class="preview" aria-labelledby="av-h">
         <div class="preview-head">
@@ -905,6 +911,7 @@ legend { font-family: var(--font-display); font-weight: 700; font-size: 17px; pa
           <div class="preview-actions">
             <button class="copy" id="a-copy" type="button">Copy all settings</button>
             <button class="copy" id="a-copyf" type="button">Copy forced only</button>
+            <button class="copy" id="a-copym" type="button">Copy mission settings</button>
           </div>
         </div>
         <p class="hint" id="a-status"></p>
@@ -2143,7 +2150,7 @@ legend { font-family: var(--font-display); font-weight: 700; font-size: 17px; pa
 
   // ---- mission folder ------------------------------------------------------------------------------
   // Arma matches a mission to its map by the folder's suffix: MissionName.WorldName.
-  const mf = Object.assign({ type: "CO", slots: "", slotsEdited: false, name: "", world: "", other: "", include: false, includeTouched: false }, load("jantac-folder") || {});
+  const mf = Object.assign({ type: "CO", slots: "", slotsEdited: false, name: "", world: "", other: "", include: false, includeTouched: false, sqm: true }, load("jantac-folder") || {});
   if (!["CO", "TVT", ""].includes(mf.type)) mf.type = "CO";
   const saveMf = () => store("jantac-folder", mf);
 
@@ -2219,6 +2226,61 @@ legend { font-family: var(--font-display); font-weight: 700; font-size: 17px; pa
   const folderValid = () => !folderIssues().length;
   const folderName = () => (folderValid() ? scenarioName() + "." + worldNow() : "");
   const useFolder = () => mf.include && folderValid();
+  // A new mission's mission.sqm: only with a new mission folder, never for "Get the framework" alone.
+  const sqmOn = () => useFolder() && mf.sqm !== false;
+
+  // ---- mission.sqm with the JANTAC addon settings ----------------------------------------------------------------
+  // CBA keeps mission addon settings in mission.sqm as a hash: [#CBA_HASH#, [names], [[value, forced]], nil].
+  function missionSettingsList() {
+    const out = [];
+    String(LIB.missionSettings || "").split(/\r?\n/).forEach((l) => {
+      const m = /^\s*(force\s+)?([\w]+)\s*=\s*(.*?);\s*$/.exec(l);
+      if (!m) return;
+      const t = m[3].trim();
+      let v;
+      if (/^(true|false)$/i.test(t)) v = /^true$/i.test(t);
+      else if (/^-?\d+(\.\d+)?(e-?\d+)?$/i.test(t)) v = Number(t);
+      else if (t.startsWith('"')) v = t.slice(1, -1).replace(/""/g, '"');
+      else if (t.startsWith("[")) { try { v = parseSqfArray(t); } catch (e) { return; } }
+      else return;
+      out.push([m[2].toLowerCase(), v, !!m[1]]);
+    });
+    return out;
+  }
+  function genMissionSqm() {
+    const T = (n) => "\t".repeat(n), q = (x) => '"' + String(x).replace(/"/g, '""') + '"';
+    const data = (v, n) => {
+      const L = [T(n) + "class data", T(n) + "{"];
+      if (v === null || v === undefined) L.push(T(n + 1) + "nil=1;", T(n + 1) + 'singleType="ANY";');
+      else if (Array.isArray(v)) {
+        L.push(T(n + 1) + 'singleType="ARRAY";');
+        if (v.length) {
+          L.push(T(n + 1) + "class value", T(n + 1) + "{", T(n + 2) + "items=" + v.length + ";");
+          v.forEach((x, i) => L.push(T(n + 2) + "class Item" + i, T(n + 2) + "{", ...data(x, n + 3), T(n + 2) + "};"));
+          L.push(T(n + 1) + "};");
+        }
+      } else if (typeof v === "boolean") L.push(T(n + 1) + 'singleType="BOOL";', T(n + 1) + "value=" + (v ? 1 : 0) + ";");
+      else if (typeof v === "number") L.push(T(n + 1) + 'singleType="SCALAR";', T(n + 1) + "value=" + v + ";");
+      else L.push(T(n + 1) + 'singleType="STRING";', T(n + 1) + "value=" + q(v) + ";");
+      L.push(T(n) + "};");
+      return L;
+    };
+    const S = missionSettingsList();
+    const hash = ["#CBA_HASH#", S.map((x) => x[0]), S.map((x) => [x[1], x[2] ? 1 : 0]), null];
+    const author = String((brief.v && brief.v.author) || "").trim();
+    const out = [
+      "version=54;", "class EditorData", "{", "\tmoveGridStep=1;", "\tangleGridStep=0.2617994;", "\tscaleGridStep=1;", "\tautoGroupingDist=10;", "\ttoggles=1;",
+      "\tclass ItemIDProvider", "\t{", "\t\tnextID=0;", "\t};", "\tclass MarkerIDProvider", "\t{", "\t\tnextID=0;", "\t};", "\tclass LayerIndexProvider", "\t{", "\t\tnextID=0;", "\t};", "};",
+      "binarizationWanted=0;", "sourceName=" + q(scenarioName() || "JANTAC_Mission") + ";", "addons[]={};", "randomSeed=" + Math.floor(Math.random() * 16777215) + ";",
+      "class ScenarioData", "{", ...(author ? ["\tauthor=" + q(author) + ";"] : []), "};",
+      "class CustomAttributes", "{", "\tclass Category0", "\t{", '\t\tname="Scenario";', "\t\tclass Attribute0", "\t\t{", '\t\t\tproperty="cba_settings_hash";', '\t\t\texpression="false";',
+      "\t\t\tclass Value", "\t\t\t{", ...data(hash, 4), "\t\t\t};", "\t\t};", "\t\tnAttributes=1;", "\t};", "};",
+      "class Mission", "{", "\tclass Intel", "\t{", "\t\ttimeOfChanges=1800.0002;", "\t\tstartWeather=0.30000001;", "\t\tstartWind=0.1;", "\t\tstartWaves=0.1;",
+      "\t\tforecastWeather=0.30000001;", "\t\tforecastWind=0.1;", "\t\tforecastWaves=0.1;", "\t\tforecastLightnings=0.1;", "\t\tyear=2035;", "\t\tmonth=6;", "\t\tday=24;", "\t\thour=12;", "\t\tminute=0;",
+      "\t\tstartFogDecay=0.014;", "\t\tforecastFogDecay=0.014;", "\t};", "};", ""];
+    return out.join("\r\n");
+  }
+  window.__jantacMissionSqm = { gen: genMissionSqm, list: missionSettingsList }; // exposed for testing
 
   function updateFolder() {
     const iss = folderIssues(), nm = baseName();
@@ -2235,6 +2297,8 @@ legend { font-family: var(--font-display); font-weight: 700; font-size: 17px; pa
       (mf.include ? "Included: the download and “Create mission folder…” use this folder." : "Not included yet. Tick “Put it in a mission folder” on the Units tab to use it.");
     $("f-other-row").hidden = mf.world !== "__other";
     $("mf-inc").checked = mf.include;
+    $("msqm-row").hidden = !mf.include;
+    $("msqm-inc").checked = mf.sqm !== false;
     $("mf-note").innerHTML = !iss.length
       ? "Files go in <b>" + esc(folderName()) + "</b> (" + esc(mapLabel(worldNow())) + '). <a href="#mission-folder">Change</a>'
       : 'Name the mission and pick a map in <a href="#mission-folder">Mission folder</a>.';
@@ -2270,6 +2334,7 @@ legend { font-family: var(--font-display); font-weight: 700; font-size: 17px; pa
       updateBriefing(); updateSettings(); updateFwSettings(); renderManifest();
     });
     $("mf-inc").addEventListener("change", (e) => { mf.include = e.target.checked; mf.includeTouched = true; saveMf(); updateFolder(); renderManifest(); });
+    $("msqm-inc").addEventListener("change", (e) => { mf.sqm = e.target.checked; saveMf(); updateFolder(); renderManifest(); });
     bindCopy("f-copy", "f-out", () => folderName() || "");
   }
 
@@ -2779,6 +2844,8 @@ legend { font-family: var(--font-display); font-weight: 700; font-size: 17px; pa
     $("a-copy").disabled = $("a-copyf").disabled = !total;
     bindCopy("a-copy", "a-out", () => all.replace(/\n/g, "\r\n"), "Copy all settings");
     bindCopy("a-copyf", "a-out", forcedText, "Copy forced only");
+    bindCopy("a-copym", "a-out", () => String(LIB.missionSettings || "").replace(/\r?\n/g, "\r\n"), "Copy mission settings");
+    $("a-msum").textContent = missionSettingsList().length + " JANTAC mission settings";
     $("a-status").textContent = "Copy, then press IMPORT on the MISSION tab of Addon Options in Eden.";
   }
 
@@ -2872,13 +2939,16 @@ legend { font-family: var(--font-display); font-weight: 700; font-size: 17px; pa
     if (fwOn()) {
       const F = useFolder() ? folderName() : "mission";
       out.push(k++ + ". The '" + F + "' folder is a complete mission: " + fwLabel() + " with your gear.sqf, loadout" + (L.length > 1 ? "s" : "") +
-          ", briefing.sqf, missionSettings.hpp and settings.sqf.",
+          ", briefing.sqf, missionSettings.hpp and settings.sqf" + (sqmOn() ? ", and a mission.sqm with the JANTAC addon settings" : "") + ".",
         "   Copy it into Documents\\Arma 3 - Other Profiles\\<profile>\\missions   (or Documents\\Arma 3\\missions).");
       if (!useFolder()) out.push("   Rename it to MissionName.WorldName first, e.g. MyMission.Altis (the part after the dot is the map).");
       if (comps.length) out.push(k++ + ". Copy the folders in 'compositions' into your Arma profile's compositions folder:",
         "   Documents\\Arma 3 - Other Profiles\\<profile>\\compositions   (or Documents\\Arma 3\\compositions)");
-      out.push(k++ + ". In Eden, open " + (useFolder() ? mapLabel(worldNow()) : "the map") + (comps.length ? ", place Compositions > JANTAC Mission Framework > " + placeList() : "") +
-        ", and save the scenario as " + (useFolder() ? scenarioName() : "the folder's name (without the .WorldName)") + " so it saves into the same folder.",
+      if (sqmOn()) out.push(k++ + ". In Eden use Scenario > Open and open " + scenarioName() + " (" + mapLabel(worldNow()) + "). The addon settings are already set: see Settings > Addon Options > Mission.",
+        (comps.length ? "   Place Compositions > JANTAC Mission Framework > " + placeList() + ", then save." : "   Place your units, then save."));
+      else out.push(k++ + ". In Eden, open " + (useFolder() ? mapLabel(worldNow()) : "the map") + (comps.length ? ", place Compositions > JANTAC Mission Framework > " + placeList() : "") +
+        ", and save the scenario as " + (useFolder() ? scenarioName() : "the folder's name (without the .WorldName)") + " so it saves into the same folder.");
+      out.push(
         k++ + ". Check customization\\endConditions.sqf. The teams in settings.sqf are " + fsTeamsOn().map((T) => fsd.teams[T.key].name.trim() + " (" + T.sqf + ")").join(", ") + ".", "");
       return out.join("\r\n");
     }
@@ -2892,7 +2962,9 @@ legend { font-family: var(--font-display); font-weight: 700; font-size: 17px; pa
         out.push(k++ + ". Copy the folders in 'compositions' into your Arma profile's compositions folder:",
           "   Documents\\Arma 3 - Other Profiles\\<profile>\\compositions   (or Documents\\Arma 3\\compositions)");
       }
-      out.push(k++ + ". In Eden, open " + mapLabel(worldNow()) + (!own && comps.length ? ", place Compositions > JANTAC Mission Framework > " + placeList() : "") +
+      if (sqmOn()) out.push(k++ + ". In Eden use Scenario > Open and open " + scenarioName() + " (" + mapLabel(worldNow()) + "). The mission.sqm already has the JANTAC addon settings." +
+        (!own && comps.length ? " Place Compositions > JANTAC Mission Framework > " + placeList() + ", then save." : ""));
+      else out.push(k++ + ". In Eden, open " + mapLabel(worldNow()) + (!own && comps.length ? ", place Compositions > JANTAC Mission Framework > " + placeList() : "") +
         ", and save the scenario as " + scenarioName() + " so it saves into the same folder.");
       if (!sett.include) out.push(k++ + ". Set maxPlayers in customization\\missionSettings.hpp to " + (maxAuto() || "your playable slot count") + ".");
       out.push("");
@@ -2937,6 +3009,7 @@ legend { font-family: var(--font-display); font-weight: 700; font-size: 17px; pa
       if (shot) zip.file(base + "images/" + shot.name, shot.blob);
     }
     if (fsd.include) zip.file(base + "customization/settings.sqf", genFwSettings());
+    if (sqmOn()) zip.file(base + "mission.sqm", genMissionSqm());
     if (base && !L.length && !brief.include && !sett.include && !fsd.include) zip.folder(folderName());
     zip.file("INSTALL.txt", installText());
     return zip.generateAsync({ type: "blob", compression: "DEFLATE" });
@@ -3321,6 +3394,10 @@ legend { font-family: var(--font-display); font-weight: 700; font-size: 17px; pa
       }
       if (brief.include) await replaceWithBackup(cust, "briefing.sqf", genBriefing(), "customization\\briefing.sqf");
       if (fsd.include) await replaceWithBackup(cust, "settings.sqf", genFwSettings(), "customization\\settings.sqf");
+      if (sqmOn()) {
+        if ((await readFile(dir, "mission.sqm")) !== null) log("warn", "Kept the mission.sqm already in the folder. The JANTAC addon settings were not added to it.");
+        else { await writeFile(dir, "mission.sqm", genMissionSqm()); log("ok", "Wrote mission.sqm with " + missionSettingsList().length + " JANTAC addon settings."); }
+      }
       if (sett.include) {
         await replaceWithBackup(cust, "missionSettings.hpp", genSettings(), "customization\\missionSettings.hpp (maxPlayers " + maxPlayers() + ")");
         if (shot) {

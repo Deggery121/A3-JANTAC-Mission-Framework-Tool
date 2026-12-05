@@ -83,6 +83,14 @@ loadouts live in that browser only; send the file and design in to add them to t
 settings** / **Copy forced only** buttons and the steps to import them in Eden (Settings → Addon Options →
 MISSION → IMPORT). To update them, export from that tab in Eden and replace `addon_settings.txt`.
 
+`mission_addon_settings.txt` is the smaller set a mission itself saves (205 settings, taken from
+JANFU_Tactical_Training_2026, cardiac arrest time 3 minutes and forced). When a new mission is made with
+**Put it in a mission folder**, the option **Include mission.sqm with the JANTAC addon settings** (on by
+default) adds an empty, unbinarized `mission.sqm` with these settings already set; open it in Eden with
+Scenario → Open. "Get the framework" on its own, with or without addons, never adds a `mission.sqm`, and
+an existing `mission.sqm` is never replaced. **Copy mission settings** on the Addon settings tab copies
+the same list.
+
 Radio channels follow the squad count: squad 1'N is on PRC-343 channel N and the HQ (1'0) is
 always on the channel after the last squad.
 
