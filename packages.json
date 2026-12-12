@@ -137,6 +137,16 @@
       ],
       "by": "ParaffinOil",
       "description": "1968 USMC \u00b7 OG-107, M1 helmet, M16A1, M60, M79, M21, Huey crew, 105mm battery"
+    },
+    "USMC_": {
+      "name": "WW2 USMC (1943)",
+      "loadout": "USMC1943.sqf",
+      "requiredAddons": [
+        "fow_characters_c",
+        "sab_flyinglegends"
+      ],
+      "by": "Cyber Steven",
+      "description": "1943 USMC \u00b7 M1 Garand, BAR, M1 carbine, three fire teams a squad, Sherman crews, F4U pilots"
     }
   }
 }

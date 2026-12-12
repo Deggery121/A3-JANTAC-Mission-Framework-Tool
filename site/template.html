@@ -16,6 +16,7 @@
   --team-red: #c8322b;
   --team-blue: #2e64c8;
   --team-green: #2f8a3e;
+  --team-yellow: #c9a227;
   --team-white: #f4f4f0;
   --hostile: #b3261e;
   --hostile-soft: #f6dcd9;
@@ -33,7 +34,7 @@
   :root:not([data-theme="light"]) {
     --bg: #131714; --surface: #1b201c; --sunken: #232924; --line: #343c35;
     --fg: #e3e7df; --muted: #9aa49b; --friendly: #7aa8e2; --friendly-soft: #1f2d40;
-    --team-red: #e0564e; --team-blue: #5d8ee8; --team-green: #4fb05f; --team-white: #e9e9e4;
+    --team-red: #e0564e; --team-blue: #5d8ee8; --team-green: #4fb05f; --team-yellow: #e2bf45; --team-white: #e9e9e4;
     --warn: #e2b04a; --warn-soft: #3a2f17; --ok: #62b56e; color-scheme: dark;
     --hostile: #ec6a60; --hostile-soft: #3f2220; --neutral: #5cbf6c; --neutral-soft: #1d3322;
   }
@@ -41,7 +42,7 @@
 :root[data-theme="dark"] {
   --bg: #131714; --surface: #1b201c; --sunken: #232924; --line: #343c35;
   --fg: #e3e7df; --muted: #9aa49b; --friendly: #7aa8e2; --friendly-soft: #1f2d40;
-  --team-red: #e0564e; --team-blue: #5d8ee8; --team-green: #4fb05f; --team-white: #e9e9e4;
+  --team-red: #e0564e; --team-blue: #5d8ee8; --team-green: #4fb05f; --team-yellow: #e2bf45; --team-white: #e9e9e4;
   --warn: #e2b04a; --warn-soft: #3a2f17; --ok: #62b56e; color-scheme: dark;
   --hostile: #ec6a60; --hostile-soft: #3f2220; --neutral: #5cbf6c; --neutral-soft: #1d3322;
 }
@@ -148,6 +149,7 @@ h1 {
 .dot.RED { background: var(--team-red); border-color: var(--team-red); }
 .dot.BLUE { background: var(--team-blue); border-color: var(--team-blue); }
 .dot.GREEN { background: var(--team-green); border-color: var(--team-green); }
+.dot.YELLOW { background: var(--team-yellow); border-color: var(--team-yellow); }
 .legend { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 12px; color: var(--muted); }
 .legend span { display: inline-flex; align-items: center; gap: 6px; }
 
@@ -490,6 +492,7 @@ legend { font-family: var(--font-display); font-weight: 700; font-size: 17px; pa
       <div class="legend" style="margin-top:12px">
         <span><i class="dot RED"></i>Red team</span>
         <span><i class="dot BLUE"></i>Blue team</span>
+        <span><i class="dot YELLOW"></i>Yellow team</span>
         <span><i class="dot GREEN"></i>Medic</span>
         <span><i class="dot"></i>Leader / default</span>
       </div>
@@ -1120,7 +1123,7 @@ legend { font-family: var(--font-display); font-weight: 700; font-size: 17px; pa
   const channelFor = (squad, n) => (squad === 0 ? n + 1 : squad);
   const compFor = (p, n) => LIB.packages[p].compositions[String(n)];
   const includeLine = (file) => '#include "loadouts\\' + file + '"';
-  const forcedColor = (role, color) => (role === "MD" ? "GREEN" : role === "SL" || role === "PL" ? "" : (color === "GREEN" ? "" : color || ""));
+  const forcedColor = (role, color) => (role === "MD" || role === "MED" ? "GREEN" : role === "SL" || role === "PL" ? "" : (color === "GREEN" ? "" : color || ""));
 
   // ---- what the mission gets, whatever the source ---------------------------------------
   function groupsNow() {
@@ -1629,11 +1632,11 @@ legend { font-family: var(--font-display); font-weight: 700; font-size: 17px; pa
     const n = design.groups.length - 1;
     $("dgroups").innerHTML = design.groups.map((g, gi) => {
       const rows = g.slots.map((u, si) => {
-        const locked = u.role === "MD" || u.role === "SL" || u.role === "PL";
+        const locked = u.role === "MD" || u.role === "MED" || u.role === "SL" || u.role === "PL";
         const opt = (v, t) => '<option value="' + v + '"' + (u.color === v ? " selected" : "") + ">" + t + "</option>";
         const sel = locked
-          ? '<select disabled aria-label="Team color"><option>' + (u.role === "MD" ? "Green" : "Default") + "</option></select>"
-          : '<select data-a="color" aria-label="Team color">' + opt("", "Default") + opt("RED", "Red") + opt("BLUE", "Blue") + "</select>";
+          ? '<select disabled aria-label="Team color"><option>' + (u.role === "MD" || u.role === "MED" ? "Green" : "Default") + "</option></select>"
+          : '<select data-a="color" aria-label="Team color">' + opt("", "Default") + opt("RED", "Red") + opt("BLUE", "Blue") + opt("YELLOW", "Yellow") + "</select>";
         return '<div class="srow" data-g="' + gi + '" data-s="' + si + '">' +
           '<span class="idx">' + (si + 1) + "</span>" + sel +
           '<input data-a="desc" aria-label="Slot name" value="' + esc(u.desc) + '">' +
@@ -3351,10 +3354,11 @@ legend { font-family: var(--font-display); font-weight: 700; font-size: 17px; pa
     const tl = role === "TL" || /team leader|\bTL\b/i.test(desc) ? 0 : 1;
     if (color === "RED") return [2, tl];
     if (color === "BLUE") return [3, tl];
-    if (color === "GREEN") return [4, 0];
+    if (color === "YELLOW") return [4, tl];
+    if (color === "GREEN") return [5, 0];
     if (role === "PSG" || role === "PLTSGT" || /sergeant|\bsgt\b/i.test(desc)) return [1, 0]; // platoon sergeant right after the PL
-    if (LEADER_ROLES.has(role) || /leader|sergeant|\bsgt\b|commander|officer|\bRTO\b|radio/i.test(desc)) return [1, 1];
-    return [5, 0];
+    if (LEADER_ROLES.has(role) || /leader|sergeant|\bsgt\b|commander|officer|guide|\bRTO\b|radio/i.test(desc)) return [1, 1];
+    return [6, 0];
   }
   // A light reader for text mission.sqm: class blocks with their spans and direct value statements.
   function sqmTree(s) {
@@ -3427,7 +3431,7 @@ legend { font-family: var(--font-display); font-weight: 700; font-size: 17px; pa
           const items = (kid(n, "Entities") || { kids: [] }).kids.filter((k) => /^Item\d+$/.test(k.name));
           const units = items.map((it) => {
             const a = kid(it, "Attributes"), init = sqmVal(a, "init"), full = sqmVal(a, "description");
-            const m = /\[this,\s*"(\w+?_)(\w+)"\]\s*call FNC_GearScript/.exec(init), c = /"(RED|BLUE|GREEN)"\]\s*call FNC_Autocolor/.exec(init);
+            const m = /\[this,\s*"(\w+?_)(\w+)"\]\s*call FNC_GearScript/.exec(init), c = /"(RED|BLUE|GREEN|YELLOW)"\]\s*call FNC_Autocolor/.exec(init);
             return m && sqmVal(it, "dataType") === "Object" ? { prefix: m[1], role: m[2], color: c ? c[1] : "", full, desc: full.split("@")[0] } : null;
           });
           if (!units.length) continue;

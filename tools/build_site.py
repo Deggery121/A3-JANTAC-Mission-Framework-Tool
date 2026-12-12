@@ -125,7 +125,7 @@ def main():
                 if m:
                     squad = int(m.group(1))
                 role = re.search(r'"' + re.escape(prefix) + r'(\w+)"\] call FNC_GearScript', init).group(1)
-                color = re.search(r'"(RED|BLUE|GREEN)"\] call FNC_Autocolor', init)
+                color = re.search(r'"(RED|BLUE|GREEN|YELLOW)"\] call FNC_Autocolor', init)
                 units.append({"desc": desc.split("@")[0], "role": role, "color": color.group(1) if color else "",
                               "type": val(u["body"], "type"), "rank": val(a, "rank") or ""})
             groups.append({"squad": squad, "units": units})

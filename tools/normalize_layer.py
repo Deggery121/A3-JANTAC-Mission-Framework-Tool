@@ -29,6 +29,11 @@ import slot_order  # noqa: E402
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MASTER = os.path.join(ROOT, "master", "UnitLibrary.VR", "mission.sqm")
 COLOR_MAP = {"RED": "RED", "BLUE": "BLUE", "YELLOW": "RED", "GREEN": "BLUE"}
+MEDIC_ROLES = ("MD", "MED")
+# --keep-yellow: the layer has a third fire team already marked YELLOW (keep it, don't fold it into RED)
+if "--keep-yellow" in sys.argv:
+    sys.argv.remove("--keep-yellow")
+    COLOR_MAP["YELLOW"] = "YELLOW"
 KEEP_ATTRS = ["rank", "init", "description", "isPlayer", "isPlayable"]
 KEEP_CUSTOM = ["ace_isEngineer"]
 ACRE_PROP = "acre_sys_radio_edenSetup"
@@ -124,7 +129,7 @@ def main():
             c = re.search(r'\[this,\s*"(RED|BLUE|GREEN|YELLOW)"\]\s*call FNC_Autocolor', init) or \
                 re.search(r'\["(RED|BLUE|GREEN|YELLOW)",\s*this\]\s*execVM', init)
             leader = "@" in desc
-            if role == "MD":
+            if role in MEDIC_ROLES:
                 color = "GREEN"
             elif role in ("SL", "PL") or leader:
                 color = None

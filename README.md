@@ -159,7 +159,9 @@ python tools/build_site.py              # output in build/site/index.html
 - Each group has one leader tagged `@1'N`; HQ is 1'0; squads are 1'1..1'N with no gaps.
 - Groups are in callsign order (1'0 first) and units in the standard slot order
   (`tools/slot_order.py`): leader, platoon sergeant (always right after the platoon leader), other command slots, red team (TL first), blue team (TL first),
-  medics, then everyone else. `tools/normalize_layer.py` sorts a new layer into this order.
+  medics, then everyone else. A third fire team
+  (e.g. the WW2 USMC squads) is YELLOW and comes after blue; import it with `normalize_layer.py ... --keep-yellow`.
+  Medic roles are `MD` or `MED`. `tools/normalize_layer.py` sorts a new layer into this order.
 - Every unit is playable, has an empty inventory, and carries only the ACRE radio
   setup attribute with PRC-343 on the right channel (squad N → N, HQ → squads + 1).
 

@@ -12,7 +12,7 @@ class EditorData
 	};
 	class ItemIDProvider
 	{
-		nextID=554;
+		nextID=604;
 	};
 	class LayerIndexProvider
 	{
@@ -114,7 +114,7 @@ class Mission
 	};
 	class Entities
 	{
-		items=14;
+		items=15;
 		class Item0
 		{
 			dataType="Layer";
@@ -18404,6 +18404,1753 @@ class Mission
 				};
 			};
 			id=508;
+		};
+		class Item14
+		{
+			dataType="Layer";
+			name="USMC_ | USMC1943 | HQ + 5 squads";
+			class Entities
+			{
+				items=6;
+				class Item0
+				{
+					dataType="Group";
+					side="Independent";
+					class Entities
+					{
+						items=6;
+						class Item0
+						{
+							dataType="Object";
+							class PositionInfo
+							{
+								position[]={6820.7744,5.0014391,5093.4048};
+							};
+							side="Independent";
+							flags=7;
+							class Attributes
+							{
+								init="[this, ""USMC_SL""] call FNC_GearScript;";
+								description="Platoon Commander@1'0";
+								isPlayable=1;
+								class Inventory
+								{
+								};
+							};
+							id=598;
+							type="fow_s_usmc_officer";
+							class CustomAttributes
+							{
+								class Attribute0
+								{
+									property="acre_sys_radio_edenSetup";
+									expression="_this setVariable [""acre_sys_radio_setup"", _value, true]";
+									class Value
+									{
+										class data
+										{
+											singleType="STRING";
+											value="[[""ACRE_PRC343"",[1,6]],[""ACRE_PRC152"",1],[""ACRE_PRC117F"",1]]";
+										};
+									};
+								};
+								nAttributes=1;
+							};
+						};
+						class Item1
+						{
+							dataType="Object";
+							class PositionInfo
+							{
+								position[]={6828.3081,5.0014391,5091.7642};
+							};
+							side="Independent";
+							flags=5;
+							class Attributes
+							{
+								init="[this, ""USMC_TL""] call FNC_GearScript;";
+								description="Platoon Sergeant";
+								isPlayable=1;
+								class Inventory
+								{
+								};
+							};
+							id=599;
+							type="fow_s_usmc_teamleader";
+							class CustomAttributes
+							{
+								class Attribute0
+								{
+									property="acre_sys_radio_edenSetup";
+									expression="_this setVariable [""acre_sys_radio_setup"", _value, true]";
+									class Value
+									{
+										class data
+										{
+											singleType="STRING";
+											value="[[""ACRE_PRC343"",[1,6]],[""ACRE_PRC152"",1],[""ACRE_PRC117F"",1]]";
+										};
+									};
+								};
+								nAttributes=1;
+							};
+						};
+						class Item2
+						{
+							dataType="Object";
+							class PositionInfo
+							{
+								position[]={6818.3306,5.0014391,5094.481};
+							};
+							side="Independent";
+							flags=5;
+							class Attributes
+							{
+								init="[this, ""USMC_RTO""] call FNC_GearScript;";
+								description="RTO";
+								isPlayable=1;
+								class Inventory
+								{
+								};
+							};
+							id=603;
+							type="fow_s_usmc_radio_operator";
+							class CustomAttributes
+							{
+								class Attribute0
+								{
+									property="acre_sys_radio_edenSetup";
+									expression="_this setVariable [""acre_sys_radio_setup"", _value, true]";
+									class Value
+									{
+										class data
+										{
+											singleType="STRING";
+											value="[[""ACRE_PRC343"",[1,6]],[""ACRE_PRC152"",1],[""ACRE_PRC117F"",1]]";
+										};
+									};
+								};
+								nAttributes=1;
+							};
+						};
+						class Item3
+						{
+							dataType="Object";
+							class PositionInfo
+							{
+								position[]={6824.3008,5.0014391,5091.8813};
+							};
+							side="Independent";
+							flags=5;
+							class Attributes
+							{
+								init="[this, ""USMC_TL""] call FNC_GearScript;";
+								description="Platoon Guide";
+								isPlayable=1;
+								class Inventory
+								{
+								};
+							};
+							id=600;
+							type="fow_s_usmc_teamleader";
+							class CustomAttributes
+							{
+								class Attribute0
+								{
+									property="acre_sys_radio_edenSetup";
+									expression="_this setVariable [""acre_sys_radio_setup"", _value, true]";
+									class Value
+									{
+										class data
+										{
+											singleType="STRING";
+											value="[[""ACRE_PRC343"",[1,6]],[""ACRE_PRC152"",1],[""ACRE_PRC117F"",1]]";
+										};
+									};
+								};
+								nAttributes=1;
+							};
+						};
+						class Item4
+						{
+							dataType="Object";
+							class PositionInfo
+							{
+								position[]={6821.6924,5.0014391,5092.2251};
+							};
+							side="Independent";
+							flags=5;
+							class Attributes
+							{
+								init="[this, ""USMC_MED""] call FNC_GearScript; [this, ""GREEN""] call FNC_Autocolor;";
+								description="USN Hospital Corpsman";
+								isPlayable=1;
+								class Inventory
+								{
+								};
+							};
+							id=601;
+							type="fow_s_usmc_medic";
+							class CustomAttributes
+							{
+								class Attribute0
+								{
+									property="acre_sys_radio_edenSetup";
+									expression="_this setVariable [""acre_sys_radio_setup"", _value, true]";
+									class Value
+									{
+										class data
+										{
+											singleType="STRING";
+											value="[[""ACRE_PRC343"",[1,6]],[""ACRE_PRC152"",1],[""ACRE_PRC117F"",1]]";
+										};
+									};
+								};
+								nAttributes=1;
+							};
+						};
+						class Item5
+						{
+							dataType="Object";
+							class PositionInfo
+							{
+								position[]={6818.3657,5.0014391,5092.5942};
+							};
+							side="Independent";
+							flags=5;
+							class Attributes
+							{
+								init="[this, ""USMC_MED""] call FNC_GearScript; [this, ""GREEN""] call FNC_Autocolor;";
+								description="USN Hospital Corpsman";
+								isPlayable=1;
+								class Inventory
+								{
+								};
+							};
+							id=602;
+							type="fow_s_usmc_medic";
+							class CustomAttributes
+							{
+								class Attribute0
+								{
+									property="acre_sys_radio_edenSetup";
+									expression="_this setVariable [""acre_sys_radio_setup"", _value, true]";
+									class Value
+									{
+										class data
+										{
+											singleType="STRING";
+											value="[[""ACRE_PRC343"",[1,6]],[""ACRE_PRC152"",1],[""ACRE_PRC117F"",1]]";
+										};
+									};
+								};
+								nAttributes=1;
+							};
+						};
+					};
+					class Attributes
+					{
+					};
+					id=597;
+				};
+				class Item1
+				{
+					dataType="Group";
+					side="Independent";
+					class Entities
+					{
+						items=14;
+						class Item0
+						{
+							dataType="Object";
+							class PositionInfo
+							{
+								position[]={6852.5581,5.0014391,5096.0571};
+							};
+							side="Independent";
+							flags=7;
+							class Attributes
+							{
+								rank="SERGEANT";
+								init="[this, ""USMC_SL""] call FNC_GearScript;";
+								description="Squad Leader@1'1";
+								isPlayable=1;
+								class Inventory
+								{
+								};
+							};
+							id=556;
+							type="fow_s_usmc_officer";
+							class CustomAttributes
+							{
+								class Attribute0
+								{
+									property="acre_sys_radio_edenSetup";
+									expression="_this setVariable [""acre_sys_radio_setup"", _value, true]";
+									class Value
+									{
+										class data
+										{
+											singleType="STRING";
+											value="[[""ACRE_PRC343"",[1,1]],[""ACRE_PRC152"",1],[""ACRE_PRC117F"",1]]";
+										};
+									};
+								};
+								nAttributes=1;
+							};
+						};
+						class Item1
+						{
+							dataType="Object";
+							class PositionInfo
+							{
+								position[]={6852.376,5.0014391,5093.9575};
+							};
+							side="Independent";
+							flags=5;
+							class Attributes
+							{
+								rank="CORPORAL";
+								init="[this, ""USMC_RTO""] call FNC_GearScript;";
+								description="RTO";
+								isPlayable=1;
+								class Inventory
+								{
+								};
+							};
+							id=557;
+							type="fow_s_usmc_radio_operator";
+							class CustomAttributes
+							{
+								class Attribute0
+								{
+									property="acre_sys_radio_edenSetup";
+									expression="_this setVariable [""acre_sys_radio_setup"", _value, true]";
+									class Value
+									{
+										class data
+										{
+											singleType="STRING";
+											value="[[""ACRE_PRC343"",[1,1]],[""ACRE_PRC152"",1],[""ACRE_PRC117F"",1]]";
+										};
+									};
+								};
+								nAttributes=1;
+							};
+						};
+						class Item2
+						{
+							dataType="Object";
+							class PositionInfo
+							{
+								position[]={6852.4619,5.0014391,5091.5278};
+							};
+							side="Independent";
+							flags=5;
+							class Attributes
+							{
+								rank="CORPORAL";
+								init="[this, ""USMC_TL""] call FNC_GearScript; [this, ""RED""] call FNC_Autocolor;";
+								description="Red Team Leader";
+								isPlayable=1;
+								class Inventory
+								{
+								};
+							};
+							id=562;
+							type="fow_s_usmc_teamleader";
+							class CustomAttributes
+							{
+								class Attribute0
+								{
+									property="acre_sys_radio_edenSetup";
+									expression="_this setVariable [""acre_sys_radio_setup"", _value, true]";
+									class Value
+									{
+										class data
+										{
+											singleType="STRING";
+											value="[[""ACRE_PRC343"",[1,1]],[""ACRE_PRC152"",1],[""ACRE_PRC117F"",1]]";
+										};
+									};
+								};
+								nAttributes=1;
+							};
+						};
+						class Item3
+						{
+							dataType="Object";
+							class PositionInfo
+							{
+								position[]={6852.7197,5.0014391,5089.4067};
+							};
+							side="Independent";
+							flags=5;
+							class Attributes
+							{
+								init="[this, ""USMC_AR""] call FNC_GearScript; [this, ""RED""] call FNC_Autocolor;";
+								description="Red Autorifleman";
+								isPlayable=1;
+								class Inventory
+								{
+								};
+							};
+							id=563;
+							type="fow_s_usmc_bar_gunner";
+							class CustomAttributes
+							{
+								class Attribute0
+								{
+									property="acre_sys_radio_edenSetup";
+									expression="_this setVariable [""acre_sys_radio_setup"", _value, true]";
+									class Value
+									{
+										class data
+										{
+											singleType="STRING";
+											value="[[""ACRE_PRC343"",[1,1]],[""ACRE_PRC152"",1],[""ACRE_PRC117F"",1]]";
+										};
+									};
+								};
+								nAttributes=1;
+							};
+						};
+						class Item4
+						{
+							dataType="Object";
+							class PositionInfo
+							{
+								position[]={6852.5737,5.0014391,5087.4907};
+							};
+							side="Independent";
+							flags=5;
+							class Attributes
+							{
+								init="[this, ""USMC_AAR""] call FNC_GearScript; [this, ""RED""] call FNC_Autocolor;";
+								description="Red Assistant Autorifleman";
+								isPlayable=1;
+								class Inventory
+								{
+								};
+							};
+							id=564;
+							type="fow_s_usmc_bar_asst";
+							class CustomAttributes
+							{
+								class Attribute0
+								{
+									property="acre_sys_radio_edenSetup";
+									expression="_this setVariable [""acre_sys_radio_setup"", _value, true]";
+									class Value
+									{
+										class data
+										{
+											singleType="STRING";
+											value="[[""ACRE_PRC343"",[1,1]],[""ACRE_PRC152"",1],[""ACRE_PRC117F"",1]]";
+										};
+									};
+								};
+								nAttributes=1;
+							};
+						};
+						class Item5
+						{
+							dataType="Object";
+							class PositionInfo
+							{
+								position[]={6852.625,5.0014391,5085.7427};
+							};
+							side="Independent";
+							flags=5;
+							class Attributes
+							{
+								init="[this, ""USMC_RIF""] call FNC_GearScript; [this, ""RED""] call FNC_Autocolor;";
+								description="Red Rifleman";
+								isPlayable=1;
+								class Inventory
+								{
+								};
+							};
+							id=565;
+							type="fow_s_usmc_rifleman";
+							class CustomAttributes
+							{
+								class Attribute0
+								{
+									property="acre_sys_radio_edenSetup";
+									expression="_this setVariable [""acre_sys_radio_setup"", _value, true]";
+									class Value
+									{
+										class data
+										{
+											singleType="STRING";
+											value="[[""ACRE_PRC343"",[1,1]],[""ACRE_PRC152"",1],[""ACRE_PRC117F"",1]]";
+										};
+									};
+								};
+								nAttributes=1;
+							};
+						};
+						class Item6
+						{
+							dataType="Object";
+							class PositionInfo
+							{
+								position[]={6850.2451,5.0014391,5092.6528};
+							};
+							side="Independent";
+							flags=5;
+							class Attributes
+							{
+								rank="CORPORAL";
+								init="[this, ""USMC_TL""] call FNC_GearScript; [this, ""BLUE""] call FNC_Autocolor;";
+								description="Blue Team Leader";
+								isPlayable=1;
+								class Inventory
+								{
+								};
+							};
+							id=558;
+							type="fow_s_usmc_teamleader";
+							class CustomAttributes
+							{
+								class Attribute0
+								{
+									property="acre_sys_radio_edenSetup";
+									expression="_this setVariable [""acre_sys_radio_setup"", _value, true]";
+									class Value
+									{
+										class data
+										{
+											singleType="STRING";
+											value="[[""ACRE_PRC343"",[1,1]],[""ACRE_PRC152"",1],[""ACRE_PRC117F"",1]]";
+										};
+									};
+								};
+								nAttributes=1;
+							};
+						};
+						class Item7
+						{
+							dataType="Object";
+							class PositionInfo
+							{
+								position[]={6849.8828,5.0014391,5090.5435};
+							};
+							side="Independent";
+							flags=5;
+							class Attributes
+							{
+								init="[this, ""USMC_AR""] call FNC_GearScript; [this, ""BLUE""] call FNC_Autocolor;";
+								description="Blue Autorifleman";
+								isPlayable=1;
+								class Inventory
+								{
+								};
+							};
+							id=559;
+							type="fow_s_usmc_bar_gunner";
+							class CustomAttributes
+							{
+								class Attribute0
+								{
+									property="acre_sys_radio_edenSetup";
+									expression="_this setVariable [""acre_sys_radio_setup"", _value, true]";
+									class Value
+									{
+										class data
+										{
+											singleType="STRING";
+											value="[[""ACRE_PRC343"",[1,1]],[""ACRE_PRC152"",1],[""ACRE_PRC117F"",1]]";
+										};
+									};
+								};
+								nAttributes=1;
+							};
+						};
+						class Item8
+						{
+							dataType="Object";
+							class PositionInfo
+							{
+								position[]={6850.3257,5.0014391,5088.5278};
+							};
+							side="Independent";
+							flags=5;
+							class Attributes
+							{
+								init="[this, ""USMC_AAR""] call FNC_GearScript; [this, ""BLUE""] call FNC_Autocolor;";
+								description="Blue Assistant Autorifleman";
+								isPlayable=1;
+								class Inventory
+								{
+								};
+							};
+							id=560;
+							type="fow_s_usmc_bar_asst";
+							class CustomAttributes
+							{
+								class Attribute0
+								{
+									property="acre_sys_radio_edenSetup";
+									expression="_this setVariable [""acre_sys_radio_setup"", _value, true]";
+									class Value
+									{
+										class data
+										{
+											singleType="STRING";
+											value="[[""ACRE_PRC343"",[1,1]],[""ACRE_PRC152"",1],[""ACRE_PRC117F"",1]]";
+										};
+									};
+								};
+								nAttributes=1;
+							};
+						};
+						class Item9
+						{
+							dataType="Object";
+							class PositionInfo
+							{
+								position[]={6849.853,5.0014391,5086.0649};
+							};
+							side="Independent";
+							flags=5;
+							class Attributes
+							{
+								init="[this, ""USMC_RIF""] call FNC_GearScript; [this, ""BLUE""] call FNC_Autocolor;";
+								description="Blue Rifleman";
+								isPlayable=1;
+								class Inventory
+								{
+								};
+							};
+							id=561;
+							type="fow_s_usmc_rifleman";
+							class CustomAttributes
+							{
+								class Attribute0
+								{
+									property="acre_sys_radio_edenSetup";
+									expression="_this setVariable [""acre_sys_radio_setup"", _value, true]";
+									class Value
+									{
+										class data
+										{
+											singleType="STRING";
+											value="[[""ACRE_PRC343"",[1,1]],[""ACRE_PRC152"",1],[""ACRE_PRC117F"",1]]";
+										};
+									};
+								};
+								nAttributes=1;
+							};
+						};
+						class Item10
+						{
+							dataType="Object";
+							class PositionInfo
+							{
+								position[]={6854.3027,5.0014391,5093.0337};
+							};
+							side="Independent";
+							flags=5;
+							class Attributes
+							{
+								rank="CORPORAL";
+								init="[this, ""USMC_TL""] call FNC_GearScript; [this, ""YELLOW""] call FNC_Autocolor;";
+								description="Yellow Team Leader";
+								isPlayable=1;
+								class Inventory
+								{
+								};
+							};
+							id=566;
+							type="fow_s_usmc_teamleader";
+							class CustomAttributes
+							{
+								class Attribute0
+								{
+									property="acre_sys_radio_edenSetup";
+									expression="_this setVariable [""acre_sys_radio_setup"", _value, true]";
+									class Value
+									{
+										class data
+										{
+											singleType="STRING";
+											value="[[""ACRE_PRC343"",[1,1]],[""ACRE_PRC152"",1],[""ACRE_PRC117F"",1]]";
+										};
+									};
+								};
+								nAttributes=1;
+							};
+						};
+						class Item11
+						{
+							dataType="Object";
+							class PositionInfo
+							{
+								position[]={6854.7959,5.0014391,5090.6899};
+							};
+							side="Independent";
+							flags=5;
+							class Attributes
+							{
+								init="[this, ""USMC_AR""] call FNC_GearScript; [this, ""YELLOW""] call FNC_Autocolor;";
+								description="Yellow Autorifleman";
+								isPlayable=1;
+								class Inventory
+								{
+								};
+							};
+							id=567;
+							type="fow_s_usmc_bar_gunner";
+							class CustomAttributes
+							{
+								class Attribute0
+								{
+									property="acre_sys_radio_edenSetup";
+									expression="_this setVariable [""acre_sys_radio_setup"", _value, true]";
+									class Value
+									{
+										class data
+										{
+											singleType="STRING";
+											value="[[""ACRE_PRC343"",[1,1]],[""ACRE_PRC152"",1],[""ACRE_PRC117F"",1]]";
+										};
+									};
+								};
+								nAttributes=1;
+							};
+						};
+						class Item12
+						{
+							dataType="Object";
+							class PositionInfo
+							{
+								position[]={6855.0811,5.0014391,5088.3638};
+							};
+							side="Independent";
+							flags=5;
+							class Attributes
+							{
+								init="[this, ""USMC_AAR""] call FNC_GearScript; [this, ""YELLOW""] call FNC_Autocolor;";
+								description="Yellow Assistant Autorifleman";
+								isPlayable=1;
+								class Inventory
+								{
+								};
+							};
+							id=568;
+							type="fow_s_usmc_bar_asst";
+							class CustomAttributes
+							{
+								class Attribute0
+								{
+									property="acre_sys_radio_edenSetup";
+									expression="_this setVariable [""acre_sys_radio_setup"", _value, true]";
+									class Value
+									{
+										class data
+										{
+											singleType="STRING";
+											value="[[""ACRE_PRC343"",[1,1]],[""ACRE_PRC152"",1],[""ACRE_PRC117F"",1]]";
+										};
+									};
+								};
+								nAttributes=1;
+							};
+						};
+						class Item13
+						{
+							dataType="Object";
+							class PositionInfo
+							{
+								position[]={6854.8418,5.0014391,5086.6919};
+							};
+							side="Independent";
+							flags=5;
+							class Attributes
+							{
+								init="[this, ""USMC_RIF""] call FNC_GearScript; [this, ""YELLOW""] call FNC_Autocolor;";
+								description="Yellow Rifleman";
+								isPlayable=1;
+								class Inventory
+								{
+								};
+							};
+							id=569;
+							type="fow_s_usmc_rifleman";
+							class CustomAttributes
+							{
+								class Attribute0
+								{
+									property="acre_sys_radio_edenSetup";
+									expression="_this setVariable [""acre_sys_radio_setup"", _value, true]";
+									class Value
+									{
+										class data
+										{
+											singleType="STRING";
+											value="[[""ACRE_PRC343"",[1,1]],[""ACRE_PRC152"",1],[""ACRE_PRC117F"",1]]";
+										};
+									};
+								};
+								nAttributes=1;
+							};
+						};
+					};
+					class Attributes
+					{
+					};
+					id=555;
+				};
+				class Item2
+				{
+					dataType="Group";
+					side="Independent";
+					class Entities
+					{
+						items=14;
+						class Item0
+						{
+							dataType="Object";
+							class PositionInfo
+							{
+								position[]={6822.1313,5.2204485,5124.2651};
+							};
+							side="Independent";
+							flags=7;
+							class Attributes
+							{
+								rank="SERGEANT";
+								init="[this, ""USMC_SL""] call FNC_GearScript;";
+								description="Squad Leader@1'2";
+								isPlayable=1;
+								class Inventory
+								{
+								};
+							};
+							id=571;
+							type="fow_s_usmc_officer";
+							atlOffset=0.2190094;
+							class CustomAttributes
+							{
+								class Attribute0
+								{
+									property="acre_sys_radio_edenSetup";
+									expression="_this setVariable [""acre_sys_radio_setup"", _value, true]";
+									class Value
+									{
+										class data
+										{
+											singleType="STRING";
+											value="[[""ACRE_PRC343"",[1,2]],[""ACRE_PRC152"",1],[""ACRE_PRC117F"",1]]";
+										};
+									};
+								};
+								nAttributes=1;
+							};
+						};
+						class Item1
+						{
+							dataType="Object";
+							class PositionInfo
+							{
+								position[]={6821.9502,5.1264467,5122.1675};
+							};
+							side="Independent";
+							flags=5;
+							class Attributes
+							{
+								init="[this, ""USMC_RTO""] call FNC_GearScript;";
+								description="RTO";
+								isPlayable=1;
+								class Inventory
+								{
+								};
+							};
+							id=572;
+							type="fow_s_usmc_radio_operator";
+							atlOffset=0.12500763;
+							class CustomAttributes
+							{
+								class Attribute0
+								{
+									property="acre_sys_radio_edenSetup";
+									expression="_this setVariable [""acre_sys_radio_setup"", _value, true]";
+									class Value
+									{
+										class data
+										{
+											singleType="STRING";
+											value="[[""ACRE_PRC343"",[1,2]],[""ACRE_PRC152"",1],[""ACRE_PRC117F"",1]]";
+										};
+									};
+								};
+								nAttributes=1;
+							};
+						};
+						class Item2
+						{
+							dataType="Object";
+							class PositionInfo
+							{
+								position[]={6822.0361,5.0014391,5119.7358};
+							};
+							side="Independent";
+							flags=5;
+							class Attributes
+							{
+								rank="CORPORAL";
+								init="[this, ""USMC_TL""] call FNC_GearScript; [this, ""RED""] call FNC_Autocolor;";
+								description="Red Team Leader";
+								isPlayable=1;
+								class Inventory
+								{
+								};
+							};
+							id=577;
+							type="fow_s_usmc_teamleader";
+							class CustomAttributes
+							{
+								class Attribute0
+								{
+									property="acre_sys_radio_edenSetup";
+									expression="_this setVariable [""acre_sys_radio_setup"", _value, true]";
+									class Value
+									{
+										class data
+										{
+											singleType="STRING";
+											value="[[""ACRE_PRC343"",[1,2]],[""ACRE_PRC152"",1],[""ACRE_PRC117F"",1]]";
+										};
+									};
+								};
+								nAttributes=1;
+							};
+						};
+						class Item3
+						{
+							dataType="Object";
+							class PositionInfo
+							{
+								position[]={6822.2939,5.0014391,5117.6147};
+							};
+							side="Independent";
+							flags=5;
+							class Attributes
+							{
+								init="[this, ""USMC_AR""] call FNC_GearScript; [this, ""RED""] call FNC_Autocolor;";
+								description="Red Autorifleman";
+								isPlayable=1;
+								class Inventory
+								{
+								};
+							};
+							id=578;
+							type="fow_s_usmc_bar_gunner";
+							class CustomAttributes
+							{
+								class Attribute0
+								{
+									property="acre_sys_radio_edenSetup";
+									expression="_this setVariable [""acre_sys_radio_setup"", _value, true]";
+									class Value
+									{
+										class data
+										{
+											singleType="STRING";
+											value="[[""ACRE_PRC343"",[1,2]],[""ACRE_PRC152"",1],[""ACRE_PRC117F"",1]]";
+										};
+									};
+								};
+								nAttributes=1;
+							};
+						};
+						class Item4
+						{
+							dataType="Object";
+							class PositionInfo
+							{
+								position[]={6822.1479,5.0014391,5115.6987};
+							};
+							side="Independent";
+							flags=5;
+							class Attributes
+							{
+								init="[this, ""USMC_AAR""] call FNC_GearScript; [this, ""RED""] call FNC_Autocolor;";
+								description="Red Assistant Autorifleman";
+								isPlayable=1;
+								class Inventory
+								{
+								};
+							};
+							id=579;
+							type="fow_s_usmc_bar_asst";
+							class CustomAttributes
+							{
+								class Attribute0
+								{
+									property="acre_sys_radio_edenSetup";
+									expression="_this setVariable [""acre_sys_radio_setup"", _value, true]";
+									class Value
+									{
+										class data
+										{
+											singleType="STRING";
+											value="[[""ACRE_PRC343"",[1,2]],[""ACRE_PRC152"",1],[""ACRE_PRC117F"",1]]";
+										};
+									};
+								};
+								nAttributes=1;
+							};
+						};
+						class Item5
+						{
+							dataType="Object";
+							class PositionInfo
+							{
+								position[]={6822.1992,5.0014391,5113.9507};
+							};
+							side="Independent";
+							flags=5;
+							class Attributes
+							{
+								init="[this, ""USMC_RIF""] call FNC_GearScript; [this, ""RED""] call FNC_Autocolor;";
+								description="Red Rifleman";
+								isPlayable=1;
+								class Inventory
+								{
+								};
+							};
+							id=580;
+							type="fow_s_usmc_rifleman";
+							class CustomAttributes
+							{
+								class Attribute0
+								{
+									property="acre_sys_radio_edenSetup";
+									expression="_this setVariable [""acre_sys_radio_setup"", _value, true]";
+									class Value
+									{
+										class data
+										{
+											singleType="STRING";
+											value="[[""ACRE_PRC343"",[1,2]],[""ACRE_PRC152"",1],[""ACRE_PRC117F"",1]]";
+										};
+									};
+								};
+								nAttributes=1;
+							};
+						};
+						class Item6
+						{
+							dataType="Object";
+							class PositionInfo
+							{
+								position[]={6819.8193,5.0014391,5120.8608};
+							};
+							side="Independent";
+							flags=5;
+							class Attributes
+							{
+								rank="CORPORAL";
+								init="[this, ""USMC_TL""] call FNC_GearScript; [this, ""BLUE""] call FNC_Autocolor;";
+								description="Blue Team Leader";
+								isPlayable=1;
+								class Inventory
+								{
+								};
+							};
+							id=573;
+							type="fow_s_usmc_teamleader";
+							class CustomAttributes
+							{
+								class Attribute0
+								{
+									property="acre_sys_radio_edenSetup";
+									expression="_this setVariable [""acre_sys_radio_setup"", _value, true]";
+									class Value
+									{
+										class data
+										{
+											singleType="STRING";
+											value="[[""ACRE_PRC343"",[1,2]],[""ACRE_PRC152"",1],[""ACRE_PRC117F"",1]]";
+										};
+									};
+								};
+								nAttributes=1;
+							};
+						};
+						class Item7
+						{
+							dataType="Object";
+							class PositionInfo
+							{
+								position[]={6819.457,5.0014391,5118.7515};
+							};
+							side="Independent";
+							flags=5;
+							class Attributes
+							{
+								init="[this, ""USMC_AR""] call FNC_GearScript; [this, ""BLUE""] call FNC_Autocolor;";
+								description="Blue Autorifleman";
+								isPlayable=1;
+								class Inventory
+								{
+								};
+							};
+							id=574;
+							type="fow_s_usmc_bar_gunner";
+							class CustomAttributes
+							{
+								class Attribute0
+								{
+									property="acre_sys_radio_edenSetup";
+									expression="_this setVariable [""acre_sys_radio_setup"", _value, true]";
+									class Value
+									{
+										class data
+										{
+											singleType="STRING";
+											value="[[""ACRE_PRC343"",[1,2]],[""ACRE_PRC152"",1],[""ACRE_PRC117F"",1]]";
+										};
+									};
+								};
+								nAttributes=1;
+							};
+						};
+						class Item8
+						{
+							dataType="Object";
+							class PositionInfo
+							{
+								position[]={6819.8999,5.0014391,5116.7358};
+							};
+							side="Independent";
+							flags=5;
+							class Attributes
+							{
+								init="[this, ""USMC_AAR""] call FNC_GearScript; [this, ""BLUE""] call FNC_Autocolor;";
+								description="Blue Assistant Autorifleman";
+								isPlayable=1;
+								class Inventory
+								{
+								};
+							};
+							id=575;
+							type="fow_s_usmc_bar_asst";
+							class CustomAttributes
+							{
+								class Attribute0
+								{
+									property="acre_sys_radio_edenSetup";
+									expression="_this setVariable [""acre_sys_radio_setup"", _value, true]";
+									class Value
+									{
+										class data
+										{
+											singleType="STRING";
+											value="[[""ACRE_PRC343"",[1,2]],[""ACRE_PRC152"",1],[""ACRE_PRC117F"",1]]";
+										};
+									};
+								};
+								nAttributes=1;
+							};
+						};
+						class Item9
+						{
+							dataType="Object";
+							class PositionInfo
+							{
+								position[]={6819.4272,5.0014391,5114.2729};
+							};
+							side="Independent";
+							flags=5;
+							class Attributes
+							{
+								init="[this, ""USMC_RIF""] call FNC_GearScript; [this, ""BLUE""] call FNC_Autocolor;";
+								description="Blue Rifleman";
+								isPlayable=1;
+								class Inventory
+								{
+								};
+							};
+							id=576;
+							type="fow_s_usmc_rifleman";
+							class CustomAttributes
+							{
+								class Attribute0
+								{
+									property="acre_sys_radio_edenSetup";
+									expression="_this setVariable [""acre_sys_radio_setup"", _value, true]";
+									class Value
+									{
+										class data
+										{
+											singleType="STRING";
+											value="[[""ACRE_PRC343"",[1,2]],[""ACRE_PRC152"",1],[""ACRE_PRC117F"",1]]";
+										};
+									};
+								};
+								nAttributes=1;
+							};
+						};
+						class Item10
+						{
+							dataType="Object";
+							class PositionInfo
+							{
+								position[]={6823.877,5.0064516,5121.2417};
+							};
+							side="Independent";
+							flags=5;
+							class Attributes
+							{
+								rank="CORPORAL";
+								init="[this, ""USMC_TL""] call FNC_GearScript; [this, ""YELLOW""] call FNC_Autocolor;";
+								description="Yellow Team Leader";
+								isPlayable=1;
+								class Inventory
+								{
+								};
+							};
+							id=581;
+							type="fow_s_usmc_teamleader";
+							atlOffset=0.0050125122;
+							class CustomAttributes
+							{
+								class Attribute0
+								{
+									property="acre_sys_radio_edenSetup";
+									expression="_this setVariable [""acre_sys_radio_setup"", _value, true]";
+									class Value
+									{
+										class data
+										{
+											singleType="STRING";
+											value="[[""ACRE_PRC343"",[1,2]],[""ACRE_PRC152"",1],[""ACRE_PRC117F"",1]]";
+										};
+									};
+								};
+								nAttributes=1;
+							};
+						};
+						class Item11
+						{
+							dataType="Object";
+							class PositionInfo
+							{
+								position[]={6824.3701,5.0014391,5118.896};
+							};
+							side="Independent";
+							flags=5;
+							class Attributes
+							{
+								init="[this, ""USMC_AR""] call FNC_GearScript; [this, ""YELLOW""] call FNC_Autocolor;";
+								description="Yellow Autorifleman";
+								isPlayable=1;
+								class Inventory
+								{
+								};
+							};
+							id=582;
+							type="fow_s_usmc_bar_gunner";
+							class CustomAttributes
+							{
+								class Attribute0
+								{
+									property="acre_sys_radio_edenSetup";
+									expression="_this setVariable [""acre_sys_radio_setup"", _value, true]";
+									class Value
+									{
+										class data
+										{
+											singleType="STRING";
+											value="[[""ACRE_PRC343"",[1,2]],[""ACRE_PRC152"",1],[""ACRE_PRC117F"",1]]";
+										};
+									};
+								};
+								nAttributes=1;
+							};
+						};
+						class Item12
+						{
+							dataType="Object";
+							class PositionInfo
+							{
+								position[]={6824.6553,5.0014391,5116.5718};
+							};
+							side="Independent";
+							flags=5;
+							class Attributes
+							{
+								init="[this, ""USMC_AAR""] call FNC_GearScript; [this, ""YELLOW""] call FNC_Autocolor;";
+								description="Yellow Assistant Autorifleman";
+								isPlayable=1;
+								class Inventory
+								{
+								};
+							};
+							id=583;
+							type="fow_s_usmc_bar_asst";
+							class CustomAttributes
+							{
+								class Attribute0
+								{
+									property="acre_sys_radio_edenSetup";
+									expression="_this setVariable [""acre_sys_radio_setup"", _value, true]";
+									class Value
+									{
+										class data
+										{
+											singleType="STRING";
+											value="[[""ACRE_PRC343"",[1,2]],[""ACRE_PRC152"",1],[""ACRE_PRC117F"",1]]";
+										};
+									};
+								};
+								nAttributes=1;
+							};
+						};
+						class Item13
+						{
+							dataType="Object";
+							class PositionInfo
+							{
+								position[]={6824.415,5.0014391,5114.8999};
+							};
+							side="Independent";
+							flags=5;
+							class Attributes
+							{
+								init="[this, ""USMC_RIF""] call FNC_GearScript; [this, ""YELLOW""] call FNC_Autocolor;";
+								description="Yellow Rifleman";
+								isPlayable=1;
+								class Inventory
+								{
+								};
+							};
+							id=584;
+							type="fow_s_usmc_rifleman";
+							class CustomAttributes
+							{
+								class Attribute0
+								{
+									property="acre_sys_radio_edenSetup";
+									expression="_this setVariable [""acre_sys_radio_setup"", _value, true]";
+									class Value
+									{
+										class data
+										{
+											singleType="STRING";
+											value="[[""ACRE_PRC343"",[1,2]],[""ACRE_PRC152"",1],[""ACRE_PRC117F"",1]]";
+										};
+									};
+								};
+								nAttributes=1;
+							};
+						};
+					};
+					class Attributes
+					{
+					};
+					id=570;
+					atlOffset=0.2190094;
+				};
+				class Item3
+				{
+					dataType="Group";
+					side="Independent";
+					class Entities
+					{
+						items=3;
+						class Item0
+						{
+							dataType="Object";
+							class PositionInfo
+							{
+								position[]={6843.752,5.0014391,5132.0391};
+								angles[]={-0,1.6451125,0};
+							};
+							side="Independent";
+							flags=7;
+							class Attributes
+							{
+								rank="SERGEANT";
+								init="[this, ""USMC_TANK""] call FNC_GearScript;";
+								description="Tank Commander@1'3";
+								isPlayable=1;
+								class Inventory
+								{
+								};
+							};
+							id=590;
+							type="fow_s_usmc_crewman";
+							class CustomAttributes
+							{
+								class Attribute0
+								{
+									property="acre_sys_radio_edenSetup";
+									expression="_this setVariable [""acre_sys_radio_setup"", _value, true]";
+									class Value
+									{
+										class data
+										{
+											singleType="STRING";
+											value="[[""ACRE_PRC343"",[1,3]],[""ACRE_PRC152"",1],[""ACRE_PRC117F"",1]]";
+										};
+									};
+								};
+								nAttributes=1;
+							};
+						};
+						class Item1
+						{
+							dataType="Object";
+							class PositionInfo
+							{
+								position[]={6842.333,5.0014391,5131.271};
+								angles[]={-0,1.6451125,0};
+							};
+							side="Independent";
+							flags=5;
+							class Attributes
+							{
+								init="[this, ""USMC_TANK""] call FNC_GearScript;";
+								description="Gunner";
+								isPlayable=1;
+								class Inventory
+								{
+								};
+							};
+							id=591;
+							type="fow_s_usmc_crewman";
+							class CustomAttributes
+							{
+								class Attribute0
+								{
+									property="acre_sys_radio_edenSetup";
+									expression="_this setVariable [""acre_sys_radio_setup"", _value, true]";
+									class Value
+									{
+										class data
+										{
+											singleType="STRING";
+											value="[[""ACRE_PRC343"",[1,3]],[""ACRE_PRC152"",1],[""ACRE_PRC117F"",1]]";
+										};
+									};
+								};
+								nAttributes=1;
+							};
+						};
+						class Item2
+						{
+							dataType="Object";
+							class PositionInfo
+							{
+								position[]={6842.333,5.0014391,5131.271};
+								angles[]={-0,1.6451125,0};
+							};
+							side="Independent";
+							flags=5;
+							class Attributes
+							{
+								init="[this, ""USMC_TANK""] call FNC_GearScript;";
+								description="Driver";
+								isPlayable=1;
+								class Inventory
+								{
+								};
+							};
+							id=592;
+							type="fow_s_usmc_crewman";
+							class CustomAttributes
+							{
+								class Attribute0
+								{
+									property="acre_sys_radio_edenSetup";
+									expression="_this setVariable [""acre_sys_radio_setup"", _value, true]";
+									class Value
+									{
+										class data
+										{
+											singleType="STRING";
+											value="[[""ACRE_PRC343"",[1,3]],[""ACRE_PRC152"",1],[""ACRE_PRC117F"",1]]";
+										};
+									};
+								};
+								nAttributes=1;
+							};
+						};
+					};
+					class Attributes
+					{
+					};
+					id=589;
+				};
+				class Item4
+				{
+					dataType="Group";
+					side="Independent";
+					class Entities
+					{
+						items=3;
+						class Item0
+						{
+							dataType="Object";
+							class PositionInfo
+							{
+								position[]={6842.333,5.0014391,5131.271};
+								angles[]={-0,1.6451125,0};
+							};
+							side="Independent";
+							flags=7;
+							class Attributes
+							{
+								rank="SERGEANT";
+								init="[this, ""USMC_TANK""] call FNC_GearScript;";
+								description="Tank Commander@1'4";
+								isPlayable=1;
+								class Inventory
+								{
+								};
+							};
+							id=594;
+							type="fow_s_usmc_crewman";
+							class CustomAttributes
+							{
+								class Attribute0
+								{
+									property="acre_sys_radio_edenSetup";
+									expression="_this setVariable [""acre_sys_radio_setup"", _value, true]";
+									class Value
+									{
+										class data
+										{
+											singleType="STRING";
+											value="[[""ACRE_PRC343"",[1,4]],[""ACRE_PRC152"",1],[""ACRE_PRC117F"",1]]";
+										};
+									};
+								};
+								nAttributes=1;
+							};
+						};
+						class Item1
+						{
+							dataType="Object";
+							class PositionInfo
+							{
+								position[]={6845.0088,5.0014391,5133.0327};
+								angles[]={-0,1.6451125,0};
+							};
+							side="Independent";
+							flags=5;
+							class Attributes
+							{
+								init="[this, ""USMC_TANK""] call FNC_GearScript;";
+								description="Gunner";
+								isPlayable=1;
+								class Inventory
+								{
+								};
+							};
+							id=595;
+							type="fow_s_usmc_crewman";
+							class CustomAttributes
+							{
+								class Attribute0
+								{
+									property="acre_sys_radio_edenSetup";
+									expression="_this setVariable [""acre_sys_radio_setup"", _value, true]";
+									class Value
+									{
+										class data
+										{
+											singleType="STRING";
+											value="[[""ACRE_PRC343"",[1,4]],[""ACRE_PRC152"",1],[""ACRE_PRC117F"",1]]";
+										};
+									};
+								};
+								nAttributes=1;
+							};
+						};
+						class Item2
+						{
+							dataType="Object";
+							class PositionInfo
+							{
+								position[]={6842.333,5.0014391,5131.271};
+								angles[]={-0,1.6451125,0};
+							};
+							side="Independent";
+							flags=5;
+							class Attributes
+							{
+								init="[this, ""USMC_TANK""] call FNC_GearScript;";
+								description="Driver";
+								isPlayable=1;
+								class Inventory
+								{
+								};
+							};
+							id=596;
+							type="fow_s_usmc_crewman";
+							class CustomAttributes
+							{
+								class Attribute0
+								{
+									property="acre_sys_radio_edenSetup";
+									expression="_this setVariable [""acre_sys_radio_setup"", _value, true]";
+									class Value
+									{
+										class data
+										{
+											singleType="STRING";
+											value="[[""ACRE_PRC343"",[1,4]],[""ACRE_PRC152"",1],[""ACRE_PRC117F"",1]]";
+										};
+									};
+								};
+								nAttributes=1;
+							};
+						};
+					};
+					class Attributes
+					{
+					};
+					id=593;
+				};
+				class Item5
+				{
+					dataType="Group";
+					side="Independent";
+					class Entities
+					{
+						items=3;
+						class Item0
+						{
+							dataType="Object";
+							class PositionInfo
+							{
+								position[]={6841.1411,5.0014391,5072.0674};
+								angles[]={-0,1.7197077,0};
+							};
+							side="Independent";
+							flags=4;
+							class Attributes
+							{
+								init="[this, ""USMC_PIL""] call FNC_GearScript;";
+								description="Billiard Leader@1'5";
+								isPlayable=1;
+								class Inventory
+								{
+								};
+							};
+							id=588;
+							type="sab_fl_pilot_green";
+							class CustomAttributes
+							{
+								class Attribute0
+								{
+									property="acre_sys_radio_edenSetup";
+									expression="_this setVariable [""acre_sys_radio_setup"", _value, true]";
+									class Value
+									{
+										class data
+										{
+											singleType="STRING";
+											value="[[""ACRE_PRC343"",[1,5]],[""ACRE_PRC152"",1],[""ACRE_PRC117F"",1]]";
+										};
+									};
+								};
+								nAttributes=1;
+							};
+						};
+						class Item1
+						{
+							dataType="Object";
+							class PositionInfo
+							{
+								position[]={6826.9888,5.0014391,5079.8779};
+								angles[]={-0,1.7197077,0};
+							};
+							side="Independent";
+							flags=6;
+							class Attributes
+							{
+								init="[this, ""USMC_PIL""] call FNC_GearScript;";
+								description="Billiard Two";
+								isPlayable=1;
+								class Inventory
+								{
+								};
+							};
+							id=587;
+							type="sab_fl_pilot_green";
+							class CustomAttributes
+							{
+								class Attribute0
+								{
+									property="acre_sys_radio_edenSetup";
+									expression="_this setVariable [""acre_sys_radio_setup"", _value, true]";
+									class Value
+									{
+										class data
+										{
+											singleType="STRING";
+											value="[[""ACRE_PRC343"",[1,5]],[""ACRE_PRC152"",1],[""ACRE_PRC117F"",1]]";
+										};
+									};
+								};
+								nAttributes=1;
+							};
+						};
+						class Item2
+						{
+							dataType="Object";
+							class PositionInfo
+							{
+								position[]={6817.1958,5.0014391,5071.6201};
+								angles[]={-0,1.7035111,0};
+							};
+							side="Independent";
+							flags=4;
+							class Attributes
+							{
+								init="[this, ""USMC_PIL""] call FNC_GearScript;";
+								description="Billiard Three";
+								isPlayable=1;
+								class Inventory
+								{
+								};
+							};
+							id=586;
+							type="sab_fl_pilot_green";
+							class CustomAttributes
+							{
+								class Attribute0
+								{
+									property="acre_sys_radio_edenSetup";
+									expression="_this setVariable [""acre_sys_radio_setup"", _value, true]";
+									class Value
+									{
+										class data
+										{
+											singleType="STRING";
+											value="[[""ACRE_PRC343"",[1,5]],[""ACRE_PRC152"",1],[""ACRE_PRC117F"",1]]";
+										};
+									};
+								};
+								nAttributes=1;
+							};
+						};
+					};
+					class Attributes
+					{
+					};
+					id=585;
+				};
+			};
+			id=554;
+			atlOffset=0.0068440437;
 		};
 	};
 };

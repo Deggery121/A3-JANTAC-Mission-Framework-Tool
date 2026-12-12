@@ -18,7 +18,7 @@ MASTER = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, "master", "Uni
 CONFIG = json.load(open(os.path.join(ROOT, "packages.json")))
 
 INIT_RE = re.compile(r'^\[this, "([A-Za-z0-9]+_)([A-Za-z0-9]+)"\] call FNC_GearScript;'
-                     r'(?: \[this, "(RED|BLUE|GREEN)"\] call FNC_Autocolor;)?$')
+                     r'(?: \[this, "(RED|BLUE|GREEN|YELLOW)"\] call FNC_Autocolor;)?$')
 ACRE_PROP = '"acre_sys_radio_edenSetup"'
 ALLOWED_UNIT_ATTRS = {"rank", "init", "description", "isPlayer", "isPlayable", "Inventory"}
 LAYER_RE = re.compile(r"^([A-Za-z0-9]+_) \| ([A-Za-z0-9]+) \| HQ \+ (\d+) squads?$")
@@ -140,11 +140,11 @@ for layer in layers:
                 err(f"{who}: uses prefix {p} inside the {prefix} layer")
             elif p in roles and role not in roles[p]:
                 err(f"{who}: role {p}{role} does not exist in {prefix_file.get(p)}")
-            if role == "MD" and color != "GREEN":
+            if role in ("MD", "MED") and color != "GREEN":
                 err(f"{who}: medics must be GREEN")
             if role in ("SL", "PL") and color:
                 err(f"{who}: SL/PL roles must have no team color")
-            if role not in ("MD", "SL", "PL") and color == "GREEN":
+            if role not in ("MD", "MED", "SL", "PL") and color == "GREEN":
                 err(f"{who}: GREEN is reserved for medics")
             lm = re.search(r"@(.*)$", desc)
             if lm:
