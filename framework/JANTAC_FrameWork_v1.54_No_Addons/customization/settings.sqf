@@ -19,6 +19,8 @@ if (!isDedicated) then {
 
 	FW_DebugMessagesEnabled = true; //Only disable debug messages when the mission is released
 
+	FW_HideJoinMessages = true; //Hides "connecting / connected / disconnected" and modified data file messages in chat
+
 	setViewDistance 1200; //View distance for the player, they can override this with MCC but it's useful to set a base
 
 	call FNC_forceTerrainGrid; //uncomment this to force high terrain setting. This will prevent faraway objects from appearing as floating. Useful for missions with long sightlines. Should always be used in TvTs.

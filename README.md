@@ -57,7 +57,9 @@ own default (BLUFOR, OPFOR and civilians as player teams, no time limit, view di
 except that debug messages start off,
 and only changes what you change: team names per side and whether players or AI play them,
 respawn tickets per player team, time limit and message, view distances, debug messages, forced
-terrain detail and the ACE cook-off switches. The old file is kept as `settings.sqf.bak`.
+terrain detail and the ACE cook-off switches. **Hide join/leave messages** (on by default) sets `FW_HideJoinMessages`; both frameworks'
+`initPlayerLocal.sqf` filter "connecting / connected / disconnected" and "uses modified data file" out of chat while it is
+true, and treat a missing setting as true, so the filter works without the framework. The old file is kept as `settings.sqf.bak`.
 
 **Custom units** tab: build your own HQ and squads from every unit in the library, mixing
 packages if you like. Start from a package or from empty, add slots from the list, reorder,

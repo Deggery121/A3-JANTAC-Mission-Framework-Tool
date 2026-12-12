@@ -804,6 +804,7 @@ legend { font-family: var(--font-display); font-weight: 700; font-size: 17px; pa
             <div class="field"><label for="fs-pvd">Player view distance (m)</label><input id="fs-pvd" type="number" min="200" step="100"></div>
           </div>
           <label class="check"><input type="checkbox" id="fs-debug"><span>Debug messages<small>Turn them off when the mission is released.</small></span></label>
+          <label class="check"><input type="checkbox" id="fs-hidejoin"><span>Hide join/leave messages<small>Hides “connecting”, “connected”, “disconnected” and “uses modified data file” in chat (<code>FW_HideJoinMessages</code>, used by initPlayerLocal.sqf).</small></span></label>
           <label class="check"><input type="checkbox" id="fs-grid"><span>Force high terrain detail<small>Stops faraway objects from floating. Useful for long sightlines; should always be on in TvTs.</small></span></label>
         </fieldset>
         <fieldset>
@@ -2095,7 +2096,7 @@ legend { font-family: var(--font-display); font-weight: 700; font-size: 17px; pa
     { key: "resistance", label: "INDFOR", sqf: "resistance", resp: "guer", side: "Independent", note: "Local Militia", extra: " (aka independent aka greenfor)" },
   ];
   const fsDefaults = () => ({
-    cook: false, ammo: false, svd: "2000", tl: "0", tlmsg: "TIME LIMIT REACHED!", debug: false, pvd: "1200", grid: true,
+    cook: false, ammo: false, svd: "2000", tl: "0", tlmsg: "TIME LIMIT REACHED!", debug: false, hidejoin: true, pvd: "1200", grid: true,
     teams: {
       west: { on: true, name: "BLUFOR", type: "player", tickets: "0" },
       east: { on: true, name: "OPFOR", type: "player", tickets: "0" },
@@ -2126,6 +2127,7 @@ legend { font-family: var(--font-display); font-weight: 700; font-size: 17px; pa
     });
     out.push("", "};", "", "if (!isDedicated) then {", "");
     out.push("\tFW_DebugMessagesEnabled = " + (fsd.debug ? "true" : "false") + "; //Only disable debug messages when the mission is released", "");
+    out.push("\tFW_HideJoinMessages = " + (fsd.hidejoin === false ? "false" : "true") + "; //Hides \"connecting / connected / disconnected\" and modified data file messages in chat", "");
     out.push("\tsetViewDistance " + intOr(fsd.pvd, "1200") + "; //View distance for the player, they can override this with MCC but it's useful to set a base", "");
     out.push("\t" + (fsd.grid ? "" : "//") + "call FNC_forceTerrainGrid; //uncomment this to force high terrain setting. This will prevent faraway objects from appearing as floating. Useful for missions with long sightlines. Should always be used in TvTs.");
     out.push("\t", "\tswitch (side player) do { //Checks what team the player is on");
@@ -2178,12 +2180,12 @@ legend { font-family: var(--font-display); font-weight: 700; font-size: 17px; pa
     const touched = () => { if (!fsd.includeTouched) fsd.include = true; saveFsd(); updateFwSettings(); renderManifest(); };
     const fill = () => {
       ["svd", "tl", "tlmsg", "pvd"].forEach((k) => ($("fs-" + k).value = fsd[k]));
-      ["cook", "ammo", "debug", "grid"].forEach((k) => ($("fs-" + k).checked = !!fsd[k]));
+      ["cook", "ammo", "debug", "grid", "hidejoin"].forEach((k) => ($("fs-" + k).checked = k === "hidejoin" ? fsd[k] !== false : !!fsd[k]));
       renderFsTeams();
     };
     fill();
     ["svd", "tl", "tlmsg", "pvd"].forEach((k) => $("fs-" + k).addEventListener("input", (e) => { fsd[k] = e.target.value; touched(); }));
-    ["cook", "ammo", "debug", "grid"].forEach((k) => $("fs-" + k).addEventListener("change", (e) => { fsd[k] = e.target.checked; touched(); }));
+    ["cook", "ammo", "debug", "grid", "hidejoin"].forEach((k) => $("fs-" + k).addEventListener("change", (e) => { fsd[k] = e.target.checked; touched(); }));
     const onTeam = (e) => {
       const row = e.target.closest(".teamrow"), f = e.target.dataset.f;
       if (!row || !f) return;
