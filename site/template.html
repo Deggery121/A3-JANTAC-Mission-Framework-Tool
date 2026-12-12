@@ -2315,7 +2315,10 @@ legend { font-family: var(--font-display); font-weight: 700; font-size: 17px; pa
   const mapLabel = (w) => { const m = MAPS.find((x) => x.world === w); return m ? m.name : w; };
   // Player slots for the prefix: the units' player slots (headless client not counted) unless typed.
   const autoSlots = () => (state.source === "own" ? posInt(state.own.slots, 0) : slotsNow());
-  const slotsForPrefix = () => (mf.slotsEdited ? posInt(mf.slots, 0) : autoSlots());
+  // The count the app works out for the folder name stops at 40; a mission maker can still type a higher one.
+  const MAX_NAME_SLOTS = 40;
+  const autoNameSlots = () => { const n = autoSlots(); return n ? Math.min(n, MAX_NAME_SLOTS) : n; };
+  const slotsForPrefix = () => (mf.slotsEdited ? posInt(mf.slots, 0) : autoNameSlots());
   const prefixNow = () => (mf.type ? (slotsForPrefix() ? mf.type + slotsForPrefix() + "_" : null) : "");
   // The name without any CO30_/TVT40_ the mission maker typed, when the page adds the prefix itself.
   const baseName = () => { const nm = cleanMissionName(mf.name); return mf.type ? nm.replace(/^(CO|COOP|TVT)\d*_+/i, "") : nm; };
@@ -2453,12 +2456,13 @@ legend { font-family: var(--font-display); font-weight: 700; font-size: 17px; pa
       : '<span class="p">' + esc(prefixNow()) + "</span>" + esc(nm) + '<span class="w">.' + esc(worldNow()) + "</span>";
     $("f-type").value = mf.type;
     $("f-slots-row").hidden = !mf.type;
-    if (!mf.slotsEdited) $("f-slots").value = autoSlots() || "";
+    if (!mf.slotsEdited) $("f-slots").value = slotsForPrefix() || "";
     $("f-slots-auto").hidden = !mf.slotsEdited;
     $("f-issues").innerHTML = iss.map((x) => "<li>" + esc(x) + "</li>").join("");
     const changed = mf.name.trim() && nm && nm !== mf.name.trim();
     $("f-status").textContent = (changed ? "Your name becomes " + nm + (mf.type ? " after the prefix" : "") + ". " : "") +
-      (mf.include ? "Included: the download and “Create mission folder…” use this folder." : "Not used yet. Choose New mission in the Build step in the Units step to use it.");
+      (mf.include ? "Included: the download and “Create mission folder…” use this folder." : "Not used yet. Choose New mission in step 1 (Type) to use it.") +
+      ((mf.type && !mf.slotsEdited && autoSlots() > MAX_NAME_SLOTS) ? " The units have " + autoSlots() + " slots; the worked-out count stops at " + MAX_NAME_SLOTS + ". Type a number in Player slots to use another." : "");
     $("f-other-row").hidden = mf.world !== "__other";
     $("mf-inc").checked = mf.include;
     $("msqm-row").hidden = !mf.include;
