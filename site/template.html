@@ -287,6 +287,10 @@ details.howto code { font: 12.5px var(--font-mono); background: var(--sunken); p
 .stepsum { margin: 0 0 12px; padding-left: 22px; display: grid; gap: 6px; max-width: 760px; }
 .toolspage { max-width: 760px; }
 .tools.card { border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); padding: 16px; border-top: 1px solid var(--line); }
+body.typed #b-mode, body.typed #b-mode-q, body.typed #t2-row, body.typed .t3-check { display: none; }
+.buildmode { margin: 0 0 4px; color: var(--muted); }
+.buildmode b { color: var(--fg); }
+.typebar { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
 .tabs a[aria-current="page"] { color: var(--fg); border-bottom-color: var(--friendly); }
 .tabs a:focus-visible { outline: 2px solid var(--friendly); outline-offset: 2px; }
 
@@ -467,10 +471,12 @@ legend { font-family: var(--font-display); font-weight: 700; font-size: 17px; pa
 
   <nav class="tabs" aria-label="Steps">
     <a href="#start" id="tab-start">Start</a>
-    <a href="#units" id="tab-units" class="step"><i>1</i>Units</a>
-    <a href="#briefing" id="tab-briefing" class="step"><i>2</i>Briefing</a>
+    <a href="#mission-type" id="tab-type" class="step"><i>1</i>Type</a>
+    <a href="#mission-folder" id="tab-name" class="step"><i>2</i>Folder</a>
     <a href="#settings" id="tab-settings" class="step"><i>3</i>Settings</a>
-    <a href="#build" id="tab-build" class="step"><i>4</i>Build</a>
+    <a href="#briefing" id="tab-briefing" class="step"><i>4</i>Briefing</a>
+    <a href="#units" id="tab-units" class="step"><i>5</i>Units</a>
+    <a href="#build" id="tab-build" class="step"><i>6</i>Build</a>
     <span class="tabsep" aria-hidden="true"></span>
     <a href="#loadout-builder" id="tab-builder" class="tool">Loadout builder</a>
     <a href="#addon-settings" id="tab-addons" class="tool">Addon settings</a>
@@ -486,7 +492,7 @@ legend { font-family: var(--font-display); font-weight: 700; font-size: 17px; pa
       <p class="picked" id="picked" hidden></p>
       <div class="pkgs" id="pkgs"></div>
       <div class="team2" id="team2" hidden>
-        <label class="check"><input type="checkbox" id="t2-on"><span><b>Add a Team 2 (TVT)</b><small>Pick the other team's platoon and side. Both compositions and loadouts go into the mission, and the briefing turns to TVT.</small></span></label>
+        <label class="check" id="t2-row"><input type="checkbox" id="t2-on"><span><b>Add a Team 2 (TVT)</b><small>Pick the other team's platoon and side. Both compositions and loadouts go into the mission, and the briefing turns to TVT.</small></span></label>
         <div class="team2-body" id="t2-body" hidden></div>
       </div>
       <div class="legend" style="margin-top:12px">
@@ -509,7 +515,7 @@ legend { font-family: var(--font-display); font-weight: 700; font-size: 17px; pa
         <p class="eyebrow" style="margin-bottom:6px" id="incl-h">gear.sqf line</p>
         <div class="code-row"><pre class="code" id="incl"></pre><button class="copy" id="copy" type="button">Copy</button></div>
       </div>
-      <div class="nextbar"><a class="btn" href="#briefing">Next: Briefing</a></div>
+      <div class="nextbar"><a class="btn" href="#build">Next: Build</a></div>
     </aside>
   </div>
 
@@ -550,7 +556,7 @@ legend { font-family: var(--font-display); font-weight: 700; font-size: 17px; pa
         </div>
       </section>
     </div>
-    <div class="nextbar"><a class="btn" href="#briefing">Next: Briefing</a></div>
+    <div class="nextbar"><a class="btn" href="#build">Next: Build</a></div>
   </div>
 
   <div id="view-tools" hidden>
@@ -575,15 +581,17 @@ legend { font-family: var(--font-display); font-weight: 700; font-size: 17px; pa
 
   <div id="view-start" hidden>
     <div class="starts">
-      <a class="startcard" href="#units" data-mode="new"><b>Make a new mission</b><span>Pick units, write the briefing and settings, and get a complete mission folder: framework, loadouts and a mission.sqm with the JANTAC addon settings.</span><em>Start</em></a>
-      <a class="startcard" href="#units" data-mode="update"><b>Update a mission I have</b><span>Add units and loadouts, or a new briefing or settings, to a mission you already made. Only what you fill in is written.</span><em>Start</em></a>
+      <a class="startcard" href="#mission-type" data-mode="new"><b>Make a new mission</b><span>Pick units, write the briefing and settings, and get a complete mission folder: framework, loadouts and a mission.sqm with the JANTAC addon settings.</span><em>Start</em></a>
+      <a class="startcard" href="#mission-type" data-mode="update"><b>Update a mission I have</b><span>Add units and loadouts, or a new briefing or settings, to a mission you already made. Only what you fill in is written.</span><em>Start</em></a>
       <a class="startcard alt" href="#tools"><b>Tools</b><span>Install every composition, fix the lobby slot order of a mission, turn arsenal exports into loadouts, copy the addon settings.</span><em>Open</em></a>
     </div>
     <ol class="stepsum">
-      <li><b>Units.</b> A ready-made platoon from the library, or build your own from any package's roles. Add a Team 2 or Team 3 for TVT.</li>
-      <li><b>Briefing.</b> COOP or TVT. Empty sections are left out; your units fill in the friendly forces and radios.</li>
-      <li><b>Settings.</b> Mission name and loading screen, team names, time limit, respawn tickets, view distance, and for a new mission the date, time, weather and side relations.</li>
-      <li><b>Build.</b> Name the folder and pick the map, then download a zip or write straight into a folder (Chrome or Edge). Then place the compositions in Eden.</li>
+      <li><b>Type.</b> New mission or an update, and COOP or TVT (2 or 3 teams). Everything after follows this.</li>
+      <li><b>Folder.</b> Mission name and map, which make the folder name (e.g. CO31_Low_Rider.fallujah).</li>
+      <li><b>Settings.</b> Mission info and loading screen, team names, time limit, respawn tickets, anti-ND, and for a new mission the date, time, weather and side relations.</li>
+      <li><b>Briefing.</b> One briefing for COOP, one per team for TVT. Empty sections are left out.</li>
+      <li><b>Units.</b> A library platoon or your own for each team the mission type needs.</li>
+      <li><b>Build.</b> Download the mission or write it straight into a folder (Chrome or Edge).</li>
     </ol>
     <p class="hint">Everything you enter is saved in this browser between visits. Each step has its own reset button.</p>
   <details class="howto">
@@ -606,7 +614,7 @@ legend { font-family: var(--font-display); font-weight: 700; font-size: 17px; pa
     <div class="brief">
       <form class="form" id="bform" autocomplete="off">
         <fieldset>
-          <legend>COOP or TVT?</legend>
+          <legend id="b-mode-legend">COOP or TVT?</legend>
           <p class="hint" id="b-mode-q" style="margin:0">Is this a COOP or a TVT mission? COOP gives your side one briefing. TVT gives each team its own briefing, and every side gets the mission notes.</p>
           <div class="seg wide" id="b-mode" role="group" aria-label="Mission type"><button type="button" data-m="CO" aria-pressed="false">COOP</button><button type="button" data-m="TVT" aria-pressed="false">TVT</button></div>
           <div class="btype-row" id="b-tvt-row" hidden>
@@ -678,13 +686,49 @@ legend { font-family: var(--font-display); font-weight: 700; font-size: 17px; pa
     </div>
   </div>
 
-  <div id="view-brnext" hidden><div class="nextbar"><a class="btn" href="#settings">Next: Settings</a></div></div>
+  <div id="view-brnext" hidden><div class="nextbar"><a class="btn" href="#units">Next: Units</a></div></div>
 
   <div id="view-folder" hidden>
+    <p class="buildmode" id="buildmode"></p>
+    <section class="manifest buildpanel" aria-labelledby="bp-h">
+      <p class="eyebrow" id="bp-h">What gets written</p>
+      <label class="check" id="fw-row"><input type="checkbox" id="fw-inc"><span>Get the framework<small id="fw-note"></small></span></label>
+      <div class="fwpick" id="fw-pick" hidden><label for="fw-var">Framework</label><select id="fw-var"></select></div>
+      <ul class="fwlist" id="fw-list" hidden></ul>
+      <label class="check"><input type="checkbox" id="brief-inc"><span>Include briefing.sqf<small>Replaces the mission's customization\briefing.sqf. <a href="#briefing">Write the briefing</a></small></span></label>
+      <label class="check"><input type="checkbox" id="set-inc"><span>Include missionSettings.hpp<small>Replaces the mission's customization\missionSettings.hpp. <a href="#mission-settings">Edit settings</a></small></span></label>
+      <label class="check"><input type="checkbox" id="fset-inc"><span>Include settings.sqf<small>Replaces the mission's customization\settings.sqf (teams, time limit, view distance, respawn tickets). <a href="#framework-settings">Edit settings</a></small></span></label>
+      <label class="check"><input type="checkbox" id="mf-inc"><span>Put it in a mission folder<small id="mf-note"></small></span></label>
+      <label class="check sub" id="msqm-row" hidden><input type="checkbox" id="msqm-inc"><span>Include mission.sqm with the JANTAC addon settings<small>A new, empty Eden mission with the CBA addon settings already set (<a href="#addon-settings">see them</a>). Open it in Eden with Scenario &gt; Open. An existing mission.sqm is never replaced.</small></span></label>
+      <label class="check sub sub2" id="msqm-units-row" hidden><input type="checkbox" id="msqm-units"><span>Put the units in it<small>Your platoon (and Team 2 / Team 3, JANTAC SYSTEM) go in the layer “JANTAC units - move into position”, already in the right slot order. They start under the ground near where the Eden camera opens: select that layer and drag it to the start position.</small></span></label>
+      <div class="actions">
+        <button class="btn" id="zip" type="button">Download zip</button>
+        <button class="btn secondary" id="inst-comp" type="button" hidden>Install compositions… (Not Required)</button>
+        <button class="btn secondary" id="inst-new" type="button" hidden>Create mission folder…</button>
+        <button class="btn secondary" id="inst-miss" type="button" hidden>Add to a mission…</button>
+        <p class="hint" id="fs-hint"></p>
+      </div>
+      <ul class="log" id="log" aria-live="polite"></ul>
+    </section>
+  </div>
+
+  <div id="view-type" hidden>
+    <h2 class="sect">What are you making?</h2>
     <div class="modebar" role="group" aria-label="What are you making">
-      <button type="button" class="modebtn" data-mode="new"><b>New mission</b><small>A complete mission folder: framework, your files and a mission.sqm</small></button>
-      <button type="button" class="modebtn" data-mode="update"><b>Update a mission I have</b><small>Only your units, loadouts and the files you filled in</small></button>
+      <button type="button" class="modebtn" data-mode="new"><b>New mission</b><small>A complete mission folder: framework, your files and a mission.sqm with your units</small></button>
+      <button type="button" class="modebtn" data-mode="update"><b>Update a mission I have</b><small>Only your units, loadouts and the files you fill in</small></button>
     </div>
+    <h2 class="sect">COOP or TVT?</h2>
+    <div class="modebar typebar" role="group" aria-label="Mission type">
+      <button type="button" class="modebtn" data-type="coop"><b>COOP</b><small>One side against the AI. One platoon, one briefing.</small></button>
+      <button type="button" class="modebtn" data-type="tvt2"><b>TVT, 2 teams</b><small>Two player sides. Two platoons and loadouts, a briefing for each team.</small></button>
+      <button type="button" class="modebtn" data-type="tvt3"><b>TVT, 3 teams</b><small>BLUFOR, OPFOR and INDFOR all played. Three platoons and briefings.</small></button>
+    </div>
+    <p class="hint">The rest of the steps follow this choice: the folder prefix, the briefing and how many teams the Units step asks for.</p>
+    <div class="nextbar"><a class="btn" href="#mission-folder">Next: Folder</a></div>
+  </div>
+
+  <div id="view-name" hidden>
     <div class="brief" id="folder-grid">
       <form class="form" id="fform" autocomplete="off">
         <fieldset>
@@ -714,26 +758,8 @@ legend { font-family: var(--font-display); font-weight: 700; font-size: 17px; pa
         <p class="hint">It goes in your Arma profile's missions folder: <code>Documents\Arma 3 - Other Profiles\&lt;profile&gt;\missions</code> (or <code>Documents\Arma 3\missions</code>; under <code>OneDrive\Documents</code> if your Documents folder is in OneDrive).</p>
       </section>
     </div>
-    <section class="manifest buildpanel" aria-labelledby="bp-h">
-      <p class="eyebrow" id="bp-h">What gets written</p>
-      <label class="check" id="fw-row"><input type="checkbox" id="fw-inc"><span>Get the framework<small id="fw-note"></small></span></label>
-      <div class="fwpick" id="fw-pick" hidden><label for="fw-var">Framework</label><select id="fw-var"></select></div>
-      <ul class="fwlist" id="fw-list" hidden></ul>
-      <label class="check"><input type="checkbox" id="brief-inc"><span>Include briefing.sqf<small>Replaces the mission's customization\briefing.sqf. <a href="#briefing">Write the briefing</a></small></span></label>
-      <label class="check"><input type="checkbox" id="set-inc"><span>Include missionSettings.hpp<small>Replaces the mission's customization\missionSettings.hpp. <a href="#mission-settings">Edit settings</a></small></span></label>
-      <label class="check"><input type="checkbox" id="fset-inc"><span>Include settings.sqf<small>Replaces the mission's customization\settings.sqf (teams, time limit, view distance, respawn tickets). <a href="#framework-settings">Edit settings</a></small></span></label>
-      <label class="check"><input type="checkbox" id="mf-inc"><span>Put it in a mission folder<small id="mf-note"></small></span></label>
-      <label class="check sub" id="msqm-row" hidden><input type="checkbox" id="msqm-inc"><span>Include mission.sqm with the JANTAC addon settings<small>A new, empty Eden mission with the CBA addon settings already set (<a href="#addon-settings">see them</a>). Open it in Eden with Scenario &gt; Open. An existing mission.sqm is never replaced.</small></span></label>
-      <label class="check sub sub2" id="msqm-units-row" hidden><input type="checkbox" id="msqm-units"><span>Put the units in it<small>Your platoon (and Team 2 / Team 3, JANTAC SYSTEM) go in the layer “JANTAC units - move into position”, already in the right slot order. They start under the ground near where the Eden camera opens: select that layer and drag it to the start position.</small></span></label>
-      <div class="actions">
-        <button class="btn" id="zip" type="button">Download zip</button>
-        <button class="btn secondary" id="inst-comp" type="button" hidden>Install compositions… (Not Required)</button>
-        <button class="btn secondary" id="inst-new" type="button" hidden>Create mission folder…</button>
-        <button class="btn secondary" id="inst-miss" type="button" hidden>Add to a mission…</button>
-        <p class="hint" id="fs-hint"></p>
-      </div>
-      <ul class="log" id="log" aria-live="polite"></ul>
-    </section>
+    <p class="hint" id="name-skip" hidden>Updating a mission you already have: its folder already has a name, so there's nothing to do here.</p>
+    <div class="nextbar"><a class="btn" href="#settings">Next: Settings</a></div>
   </div>
 
   <div id="view-settings" hidden>
@@ -861,7 +887,7 @@ legend { font-family: var(--font-display); font-weight: 700; font-size: 17px; pa
           </div>
         </fieldset>
     </form><div></div></div>
-    <div class="nextbar"><a class="btn" href="#build">Next: Build</a></div>
+    <div class="nextbar"><a class="btn" href="#briefing">Next: Briefing</a></div>
   </div>
 
   <div id="view-builder" hidden>
@@ -3027,14 +3053,14 @@ legend { font-family: var(--font-display); font-weight: 700; font-size: 17px; pa
 
   // ---- views ---------------------------------------------------------------------------------------
   // Views: four steps, three tools and the start page. Old tab links still land in the right place.
-  const VIEWS = ["start", "units", "custom", "briefing", "brnext", "settings", "fwsettings", "env", "folder", "builder", "addons", "tools"];
+  const VIEWS = ["start", "type", "name", "units", "custom", "briefing", "brnext", "settings", "fwsettings", "env", "folder", "builder", "addons", "tools"];
   const ROUTES = {
     "#start": ["start"], "#units": ["units"], "#custom-units": ["custom"], "#briefing": ["briefing", "brnext"],
     "#settings": ["settings", "fwsettings", "env"], "#mission-settings": ["settings", "fwsettings", "env"],
     "#framework-settings": ["settings", "fwsettings", "env"], "#time-weather": ["settings", "fwsettings", "env"],
-    "#build": ["folder"], "#mission-folder": ["folder"], "#loadout-builder": ["builder"], "#addon-settings": ["addons"], "#tools": ["tools"],
+    "#build": ["folder"], "#mission-folder": ["name"], "#mission-type": ["type"], "#loadout-builder": ["builder"], "#addon-settings": ["addons"], "#tools": ["tools"],
   };
-  const TAB_OF = { start: "start", units: "units", custom: "units", briefing: "briefing", settings: "settings", folder: "build", builder: "builder", addons: "addons", tools: "tools" };
+  const TAB_OF = { start: "start", type: "type", name: "name", units: "units", custom: "units", briefing: "briefing", settings: "settings", folder: "build", builder: "builder", addons: "addons", tools: "tools" };
   const SCROLL_TO = { "#framework-settings": "sec-teams", "#time-weather": "sec-env" };
   function route() {
     const h = ROUTES[location.hash] ? location.hash : (location.hash ? "#units" : "#start");
@@ -3056,10 +3082,27 @@ legend { font-family: var(--font-display); font-weight: 700; font-size: 17px; pa
     if (want) flip("msqm-inc", true);
     renderMode();
   }
+  // COOP or TVT: sets the folder prefix, the briefing mode and how many teams the Units step shows.
+  function setType(type) {
+    flow.type = type; store("jantac-flow", flow);
+    const tvt = type !== "coop";
+    if (mf.type !== "") { mf.type = tvt ? "TVT" : "CO"; saveMf(); }
+    if (sett.v.gametype) { sett.v.gametype = ""; saveSett(); }
+    brief.mode = tvt ? "TVT" : "CO"; brief.team = 1; saveBrief();
+    state.t2.on = tvt; state.t3.on = type === "tvt3"; remember();
+    render(); updateBriefing(); updateSettings(); updateFolder(); renderMode();
+  }
+  document.querySelectorAll(".modebtn[data-type]").forEach((b) => b.addEventListener("click", () => setType(b.dataset.type)));
   function renderMode() {
     const up = flow.mode === "update";
-    document.querySelectorAll(".modebtn").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.mode === flow.mode)));
+    document.querySelectorAll(".modebtn[data-mode]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.mode === flow.mode)));
+    document.querySelectorAll(".modebtn[data-type]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.type === flow.type)));
+    document.body.classList.toggle("typed", !!flow.type);
+    $("name-skip").hidden = !up;
+    const TYPES = { coop: "COOP", tvt2: "TVT, 2 teams", tvt3: "TVT, 3 teams" };
+    $("buildmode").innerHTML = "<b>" + (up ? "Updating a mission you have" : "New mission") + (flow.type ? " · " + TYPES[flow.type] : "") + '</b> · <a href="#mission-type">change</a>';
     $("folder-grid").hidden = up;
+    $("tab-name").hidden = up;
     $("mf-inc").closest("label").hidden = true;
     $("msqm-row").hidden = up || !mf.include;
     $("msqm-units-row").hidden = up || !mf.include || mf.sqm === false || !compsNow().length;
@@ -3068,11 +3111,13 @@ legend { font-family: var(--font-display); font-weight: 700; font-size: 17px; pa
     $("inst-miss").hidden = !canFS || !up;
     $("fs-hint").hidden = !up && /^“Add to a mission/.test($("fs-hint").textContent);
   }
-  document.querySelectorAll(".modebtn").forEach((b) => b.addEventListener("click", () => setMode(b.dataset.mode)));
+  document.querySelectorAll(".modebtn[data-mode]").forEach((b) => b.addEventListener("click", () => setMode(b.dataset.mode)));
   document.querySelectorAll(".startcard[data-mode]").forEach((a) => a.addEventListener("click", () => setMode(a.dataset.mode)));
   // Step marks: a tick once a step has what the mission needs.
   function renderSteps() {
     const c = fwChecks(), ok = (h) => c.filter((x) => h.includes(x.href)).every((x) => x.ok);
+    $("tab-type").classList.toggle("done", !!flow.type);
+    $("tab-name").classList.toggle("done", folderValid());
     $("tab-units").classList.toggle("done", ok(["#units"]));
     $("tab-briefing").classList.toggle("done", ok(["#briefing"]));
     $("tab-settings").classList.toggle("done", ok(["#mission-settings", "#framework-settings"]));
@@ -3627,6 +3672,7 @@ legend { font-family: var(--font-display); font-weight: 700; font-size: 17px; pa
   bindFolder();
   // On load, the folder choice follows the mode (everything else stays as the user left it).
   if ((flow.mode === "new") !== !!mf.include) { $("mf-inc").checked = flow.mode === "new"; $("mf-inc").dispatchEvent(new Event("change")); }
+  if (!flow.type && (state.t2.on || brief.mode === "TVT")) { flow.type = state.t3.on ? "tvt3" : "tvt2"; store("jantac-flow", flow); }
   renderMode(); renderSteps();
   route();
   render();
