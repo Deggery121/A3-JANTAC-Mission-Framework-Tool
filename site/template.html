@@ -811,6 +811,14 @@ legend { font-family: var(--font-display); font-weight: 700; font-size: 17px; pa
           <label class="check"><input type="checkbox" id="fs-grid"><span>Force high terrain detail<small>Stops faraway objects from floating. Useful for long sightlines; should always be on in TvTs.</small></span></label>
         </fieldset>
         <fieldset>
+          <legend>Anti negligent discharge</legend>
+          <p class="hint" style="margin:0">At the start, shots and throws are deleted until this much time has passed or the player is this far from where they spawned. 0 turns that check off. Time suits defence missions, distance suits assaults. <code>modules\anti_nd\settings.sqf</code></p>
+          <div class="own-grid">
+            <div class="field"><label for="fs-ndTime">Time (seconds)</label><input id="fs-ndTime" type="number" min="0" step="1"></div>
+            <div class="field"><label for="fs-ndDist">Distance (metres)</label><input id="fs-ndDist" type="number" min="0" step="1"></div>
+          </div>
+        </fieldset>
+        <fieldset>
           <legend>ACE cook-off</legend>
           <label class="check"><input type="checkbox" id="fs-cook"><span>Disable the cook-off fire effect<small><code>ace_cookoff_enable = false;</code></small></span></label>
           <label class="check"><input type="checkbox" id="fs-ammo"><span>Disable secondary explosions<small><code>ace_cookoff_enableAmmoCookoff = false;</code></small></span></label>
@@ -826,6 +834,8 @@ legend { font-family: var(--font-display); font-weight: 700; font-size: 17px; pa
         </div>
         <p class="hint" id="fs-status"></p>
         <pre class="code" id="fs-out"></pre>
+        <div class="preview-head" style="margin-top:16px"><h2 class="m-title">modules\anti_nd\settings.sqf</h2><div class="preview-actions"><button class="copy" id="fs-nd-copy" type="button">Copy</button></div></div>
+        <pre class="code" id="fs-nd-out"></pre>
       </section>
     </div>
   </div>
@@ -2099,7 +2109,7 @@ legend { font-family: var(--font-display); font-weight: 700; font-size: 17px; pa
     { key: "resistance", label: "INDFOR", sqf: "resistance", resp: "guer", side: "Independent", note: "Local Militia", extra: " (aka independent aka greenfor)" },
   ];
   const fsDefaults = () => ({
-    cook: false, ammo: false, svd: "2000", tl: "0", tlmsg: "TIME LIMIT REACHED!", debug: false, hidejoin: true, pvd: "1200", grid: true,
+    cook: false, ammo: false, svd: "2000", tl: "0", tlmsg: "TIME LIMIT REACHED!", debug: false, hidejoin: true, ndTime: "30", ndDist: "0", pvd: "1200", grid: true,
     teams: {
       west: { on: true, name: "BLUFOR", type: "player", tickets: "0" },
       east: { on: true, name: "OPFOR", type: "player", tickets: "0" },
@@ -2146,7 +2156,15 @@ legend { font-family: var(--font-display); font-weight: 700; font-size: 17px; pa
     out.push("\t};", "};");
     return out.join("\r\n");
   }
-  window.__jantacFwSettings = { gen: genFwSettings, fsd }; // exposed for testing
+  // The framework's anti negligent discharge module: same file, with the two numbers from the form.
+  function genAntiNd() {
+    return ["// This module's purpose is to prevent negligent discharges at spawn by removing any projectiles fired or thrown.",
+      "// You can make this work either on distance away from spawn location or time elapsed since mission start.",
+      "// Time:", "// Time is recommended for defense mission.", "#define ANTI_ND_TIME " + intOr(fsd.ndTime, "30") + " // in seconds.", "",
+      "// Distance:", "// Distance is recommended for regular assault missions.", "#define ANTI_ND_DIST " + intOr(fsd.ndDist, "0") + " // in meters.", "", "",
+      "// If you want to disable a setting, set it to 0.", ""].join("\r\n");
+  }
+  window.__jantacFwSettings = { gen: genFwSettings, fsd, nd: genAntiNd }; // exposed for testing
   // Sides the Units tab puts players on, as settings.sqf keys.
   function unitSides() {
     if (state.source === "none") return [];
@@ -2172,6 +2190,7 @@ legend { font-family: var(--font-display); font-weight: 700; font-size: 17px; pa
       ? "Your units are on " + need.map((k) => FS_TEAMS.find((T) => T.key === k).label).join(" and ") + ", which has no team here yet. Tick it so the framework tracks those players."
       : "";
     $("fs-out").textContent = genFwSettings();
+    $("fs-nd-out").textContent = genAntiNd();
     $("fs-status").textContent = fsd.include
       ? "Included in your download and in “Add to a mission…”. It replaces the mission's settings.sqf."
       : "Not included yet. Tick “Include settings.sqf” in the Build step to add it.";
@@ -2182,12 +2201,12 @@ legend { font-family: var(--font-display); font-weight: 700; font-size: 17px; pa
   function bindFwSettings() {
     const touched = () => { if (!fsd.includeTouched) fsd.include = true; saveFsd(); updateFwSettings(); renderManifest(); };
     const fill = () => {
-      ["svd", "tl", "tlmsg", "pvd"].forEach((k) => ($("fs-" + k).value = fsd[k]));
+      ["svd", "tl", "tlmsg", "pvd", "ndTime", "ndDist"].forEach((k) => ($("fs-" + k).value = fsd[k]));
       ["cook", "ammo", "debug", "grid", "hidejoin"].forEach((k) => ($("fs-" + k).checked = k === "hidejoin" ? fsd[k] !== false : !!fsd[k]));
       renderFsTeams();
     };
     fill();
-    ["svd", "tl", "tlmsg", "pvd"].forEach((k) => $("fs-" + k).addEventListener("input", (e) => { fsd[k] = e.target.value; touched(); }));
+    ["svd", "tl", "tlmsg", "pvd", "ndTime", "ndDist"].forEach((k) => $("fs-" + k).addEventListener("input", (e) => { fsd[k] = e.target.value; touched(); }));
     ["cook", "ammo", "debug", "grid", "hidejoin"].forEach((k) => $("fs-" + k).addEventListener("change", (e) => { fsd[k] = e.target.checked; touched(); }));
     const onTeam = (e) => {
       const row = e.target.closest(".teamrow"), f = e.target.dataset.f;
@@ -2203,6 +2222,7 @@ legend { font-family: var(--font-display); font-weight: 700; font-size: 17px; pa
     $("fsform").addEventListener("submit", (e) => e.preventDefault());
     $("fset-inc").addEventListener("change", (e) => { fsd.include = e.target.checked; fsd.includeTouched = true; saveFsd(); updateFwSettings(); renderManifest(); });
     bindCopy("fs-copy", "fs-out", genFwSettings);
+    bindCopy("fs-nd-copy", "fs-nd-out", genAntiNd);
     bindClear("fs-reset", () => {
       Object.assign(fsd, fsDefaults(), { include: fwOn(), includeTouched: fwOn() });
       fill(); saveFsd(); updateFwSettings(); renderManifest();
@@ -3164,6 +3184,7 @@ legend { font-family: var(--font-display); font-weight: 700; font-size: 17px; pa
     else out.push(k++ + ". Set maxPlayers in customization\\missionSettings.hpp to " + (maxAuto() || "your playable slot count") + (own ? "." : " (player slots plus the headless client)."));
     if (brief.include) out.push(k++ + ". Copy customization\\briefing.sqf over your mission's customization\\briefing.sqf.");
     if (fsd.include) out.push(k++ + ". Copy customization\\settings.sqf over your mission's customization\\settings.sqf.");
+    if (fsd.include) out.push(k++ + ". Copy modules\\anti_nd\\settings.sqf over your mission's modules\\anti_nd\\settings.sqf.");
     out.push("");
     return out.join("\r\n");
   }
@@ -3189,6 +3210,7 @@ legend { font-family: var(--font-display); font-weight: 700; font-size: 17px; pa
       if (shot) zip.file(base + "images/" + shot.name, shot.blob);
     }
     if (fsd.include) zip.file(base + "customization/settings.sqf", genFwSettings());
+    if (fsd.include) zip.file(base + "modules/anti_nd/settings.sqf", genAntiNd());
     if (sqmOn()) zip.file(base + "mission.sqm", genMissionSqm());
     if (base && !L.length && !brief.include && !sett.include && !fsd.include) zip.folder(folderName());
     zip.file("INSTALL.txt", installText());
@@ -3575,6 +3597,12 @@ legend { font-family: var(--font-display); font-weight: 700; font-size: 17px; pa
       }
       if (brief.include) await replaceWithBackup(cust, "briefing.sqf", genBriefing(), "customization\\briefing.sqf");
       if (fsd.include) await replaceWithBackup(cust, "settings.sqf", genFwSettings(), "customization\\settings.sqf");
+      if (fsd.include) {
+        let nd = null;
+        try { nd = await (await dir.getDirectoryHandle("modules")).getDirectoryHandle("anti_nd"); } catch (e) { nd = null; }
+        if (nd) await replaceWithBackup(nd, "settings.sqf", genAntiNd(), "modules\\anti_nd\\settings.sqf");
+        else log("warn", "This mission has no modules\\anti_nd folder, so the anti negligent discharge settings were not written.");
+      }
       if (sqmOn()) {
         if ((await readFile(dir, "mission.sqm")) !== null) log("warn", "Kept the mission.sqm already in the folder. The JANTAC addon settings were not added to it.");
         else { await writeFile(dir, "mission.sqm", genMissionSqm()); log("ok", "Wrote mission.sqm with " + missionSettingsList().length + " JANTAC addon settings."); }

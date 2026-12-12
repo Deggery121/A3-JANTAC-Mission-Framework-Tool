@@ -59,7 +59,8 @@ and only changes what you change: team names per side and whether players or AI 
 respawn tickets per player team, time limit and message, view distances, debug messages, forced
 terrain detail and the ACE cook-off switches. **Hide join/leave messages** (on by default) sets `FW_HideJoinMessages`; both frameworks'
 `initPlayerLocal.sqf` filter "connecting / connected / disconnected" and "uses modified data file" out of chat while it is
-true, and treat a missing setting as true, so the filter works without the framework. The old file is kept as `settings.sqf.bak`.
+true, and treat a missing setting as true, so the filter works without the framework. **Anti negligent discharge** sets the time (seconds) and
+distance (metres) in `modules\anti_nd\settings.sqf`, written with settings.sqf (0 turns a check off). The old file is kept as `settings.sqf.bak`.
 
 **Custom units** tab: build your own HQ and squads from every unit in the library, mixing
 packages if you like. Start from a package or from empty, add slots from the list, reorder,

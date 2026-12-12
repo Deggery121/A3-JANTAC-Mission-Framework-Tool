@@ -31,7 +31,6 @@ SET_GROUP(uniitems)
 	["ItemMap"] call FNC_AddItem;
 	["ItemCompass"] call FNC_AddItem;
 	["ItemWatch"] call FNC_AddItem;
-	["ACE_earplugs"] call FNC_AddItem;
 END_GROUP;
 
 case (package + "RIF"): { //USMCRifleman
@@ -198,7 +197,6 @@ case (package + "TANK"): { //USMCTANKER
 	ADD_GROUP(uniitems);
 	
 	["fow_h_us_flight_helmet"] call FNC_AddItem; //Helmet
-	["fow_v_us_ab_carbine_nco"] call FNC_AddItem;
 	
 	["SmokeShell",1,"vest"] call FNC_AddItem; //Smoke Grenade
 	["SmokeShellRed",1,"vest"] call FNC_AddItem; //Smoke Grenade
