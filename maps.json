@@ -3,7 +3,7 @@
     "world": "fow_map_henderson",
     "name": "[FOW] - Henderson Airfield",
     "mod": "FOW",
-    "author": "Faces of War"
+    "author": "CypeRevenge"
   },
   {
     "world": "swu_kokoda_map",
@@ -15,7 +15,7 @@
     "world": "fow_map_tarawa",
     "name": "[FOW] - Tarawa Betio",
     "mod": "FOW",
-    "author": "Faces of War"
+    "author": "Pedersen/Updated by CypeRevenge"
   },
   {
     "world": "Altis",
@@ -256,6 +256,12 @@
     "name": "Novogorsk",
     "mod": "JANFU",
     "author": "swurvin"
+  },
+  {
+    "world": "1400_ad_ostmarschen",
+    "name": "Ostmarschen",
+    "mod": "Core",
+    "author": "Luca, Yooles, Rogue771, Starleech"
   },
   {
     "world": "fox_pamai",
