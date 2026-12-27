@@ -260,9 +260,59 @@ details.howto code { font: 12.5px var(--font-mono); background: var(--sunken); p
 .tabs .step.done i::after { content: "✓"; color: #fff; position: absolute; inset: 0; display: grid; place-items: center; font-size: 11px; }
 .tabsep { flex: 1 0 12px; }
 .tabs .tool { font-size: 13.5px; }
+.tabs .step, .tabs .tool { padding-inline: 10px; }
 .sect { font-family: var(--font-display); font-size: 20px; margin: 8px 0 12px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
 .sect small { font: 400 13px var(--font-body); color: var(--muted); }
 #view-fwsettings, #view-env { margin-top: 36px; padding-top: 20px; border-top: 1px solid var(--line); }
+.mapline { display: flex; align-items: baseline; gap: 10px; margin: 0; }
+.mapline span { font-size: 13px; font-weight: 600; }
+.mapline b { font-weight: 500; }
+.mapline a { font-size: 13px; color: var(--friendly); }
+/* Terrain step: laid out like Eden's Select Map screen. Dark in both themes, as in the game. */
+.tsel { --t-bar: #a16a14; --t-sel: #8b8b8b; --t-fg: #f2f2f0; --t-dim: #a3a5a3; background: #050607; color: var(--t-fg); padding: 14px; font-family: var(--font-display); font-weight: 500; }
+.tsel :focus-visible { outline: 2px solid #f0b04a; outline-offset: -2px; }
+.tsel-bar { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; background: var(--t-bar); padding: 5px 12px; }
+.tsel-bar h2 { font: inherit; font-size: 21px; line-height: 1.2; letter-spacing: .03em; text-transform: uppercase; margin: 0; color: #fff; }
+.tsel-bar span { font-size: 16px; color: #fff; }
+.tsel-main { display: grid; grid-template-columns: minmax(260px, 1fr) min(60%, max(360px, 100vh - 430px)); gap: 4px; margin-top: 4px; }
+.tsel-left { position: relative; min-width: 0; min-height: 400px; }
+.tsel-left > * { position: absolute; left: 0; right: 0; }
+.tsel-search { top: 0; }
+.tsel-search input { width: 100%; box-sizing: border-box; height: 40px; background: #1a1c1d; color: var(--t-fg); border: 0; border-radius: 0; padding: 0 12px; font: 400 16px var(--font-body); color-scheme: dark; }
+.tsel-search input::placeholder, .tsel-otherform input::placeholder { color: var(--t-dim); opacity: 1; }
+.tsel-list { top: 44px; bottom: 44px; margin: 0; padding: 0; list-style: none; overflow-y: auto; background: #000; scrollbar-color: #fff #1a1c1d; scrollbar-width: auto; }
+.tsel-list li { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 32px; padding: 2px 10px 2px 14px; font-size: 18px; line-height: 1.2; cursor: pointer; }
+.tsel-list li:hover { background: #26292a; }
+.tsel-list li[aria-selected="true"] { background: var(--t-sel); color: #000; }
+.tsel-list li small { flex: none; font: 500 11px var(--font-mono); color: var(--t-dim); }
+.tsel-list li[aria-selected="true"] small { color: #000; }
+.tsel-list .none { cursor: default; color: var(--t-dim); font: 400 14px var(--font-body); padding: 12px 14px; }
+.tsel-list .none:hover { background: none; }
+.tsel-other { bottom: 0; height: 40px; text-align: left; background: #1a1c1d; color: var(--t-fg); border: 0; padding: 0 14px; font: inherit; font-size: 16px; cursor: pointer; }
+.tsel-other:hover { background: #26292a; }
+.tsel-other[aria-pressed="true"] { background: var(--t-sel); color: #000; }
+.tsel-right { min-width: 0; display: flex; flex-direction: column; background: #000; }
+.tsel-title { padding: 6px 12px 8px; min-height: 65px; box-sizing: border-box; }
+.tsel-title b { display: block; font-weight: 500; font-size: 23px; line-height: 1.2; text-transform: uppercase; overflow-wrap: anywhere; }
+.tsel-title span { font-size: 15px; color: var(--t-dim); }
+.tsel-pic { position: relative; aspect-ratio: 1; background: #14161c; overflow: hidden; }
+.tsel-pic img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.tsel-pic svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.tsel-pic p { position: absolute; left: 12px; bottom: 10px; margin: 0; font: 400 14px var(--font-body); color: var(--t-dim); }
+.tsel-otherform { display: grid; gap: 6px; padding: 6px 12px 14px; font-family: var(--font-body); font-weight: 400; font-size: 14px; }
+.tsel-otherform input { height: 40px; background: #1a1c1d; color: var(--t-fg); border: 1px solid #55585a; padding: 0 10px; font: 400 16px var(--font-mono); min-width: 0; }
+.tsel-otherform small { color: var(--t-dim); font-size: 13px; }
+.tsel-foot { display: flex; justify-content: space-between; margin-top: 4px; }
+.tsel-foot a { background: #0f1011; color: var(--t-fg); text-decoration: none; text-transform: uppercase; font-size: 20px; line-height: 40px; padding: 0 12px; min-width: 180px; box-sizing: border-box; }
+.tsel-foot a:hover { background: var(--t-sel); color: #000; }
+.tsel-foot a[aria-disabled="true"] { color: #6d706e; pointer-events: none; }
+@media (max-width: 700px) {
+  .tsel { padding: 8px; margin-inline: -8px; }
+  .tsel-main { grid-template-columns: minmax(0, 1fr); }
+  .tsel-left { min-height: 0; height: 46vh; min-height: 280px; }
+  .tsel-list li { min-height: 44px; }
+  .tsel-foot a { min-width: 0; line-height: 44px; }
+}
 .nextbar { display: flex; justify-content: flex-end; margin: 24px 0 8px; }
 .nextbar .btn { width: auto; text-decoration: none; padding-inline: 22px; }
 .nextbar .btn::after { content: " →"; }
@@ -472,15 +522,16 @@ legend { font-family: var(--font-display); font-weight: 700; font-size: 17px; pa
   <nav class="tabs" aria-label="Steps">
     <a href="#start" id="tab-start">Start</a>
     <a href="#mission-type" id="tab-type" class="step"><i>1</i>Type</a>
-    <a href="#mission-folder" id="tab-name" class="step"><i>2</i>Folder</a>
-    <a href="#settings" id="tab-settings" class="step"><i>3</i>Settings</a>
-    <a href="#briefing" id="tab-briefing" class="step"><i>4</i>Briefing</a>
-    <a href="#units" id="tab-units" class="step"><i>5</i>Units</a>
-    <a href="#build" id="tab-build" class="step"><i>6</i>Build</a>
+    <a href="#terrain" id="tab-terrain" class="step"><i>2</i>Terrain</a>
+    <a href="#mission-folder" id="tab-name" class="step"><i>3</i>Folder</a>
+    <a href="#settings" id="tab-settings" class="step"><i>4</i>Settings</a>
+    <a href="#briefing" id="tab-briefing" class="step"><i>5</i>Briefing</a>
+    <a href="#units" id="tab-units" class="step"><i>6</i>Units</a>
+    <a href="#build" id="tab-build" class="step"><i>7</i>Build</a>
     <span class="tabsep" aria-hidden="true"></span>
     <a href="#loadout-builder" id="tab-builder" class="tool">Loadout builder</a>
     <a href="#addon-settings" id="tab-addons" class="tool">Addon settings</a>
-    <a href="#tools" id="tab-tools" class="tool">Compositions &amp; slot order</a>
+    <a href="#tools" id="tab-tools" class="tool">Comps &amp; slot order</a>
   </nav>
 
   <div id="view-units" hidden>
@@ -587,7 +638,8 @@ legend { font-family: var(--font-display); font-weight: 700; font-size: 17px; pa
     </div>
     <ol class="stepsum">
       <li><b>Type.</b> New mission or an update, and COOP or TVT (2 or 3 teams). Everything after follows this.</li>
-      <li><b>Folder.</b> Mission name and map, which make the folder name (e.g. CO31_Low_Rider.fallujah).</li>
+      <li><b>Terrain.</b> Pick the map, on the same screen the Eden editor uses, with a search box.</li>
+      <li><b>Folder.</b> Mission name, which with the map makes the folder name (e.g. CO31_Low_Rider.fallujah).</li>
       <li><b>Settings.</b> Mission info and loading screen, team names, time limit, respawn tickets, anti-ND, and for a new mission the date, time, weather and side relations.</li>
       <li><b>Briefing.</b> One briefing for COOP, one per team for TVT. Empty sections are left out.</li>
       <li><b>Units.</b> A library platoon or your own for each team the mission type needs.</li>
@@ -725,7 +777,27 @@ legend { font-family: var(--font-display); font-weight: 700; font-size: 17px; pa
       <button type="button" class="modebtn" data-type="tvt3"><b>TVT, 3 teams</b><small>BLUFOR, OPFOR and INDFOR all played. Three platoons and briefings.</small></button>
     </div>
     <p class="hint">The rest of the steps follow this choice: the folder prefix, the briefing and how many teams the Units step asks for.</p>
-    <div class="nextbar"><a class="btn" href="#mission-folder">Next: Folder</a></div>
+    <div class="nextbar"><a class="btn" id="type-next" href="#terrain">Next: Terrain</a></div>
+  </div>
+
+  <div id="view-terrain" hidden>
+    <section class="tsel" aria-labelledby="tsel-h">
+      <div class="tsel-bar"><h2 id="tsel-h">Select map</h2><span id="tsel-count" aria-live="polite"></span></div>
+      <div class="tsel-main">
+        <div class="tsel-left">
+          <div class="tsel-search"><input id="tsel-q" type="search" placeholder="Search maps…" aria-label="Search maps by name, mod or author" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="true" aria-controls="tsel-list"></div>
+          <ul class="tsel-list" id="tsel-list" role="listbox" aria-label="Maps"></ul>
+          <button type="button" class="tsel-other" id="tsel-other">Map not listed…</button>
+        </div>
+        <div class="tsel-right">
+          <div class="tsel-title"><b id="tsel-name"></b><span id="tsel-by"></span></div>
+          <div class="tsel-otherform" id="f-other-row" hidden><label for="f-other">Map's world name</label><input id="f-other" placeholder="VTF_Korsac_Winter" autocomplete="off" spellcheck="false"><small>The part after the dot in the mission folder's name.</small></div>
+          <div class="tsel-pic" id="tsel-pic"></div>
+        </div>
+      </div>
+      <div class="tsel-foot"><a href="#mission-type">Back</a><a href="#mission-folder" id="tsel-go">Continue</a></div>
+    </section>
+    <p class="hint" id="terrain-skip" hidden>Updating a mission you already have: it already has a map, so there's nothing to do here.</p>
   </div>
 
   <div id="view-name" hidden>
@@ -740,8 +812,7 @@ legend { font-family: var(--font-display); font-weight: 700; font-size: 17px; pa
             <div class="field" id="f-slots-row"><label for="f-slots">Player slots <button type="button" class="linkbtn" id="f-slots-auto" hidden>Use the units' count</button></label><input id="f-slots" type="number" min="1" max="999" step="1"></div>
           </div>
           <div class="field"><label for="f-name">Mission name</label><input id="f-name" placeholder="Low_Rider"></div>
-          <div class="field"><label for="f-map">Map</label><select id="f-map"></select></div>
-          <div class="field" id="f-other-row" hidden><label for="f-other">Map's world name <span class="aux">the part after the dot</span></label><input id="f-other" placeholder="VTF_Korsac_Winter"></div>
+          <p class="mapline"><span>Map</span><b id="f-map-name"></b><a href="#terrain" id="f-map-change">Change</a></p>
         </fieldset>
         <p class="hint">Arma ties a mission to its map by the part after the dot: a mission on Korsac (Winter) lives in a folder called <code>MissionName.VTF_Korsac_Winter</code>. If the world name doesn't match the map, Arma won't show the mission on that map.</p>
         <p class="hint">The prefix shows the game type and player slots, like <code>CO30_</code> or <code>TVT40_</code>. Mission names use letters, numbers, <code>_</code> and <code>-</code>. Spaces become <code>_</code>, and anything else is removed.</p>
@@ -2329,7 +2400,7 @@ legend { font-family: var(--font-display); font-weight: 700; font-size: 17px; pa
     if (posInt(mf.slots, 0) > 999 && mf.slotsEdited) out.push("Player slots must be 999 or fewer.");
     if (!nm) out.push(mf.name.trim() ? "The name has no usable characters. Use letters, numbers, _ or -." : "Give the mission a name.");
     if (scenarioName().length > 60) out.push("Keep the name to 60 characters or fewer.");
-    if (!w) out.push(mf.world === "__other" ? "Type the map's world name." : "Pick the map.");
+    if (!w) out.push(mf.world === "__other" ? "Type the map's world name in the Terrain step." : "Pick the map in the Terrain step.");
     else if (!/^[A-Za-z0-9_\-]+$/.test(w)) out.push("A world name only has letters, numbers, _ and -. Check the spelling.");
     return out;
   }
@@ -2449,6 +2520,72 @@ legend { font-family: var(--font-display); font-weight: 700; font-size: 17px; pa
   }
   window.__jantacMissionSqm = { gen: genMissionSqm, list: missionSettingsList }; // exposed for testing
 
+  // ---- Terrain step: Eden's Select Map screen, with a search box -----------------------------------
+  // Pictures come from LIB.terrainPics (world name -> address). A map without one gets a plain card.
+  const PICS = {};
+  Object.entries(LIB.terrainPics || {}).forEach(([w, u]) => (PICS[w.toLowerCase()] = u));
+  const plainText = (s) => String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+  const MAP_TEXT = new Map(MAPS.map((m) => [m, plainText([m.name, m.world, m.mod, m.author].join(" "))]));
+  const mapHits = () => { const q = plainText($("tsel-q").value).split(/\s+/).filter(Boolean); return MAPS.filter((m) => q.every((x) => MAP_TEXT.get(m).includes(x))); };
+  const CONTOURS = '<svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice" fill="none" stroke="#3a404a" stroke-width="1.2" aria-hidden="true">' +
+    [30, 62, 96, 132, 170, 212, 258].map((r, i) => '<path d="M' + (205 - r) + " " + (190 + i * 3) + "C" + (200 - r) + " " + (190 - r * 1.05) + " " + (190 + r * 0.45) + " " + (205 - r * 1.25) + " " + (210 + r) + " " + (185 - i * 4) +
+      "S" + (200 + r * 0.5) + " " + (200 + r * 1.15) + " " + (195 - r * 0.2) + " " + (200 + r * 0.8) + "S" + (207 - r) + " " + (195 + r * 0.6) + " " + (205 - r) + " " + (190 + i * 3) + 'Z"/>').join("") + "</svg>";
+  function renderTerrainList() {
+    const hits = mapHits(), q = $("tsel-q").value.trim();
+    $("tsel-count").textContent = q ? hits.length + " of " + MAPS.length + " maps" : MAPS.length + " maps";
+    $("tsel-list").innerHTML = hits.map((m) => '<li role="option" id="tm-' + esc(m.world) + '" data-w="' + esc(m.world) + '" aria-selected="false"><span>' + esc(m.name) + "</span><small>" + esc(m.mod || "") + "</small></li>").join("") ||
+      '<li class="none" role="presentation">No map matches “' + esc(q) + "”. Check the spelling, or use “Map not listed…” below.</li>";
+    $("tsel-list").scrollTop = 0;
+    renderTerrain();
+  }
+  let terrainShown = null;
+  function renderTerrain() {
+    const w = mf.world, m = MAPS.find((x) => x.world === w), other = w === "__other";
+    $("tsel-list").querySelectorAll("[data-w]").forEach((li) => li.setAttribute("aria-selected", String(li.dataset.w === w)));
+    if (m && $("tm-" + w)) $("tsel-q").setAttribute("aria-activedescendant", "tm-" + w); else $("tsel-q").removeAttribute("aria-activedescendant");
+    $("tsel-other").setAttribute("aria-pressed", String(other));
+    $("f-other-row").hidden = !other;
+    $("tsel-name").textContent = m ? m.name : other ? "Map not listed" : "Pick a map";
+    $("tsel-by").textContent = m && m.author ? "by " + m.author : "";
+    const go = $("tsel-go"), ready = !!worldNow();
+    go.setAttribute("aria-disabled", String(!ready)); go.tabIndex = ready ? 0 : -1;
+    const key = m ? m.world : other ? "__other" : "";
+    if (key === terrainShown) return;
+    terrainShown = key;
+    const box = $("tsel-pic"), url = m && PICS[m.world.toLowerCase()];
+    const plain = () => { box.innerHTML = CONTOURS + (m ? "<p>No picture for this map yet</p>" : ""); };
+    if (!url) return plain();
+    const img = new Image();
+    img.alt = "Overhead picture of " + m.name; img.draggable = false;
+    img.onerror = () => { if (terrainShown === key) plain(); };
+    img.src = url;
+    box.replaceChildren(img);
+  }
+  // Keeps the picked map in view inside the list, without moving the page.
+  function showPickedMap(center) {
+    const li = mf.world && $("tm-" + mf.world), box = $("tsel-list");
+    if (!li) return;
+    const top = li.offsetTop, end = top + li.offsetHeight;
+    if (center) box.scrollTop = top - box.clientHeight / 2;
+    else if (top < box.scrollTop) box.scrollTop = top;
+    else if (end > box.scrollTop + box.clientHeight) box.scrollTop = end - box.clientHeight;
+  }
+  function bindTerrain(pick) {
+    const q = $("tsel-q"), list = $("tsel-list"), go = () => { if (worldNow()) location.hash = "#mission-folder"; };
+    q.addEventListener("input", renderTerrainList);
+    q.addEventListener("keydown", (e) => {
+      const hits = mapHits(), at = hits.findIndex((m) => m.world === mf.world), step = { ArrowDown: 1, ArrowUp: -1, PageDown: 10, PageUp: -10 }[e.key];
+      if (step && hits.length) { e.preventDefault(); pick(hits[at < 0 ? 0 : Math.max(0, Math.min(hits.length - 1, at + step))].world); showPickedMap(); }
+      else if (e.key === "Enter") { e.preventDefault(); if (at < 0 && hits.length) { pick(hits[0].world); showPickedMap(); } else if (at >= 0) go(); }
+      else if (e.key === "Escape" && q.value) { e.preventDefault(); q.value = ""; renderTerrainList(); showPickedMap(true); }
+    });
+    list.addEventListener("click", (e) => { const li = e.target.closest("[data-w]"); if (li) pick(li.dataset.w); });
+    list.addEventListener("dblclick", (e) => { if (e.target.closest("[data-w]")) go(); });
+    $("tsel-other").addEventListener("click", () => { pick("__other"); $("f-other").focus(); });
+    $("f-other").addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); go(); } });
+    renderTerrainList();
+  }
+
   function updateFolder() {
     const iss = folderIssues(), nm = baseName();
     $("f-out").className = "fname" + (iss.length ? " bad" : "");
@@ -2463,7 +2600,9 @@ legend { font-family: var(--font-display); font-weight: 700; font-size: 17px; pa
     $("f-status").textContent = (changed ? "Your name becomes " + nm + (mf.type ? " after the prefix" : "") + ". " : "") +
       (mf.include ? "Included: the download and “Create mission folder…” use this folder." : "Not used yet. Choose New mission in step 1 (Type) to use it.") +
       ((mf.type && !mf.slotsEdited && autoSlots() > MAX_NAME_SLOTS) ? " The units have " + autoSlots() + " slots; the worked-out count stops at " + MAX_NAME_SLOTS + ". Type a number in Player slots to use another." : "");
-    $("f-other-row").hidden = mf.world !== "__other";
+    $("f-map-name").textContent = worldNow() ? mapLabel(worldNow()) : "Not picked yet";
+    $("f-map-change").textContent = worldNow() ? "Change" : "Pick the map";
+    renderTerrain();
     $("mf-inc").checked = mf.include;
     $("msqm-row").hidden = !mf.include;
     $("msqm-inc").checked = mf.sqm !== false;
@@ -2474,7 +2613,7 @@ legend { font-family: var(--font-display); font-weight: 700; font-size: 17px; pa
     $("f-time-chips").querySelectorAll("button").forEach((b) => b.classList.toggle("on", b.dataset.t === mf.time));
     $("mf-note").innerHTML = !iss.length
       ? "Files go in <b>" + esc(folderName()) + "</b> (" + esc(mapLabel(worldNow())) + '). <a href="#mission-folder">Change</a>'
-      : 'Name the mission and pick a map in <a href="#mission-folder">Mission folder</a>.';
+      : 'Pick a map in <a href="#terrain">Terrain</a> and name the mission in <a href="#mission-folder">Folder</a>.';
   }
 
   function bindFolder() {
@@ -2483,11 +2622,8 @@ legend { font-family: var(--font-display); font-weight: 700; font-size: 17px; pa
     $("f-time-chips").addEventListener("click", (e) => { const b = e.target.closest("[data-t]"); if (!b) return; mf.time = b.dataset.t; saveMf(); updateFolder(); });
     [["f-date", "date"], ["f-time", "time"], ["f-weather", "weather"], ["f-indep", "indep"]].forEach(([id, k]) =>
       $(id).addEventListener("change", (e) => { if (e.target.value) mf[k] = e.target.value; saveMf(); updateFolder(); }));
-    $("f-map").innerHTML = '<option value="">Choose a map…</option>' +
-      MAPS.map((m) => '<option value="' + esc(m.world) + '">' + esc(m.name) + " — " + esc(m.world) + "</option>").join("") +
-      '<option value="__other">Other map…</option>';
-    $("f-name").value = mf.name; $("f-map").value = mf.world; $("f-other").value = mf.other;
-    if ($("f-map").value !== mf.world) { mf.world = ""; $("f-map").value = ""; }
+    $("f-name").value = mf.name; $("f-other").value = mf.other;
+    if (mf.world && mf.world !== "__other" && !MAPS.some((m) => m.world === mf.world)) mf.world = "";
     const touched = () => { if (!mf.includeTouched && folderValid()) mf.include = true; saveMf(); updateFolder(); renderManifest(); updateSettings(); };
     $("f-type").value = mf.type;
     $("f-type").addEventListener("change", (e) => {
@@ -2498,8 +2634,8 @@ legend { font-family: var(--font-display); font-weight: 700; font-size: 17px; pa
     $("f-slots").addEventListener("input", (e) => { mf.slots = e.target.value; mf.slotsEdited = true; touched(); });
     $("f-slots-auto").addEventListener("click", () => { mf.slotsEdited = false; mf.slots = ""; touched(); });
     $("f-name").addEventListener("input", (e) => { mf.name = e.target.value; touched(); });
-    $("f-map").addEventListener("change", (e) => { mf.world = e.target.value; touched(); });
-    $("f-other").addEventListener("input", (e) => { mf.other = e.target.value; touched(); });
+    bindTerrain((w) => { mf.world = w; touched(); renderSteps(); });
+    $("f-other").addEventListener("input", (e) => { mf.other = e.target.value; touched(); renderSteps(); });
     $("fform").addEventListener("submit", (e) => e.preventDefault());
     $("fw-var").innerHTML = FWS.map((f) => '<option value="' + esc(f.id) + '">' + esc(f.label) + "</option>").join("");
     $("fw-var").addEventListener("change", (e) => { fw.id = e.target.value; saveFw(); renderManifest(); });
@@ -3057,14 +3193,14 @@ legend { font-family: var(--font-display); font-weight: 700; font-size: 17px; pa
 
   // ---- views ---------------------------------------------------------------------------------------
   // Views: four steps, three tools and the start page. Old tab links still land in the right place.
-  const VIEWS = ["start", "type", "name", "units", "custom", "briefing", "brnext", "settings", "fwsettings", "env", "folder", "builder", "addons", "tools"];
+  const VIEWS = ["start", "type", "terrain", "name", "units", "custom", "briefing", "brnext", "settings", "fwsettings", "env", "folder", "builder", "addons", "tools"];
   const ROUTES = {
     "#start": ["start"], "#units": ["units"], "#custom-units": ["custom"], "#briefing": ["briefing", "brnext"],
     "#settings": ["settings", "fwsettings", "env"], "#mission-settings": ["settings", "fwsettings", "env"],
     "#framework-settings": ["settings", "fwsettings", "env"], "#time-weather": ["settings", "fwsettings", "env"],
-    "#build": ["folder"], "#mission-folder": ["name"], "#mission-type": ["type"], "#loadout-builder": ["builder"], "#addon-settings": ["addons"], "#tools": ["tools"],
+    "#build": ["folder"], "#mission-folder": ["name"], "#mission-type": ["type"], "#terrain": ["terrain"], "#loadout-builder": ["builder"], "#addon-settings": ["addons"], "#tools": ["tools"],
   };
-  const TAB_OF = { start: "start", type: "type", name: "name", units: "units", custom: "units", briefing: "briefing", settings: "settings", folder: "build", builder: "builder", addons: "addons", tools: "tools" };
+  const TAB_OF = { start: "start", type: "type", terrain: "terrain", name: "name", units: "units", custom: "units", briefing: "briefing", settings: "settings", folder: "build", builder: "builder", addons: "addons", tools: "tools" };
   const SCROLL_TO = { "#framework-settings": "sec-teams", "#time-weather": "sec-env" };
   function route() {
     const h = ROUTES[location.hash] ? location.hash : (location.hash ? "#units" : "#start");
@@ -3073,6 +3209,7 @@ legend { font-family: var(--font-display); font-weight: 700; font-size: 17px; pa
     const tab = TAB_OF[show[0]];
     document.querySelectorAll(".tabs a").forEach((a) => a.setAttribute("aria-current", a.id === "tab-" + tab ? "page" : "false"));
     document.querySelectorAll(".unitmode a").forEach((a) => a.setAttribute("aria-current", a.dataset.um === show[0] ? "page" : "false"));
+    if (h === "#terrain") { showPickedMap(true); if (matchMedia("(hover: hover)").matches) $("tsel-q").focus({ preventScroll: true }); }
     if (SCROLL_TO[h]) requestAnimationFrame(() => $(SCROLL_TO[h]).scrollIntoView({ block: "start" }));
   }
   // New mission or update: presets the build choices; every box can still be changed in the Build step.
@@ -3106,7 +3243,9 @@ legend { font-family: var(--font-display); font-weight: 700; font-size: 17px; pa
     const TYPES = { coop: "COOP", tvt2: "TVT, 2 teams", tvt3: "TVT, 3 teams" };
     $("buildmode").innerHTML = "<b>" + (up ? "Updating a mission you have" : "New mission") + (flow.type ? " · " + TYPES[flow.type] : "") + '</b> · <a href="#mission-type">change</a>';
     $("folder-grid").hidden = up;
-    $("tab-name").hidden = up;
+    $("tab-name").hidden = $("tab-terrain").hidden = up;
+    document.querySelector(".tsel").hidden = up; $("terrain-skip").hidden = !up;
+    $("type-next").href = up ? "#settings" : "#terrain"; $("type-next").textContent = up ? "Next: Settings" : "Next: Terrain";
     $("mf-inc").closest("label").hidden = true;
     $("msqm-row").hidden = up || !mf.include;
     $("msqm-units-row").hidden = up || !mf.include || mf.sqm === false || !compsNow().length;
@@ -3121,6 +3260,7 @@ legend { font-family: var(--font-display); font-weight: 700; font-size: 17px; pa
   function renderSteps() {
     const c = fwChecks(), ok = (h) => c.filter((x) => h.includes(x.href)).every((x) => x.ok);
     $("tab-type").classList.toggle("done", !!flow.type);
+    $("tab-terrain").classList.toggle("done", !!worldNow());
     $("tab-name").classList.toggle("done", folderValid());
     $("tab-units").classList.toggle("done", ok(["#units"]));
     $("tab-briefing").classList.toggle("done", ok(["#briefing"]));

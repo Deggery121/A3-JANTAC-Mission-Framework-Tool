@@ -158,21 +158,34 @@ def main():
         "missionSettings": read(os.path.join(ROOT, "mission_addon_settings.txt")) if os.path.exists(os.path.join(ROOT, "mission_addon_settings.txt")) else "",
         "frameworks": frameworks(),
     }
+    # Terrain pictures belong to the map authors and are never kept in this repository. For a local look at the
+    # Terrain step, point TERRAIN_PICS at a folder of <world>.webp files: they go into build/site/preview.html only.
+    write_site(lib, "index.html", "artifact.html")
+    pics = os.environ.get("TERRAIN_PICS")
+    if pics:
+        import base64
+        lib["terrainPics"] = {f[:-5]: "data:image/webp;base64," + base64.b64encode(open(os.path.join(pics, f), "rb").read()).decode()
+                              for f in sorted(os.listdir(pics)) if f.endswith(".webp")}
+        write_site(lib, "preview.html", None)
+    print(f"site: {len(packages)} packages, {os.path.getsize(os.path.join(OUT, 'index.html')) // 1024} KB")
+
+
+def write_site(lib, full_name, page_name):
     data = json.dumps(lib, separators=(",", ":")).replace("</", "<\\/")
     tpl = open(os.path.join(ROOT, "site", "template.html"), encoding="utf-8").read()
     import base64
     logo = "data:image/png;base64," + base64.b64encode(open(os.path.join(ROOT, "site", "logo.png"), "rb").read()).decode()
     page = tpl.replace("__LOGO_DATA_URI__", logo).replace("__LIBRARY_JSON__", data)
     os.makedirs(OUT, exist_ok=True)
-    open(os.path.join(OUT, "artifact.html"), "w", encoding="utf-8").write(page)
+    if page_name:
+        open(os.path.join(OUT, page_name), "w", encoding="utf-8").write(page)
     full = ('<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n'
             '<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">\n'
             '<link rel="icon" type="image/png" href="' + logo + '">\n'
             '<style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);'
             'padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}'
             '[hidden]{display:none!important}</style>\n</head>\n<body>\n' + page + "\n</body>\n</html>\n")
-    open(os.path.join(OUT, "index.html"), "w", encoding="utf-8").write(full)
-    print(f"site: {len(packages)} packages, {os.path.getsize(os.path.join(OUT, 'index.html')) // 1024} KB")
+    open(os.path.join(OUT, full_name), "w", encoding="utf-8").write(full)
 
 
 if __name__ == "__main__":

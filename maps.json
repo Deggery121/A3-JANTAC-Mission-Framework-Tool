@@ -1,426 +1,591 @@
 [
   {
     "world": "fow_map_henderson",
-    "name": "[FOW] - Henderson Airfield"
+    "name": "[FOW] - Henderson Airfield",
+    "mod": "FOW"
   },
   {
     "world": "swu_kokoda_map",
-    "name": "[FOW] - Kokoda Trail"
+    "name": "[FOW] - Kokoda Trail",
+    "mod": "FOW"
   },
   {
     "world": "fow_map_tarawa",
-    "name": "[FOW] - Tarawa Betio"
+    "name": "[FOW] - Tarawa Betio",
+    "mod": "FOW"
   },
   {
     "world": "Altis",
-    "name": "Altis"
+    "name": "Altis",
+    "mod": "Arma 3",
+    "author": "Bohemia Interactive"
   },
   {
     "world": "andy1_andianfacilityb",
-    "name": "Andian Facility B2"
+    "name": "Andian Facility B2",
+    "mod": "JANFU"
   },
   {
     "world": "tem_anizay",
-    "name": "Anizay"
+    "name": "Anizay",
+    "mod": "JANFU"
   },
   {
     "world": "bro_range",
-    "name": "Appalachian Range"
+    "name": "Appalachian Range",
+    "mod": "JANFU"
   },
   {
     "world": "Beketov",
-    "name": "Beketov"
+    "name": "Beketov",
+    "mod": "JANFU",
+    "author": "Dead_Kennedy, SenChi"
   },
   {
     "world": "Bootcamp_ACR",
-    "name": "Bukovina"
+    "name": "Bukovina",
+    "mod": "CUP",
+    "author": "Bohemia Interactive"
   },
   {
     "world": "Woodland_ACR",
-    "name": "Bystrica"
+    "name": "Bystrica",
+    "mod": "CUP",
+    "author": "Bohemia Interactive"
   },
   {
     "world": "Caribou",
-    "name": "Caribou Frontier"
+    "name": "Caribou Frontier",
+    "mod": "JANFU"
   },
   {
     "world": "mbg_celle2",
-    "name": "Celle 2"
+    "name": "Celle 2",
+    "mod": "JANFU"
   },
   {
     "world": "chernarus",
-    "name": "Chernarus (Autumn)"
+    "name": "Chernarus (Autumn)",
+    "mod": "CUP",
+    "author": "Bohemia Interactive"
   },
   {
     "world": "chernarus_summer",
-    "name": "Chernarus (Summer)"
+    "name": "Chernarus (Summer)",
+    "mod": "CUP",
+    "author": "Bohemia Interactive"
   },
   {
     "world": "Chernarus_Winter",
-    "name": "Chernarus (Winter)"
+    "name": "Chernarus (Winter)",
+    "mod": "CUP",
+    "author": "Bohemia Interactive"
   },
   {
     "world": "UMB_Colombia",
-    "name": "Colombia"
+    "name": "Colombia",
+    "mod": "JANFU"
   },
   {
     "world": "Desert_E",
-    "name": "Desert"
+    "name": "Desert",
+    "mod": "CUP",
+    "author": "Bohemia Interactive"
   },
   {
     "world": "fallujah",
-    "name": "Fallujah 2.0"
+    "name": "Fallujah 2.0",
+    "mod": "JANFU"
   },
   {
     "world": "Farabad",
-    "name": "Farabad"
+    "name": "Farabad",
+    "mod": "JANFU"
   },
   {
     "world": "go_map_fjord",
-    "name": "Fjord"
+    "name": "Fjord",
+    "mod": "JANFU"
   },
   {
     "world": "VR",
-    "name": "Frozen VR"
+    "name": "Frozen VR",
+    "mod": "JANFU"
   },
   {
     "world": "kvc_terrain",
-    "name": "Great Sea"
+    "name": "Great Sea",
+    "mod": "JANFU",
+    "author": "killervic"
   },
   {
     "world": "65frMap",
-    "name": "Gueb's Mountain"
+    "name": "Gueb's Mountain",
+    "mod": "JANFU"
   },
   {
     "world": "abramia",
-    "name": "Isla Abramia v3.9"
+    "name": "Isla Abramia v3.9",
+    "mod": "Abramia"
   },
   {
     "world": "isladuala3",
-    "name": "Isla Duala v3.9"
+    "name": "Isla Duala v3.9",
+    "mod": "JANFU"
   },
   {
     "world": "IslaPera",
-    "name": "Isla Pera"
+    "name": "Isla Pera",
+    "mod": "JANFU"
   },
   {
     "world": "isle_fortuna",
-    "name": "Isle Fortuna"
+    "name": "Isle Fortuna",
+    "mod": "JANFU",
+    "author": "bijx"
   },
   {
     "world": "EAW_JungleSkirmish",
-    "name": "Jungle Skirmish"
+    "name": "Jungle Skirmish",
+    "mod": "EAW"
   },
   {
     "world": "Khoramshahr",
-    "name": "Khoramshahr"
+    "name": "Khoramshahr",
+    "mod": "JANFU"
   },
   {
     "world": "VTF_Korsac",
-    "name": "Korsac"
+    "name": "Korsac",
+    "mod": "JANFU",
+    "author": "Vectif"
   },
   {
     "world": "VTF_Korsac_Winter",
-    "name": "Korsac (Winter)"
+    "name": "Korsac (Winter)",
+    "mod": "JANFU",
+    "author": "Vectif & Thoreaufare"
   },
   {
     "world": "tem_kujari",
-    "name": "Kujari"
+    "name": "Kujari",
+    "mod": "JANFU"
   },
   {
     "world": "kulima",
-    "name": "Kulima v2.2"
+    "name": "Kulima v2.2",
+    "mod": "JANFU"
   },
   {
     "world": "kunduz_valley",
-    "name": "Kunduz River"
+    "name": "Kunduz River",
+    "mod": "JANFU"
   },
   {
     "world": "VTF_Lybor",
-    "name": "Lybor"
+    "name": "Lybor",
+    "mod": "JANFU",
+    "author": "Vectif & Thoreaufare"
   },
   {
     "world": "VTF_Lybor_Winter",
-    "name": "Lybor (Winter)"
+    "name": "Lybor (Winter)",
+    "mod": "JANFU",
+    "author": "Vectif & Thoreaufare"
   },
   {
     "world": "Malden",
-    "name": "Malden 2035"
+    "name": "Malden 2035",
+    "mod": "Arma 3",
+    "author": "Bohemia Interactive"
   },
   {
     "world": "gsep_mosch",
-    "name": "Moschnyi"
+    "name": "Moschnyi",
+    "mod": "JANFU"
   },
   {
     "world": "EAW_MountainPasses",
-    "name": "Mountain Passes"
+    "name": "Mountain Passes",
+    "mod": "EAW"
   },
   {
     "world": "swu_public_rhode_map",
-    "name": "Mutambara"
+    "name": "Mutambara",
+    "mod": "JANFU"
   },
   {
     "world": "EAW_Yuhuatai",
-    "name": "Nanking - Yuhuatai Hills"
+    "name": "Nanking - Yuhuatai Hills",
+    "mod": "EAW"
   },
   {
     "world": "EAW_Nomonhan",
-    "name": "Nomonhan 1939"
+    "name": "Nomonhan 1939",
+    "mod": "EAW"
   },
   {
     "world": "swu_public_novogorsk_map",
-    "name": "Novogorsk"
+    "name": "Novogorsk",
+    "mod": "JANFU"
   },
   {
     "world": "fox_pamai",
-    "name": "Pamai"
+    "name": "Pamai",
+    "mod": "JANFU"
   },
   {
     "world": "porto",
-    "name": "Porto"
+    "name": "Porto",
+    "mod": "CUP"
   },
   {
     "world": "fata",
-    "name": "PR FATA"
+    "name": "PR FATA",
+    "mod": "JANFU"
   },
   {
     "world": "VTF_Prilivsko",
-    "name": "Prilivsko"
+    "name": "Prilivsko",
+    "mod": "JANFU",
+    "author": "Vectif"
   },
   {
     "world": "VTF_Prilivsko_Flood",
-    "name": "Prilivsko (Flooded)"
+    "name": "Prilivsko (Flooded)",
+    "mod": "JANFU",
+    "author": "Vectif"
   },
   {
     "world": "wbg_limestone",
-    "name": "Project America - Limestone FL USA"
+    "name": "Project America - Limestone FL USA",
+    "mod": "Core"
   },
   {
     "world": "ProvingGrounds_PMC",
-    "name": "Proving Grounds"
+    "name": "Proving Grounds",
+    "mod": "CUP",
+    "author": "Bohemia Interactive"
   },
   {
     "world": "pulau",
-    "name": "Pulau"
+    "name": "Pulau",
+    "mod": "JANFU"
   },
   {
     "world": "intro",
-    "name": "Rahmadi"
+    "name": "Rahmadi",
+    "mod": "CUP"
   },
   {
     "world": "WL_Rosche",
-    "name": "Rosche, Germany (2.0)"
+    "name": "Rosche, Germany (2.0)",
+    "mod": "JANFU"
   },
   {
     "world": "sara",
-    "name": "Sahrani"
+    "name": "Sahrani",
+    "mod": "CUP",
+    "author": "Bohemia Interactive"
   },
   {
     "world": "EAW_Sakeshima",
-    "name": "Sakeshima Island"
+    "name": "Sakeshima Island",
+    "mod": "EAW",
+    "author": "East Asia War"
   },
   {
     "world": "oski_corran",
-    "name": "Scottish Highlands"
+    "name": "Scottish Highlands",
+    "mod": "JANFU"
   },
   {
     "world": "EAW_Map",
-    "name": "Shanghai - Nanjing 1937"
+    "name": "Shanghai - Nanjing 1937",
+    "mod": "EAW",
+    "author": "East Asia War"
   },
   {
     "world": "Shapur_BAF",
-    "name": "Shapur"
+    "name": "Shapur",
+    "mod": "CUP",
+    "author": "Bohemia Interactive"
   },
   {
     "world": "saralite",
-    "name": "Southern Sahrani"
+    "name": "Southern Sahrani",
+    "mod": "CUP",
+    "author": "Bohemia Interactive"
   },
   {
     "world": "Stratis",
-    "name": "Stratis"
+    "name": "Stratis",
+    "mod": "Arma 3",
+    "author": "Bohemia Interactive"
   },
   {
     "world": "stubbhult",
-    "name": "Stubbhult"
+    "name": "Stubbhult",
+    "mod": "JANFU"
   },
   {
     "world": "sugarlake",
-    "name": "Sugar Lake"
+    "name": "Sugar Lake",
+    "mod": "JANFU"
   },
   {
     "world": "tem_summa",
-    "name": "Summa"
+    "name": "Summa",
+    "mod": "JANFU"
   },
   {
     "world": "tem_summawcup",
-    "name": "Summa winter"
+    "name": "Summa winter",
+    "mod": "JANFU"
   },
   {
     "world": "EAW_Taierzhuang",
-    "name": "Taierzhuang 1938"
+    "name": "Taierzhuang 1938",
+    "mod": "EAW"
   },
   {
     "world": "takistan",
-    "name": "Takistan"
+    "name": "Takistan",
+    "mod": "CUP",
+    "author": "Bohemia Interactive"
   },
   {
     "world": "Mountains_ACR",
-    "name": "Takistan Mountains"
+    "name": "Takistan Mountains",
+    "mod": "CUP",
+    "author": "Bohemia Interactive"
   },
   {
     "world": "Tanoa",
-    "name": "Tanoa"
+    "name": "Tanoa",
+    "mod": "Arma 3",
+    "author": "Bohemia Interactive"
   },
   {
     "world": "sara_dbe1",
-    "name": "United Sahrani"
+    "name": "United Sahrani",
+    "mod": "CUP",
+    "author": "Bohemia Interactive"
   },
   {
     "world": "utes",
-    "name": "Utes"
+    "name": "Utes",
+    "mod": "CUP",
+    "author": "Bohemia Interactive"
   },
   {
     "world": "vt7",
-    "name": "Virolahti"
+    "name": "Virolahti",
+    "mod": "JANFU"
   },
   {
     "world": "vol_was",
-    "name": "Volcanic Wasteland"
+    "name": "Volcanic Wasteland",
+    "mod": "JANFU"
   },
   {
     "world": "Vostok",
-    "name": "Vostok"
+    "name": "Vostok",
+    "mod": "JANFU"
   },
   {
     "world": "Vostok_w",
-    "name": "Vostok Winter"
+    "name": "Vostok Winter",
+    "mod": "JANFU"
   },
   {
     "world": "BaranowWinter",
-    "name": "WW2: [Winter] Baranow, Poland 1944"
+    "name": "WW2: [Winter] Baranow, Poland 1944",
+    "mod": "JANFU",
+    "author": "AWAR"
   },
   {
     "world": "PLR_Bulge",
-    "name": "WW2: [Winter] Battle of the Bulge (I44)"
+    "name": "WW2: [Winter] Battle of the Bulge (I44)",
+    "mod": "JANFU",
+    "author": "Invasion 1944 - Prowler"
   },
   {
     "world": "CollevilleWinter",
-    "name": "WW2: [Winter] Colleville, France 1944"
+    "name": "WW2: [Winter] Colleville, France 1944",
+    "mod": "JANFU",
+    "author": "AWAR"
   },
   {
     "world": "IvachevWinter",
-    "name": "WW2: [Winter] Ivachev, Ukraine 1944"
+    "name": "WW2: [Winter] Ivachev, Ukraine 1944",
+    "mod": "JANFU",
+    "author": "AWAR"
   },
   {
     "world": "I44_Merderet_Winter",
-    "name": "WW2: [Winter] Merderet River (I44)"
+    "name": "WW2: [Winter] Merderet River (I44)",
+    "mod": "JANFU",
+    "author": "Invasion 1944 - Macolik"
   },
   {
     "world": "MCN_Neaville_Winter",
-    "name": "WW2: [Winter] Neaville (I44)"
+    "name": "WW2: [Winter] Neaville (I44)",
+    "mod": "JANFU",
+    "author": "Invasion 1944 - McNools"
   },
   {
     "world": "PanovoWinter",
-    "name": "WW2: [Winter] Panovo, Ukraine 1944"
+    "name": "WW2: [Winter] Panovo, Ukraine 1944",
+    "mod": "JANFU",
+    "author": "AWAR"
   },
   {
     "world": "StaszowWinter",
-    "name": "WW2: [Winter] Staszow, Poland 1944"
+    "name": "WW2: [Winter] Staszow, Poland 1944",
+    "mod": "JANFU",
+    "author": "AWAR"
   },
   {
     "world": "I44_merderet_koth",
-    "name": "WW2: 1944 Operation crossing point"
+    "name": "WW2: 1944 Operation crossing point",
+    "mod": "JANFU",
+    "author": "Invasion 1944 - Macolik; Remember Sega, swurvin, iron_excelsior"
   },
   {
     "world": "SWU_Aachen_Outskirts",
-    "name": "WW2: Aachen Outskirts, Germany"
+    "name": "WW2: Aachen Outskirts, Germany",
+    "mod": "JANFU",
+    "author": "swurvin"
   },
   {
     "world": "Baranow",
-    "name": "WW2: Baranow, Poland 1944"
+    "name": "WW2: Baranow, Poland 1944",
+    "mod": "JANFU",
+    "author": "AWAR"
   },
   {
     "world": "SWU_Dunkirk_Bray_Dunes_1940",
-    "name": "WW2: Bray-Dunes, France 1940"
+    "name": "WW2: Bray-Dunes, France 1940",
+    "mod": "JANFU",
+    "author": "swurvin"
   },
   {
     "world": "Colleville",
-    "name": "WW2: Colleville, France 1944"
+    "name": "WW2: Colleville, France 1944",
+    "mod": "JANFU",
+    "author": "AWAR"
   },
   {
     "world": "SWU_Egypt_El_Alamein",
-    "name": "WW2: El Alamein, Egypt"
+    "name": "WW2: El Alamein, Egypt",
+    "mod": "JANFU",
+    "author": "swurvin"
   },
   {
     "world": "Ivachev",
-    "name": "WW2: Ivachev, Ukraine 1944"
+    "name": "WW2: Ivachev, Ukraine 1944",
+    "mod": "JANFU",
+    "author": "AWAR"
   },
   {
     "world": "I44_Merderet",
-    "name": "WW2: Merderet River (I44)"
+    "name": "WW2: Merderet River (I44)",
+    "mod": "JANFU",
+    "author": "Invasion 1944 - Macolik"
   },
   {
     "world": "I44_Merderet_V2",
-    "name": "WW2: Merderet River V2 (I44)"
+    "name": "WW2: Merderet River V2 (I44)",
+    "mod": "JANFU",
+    "author": "Invasion 1944 - Macolik"
   },
   {
     "world": "I44_Merderet_V3",
-    "name": "WW2: Merderet River, France"
+    "name": "WW2: Merderet River, France",
+    "mod": "JANFU",
+    "author": "Invasion 1944 - Macolik & swurvin"
   },
   {
     "world": "SWU_Ardennes_1940",
-    "name": "WW2: Montherme, Ardennes 1940"
+    "name": "WW2: Montherme, Ardennes 1940",
+    "mod": "JANFU",
+    "author": "swurvin"
   },
   {
     "world": "SWU_Ardennes_1944_Winter",
-    "name": "WW2: Montherme, Ardennes 1944"
+    "name": "WW2: Montherme, Ardennes 1944",
+    "mod": "JANFU",
+    "author": "swurvin"
   },
   {
     "world": "MCN_Neaville",
-    "name": "WW2: Neaville (I44)"
+    "name": "WW2: Neaville (I44)",
+    "mod": "JANFU",
+    "author": "Invasion 1944 - McNools"
   },
   {
     "world": "I44_Omaha_V2",
-    "name": "WW2: Omaha (I44)"
+    "name": "WW2: Omaha (I44)",
+    "mod": "JANFU",
+    "author": "Invasion 1944 - Jojimbo, Macolik and Pac"
   },
   {
     "world": "Panovo",
-    "name": "WW2: Panovo, Ukraine 1944"
+    "name": "WW2: Panovo, Ukraine 1944",
+    "mod": "JANFU",
+    "author": "AWAR"
   },
   {
     "world": "SWU_Greece_Pella_Region",
-    "name": "WW2: Pella Region, Greece"
+    "name": "WW2: Pella Region, Greece",
+    "mod": "JANFU",
+    "author": "swurvin"
   },
   {
     "world": "Hyde_Sark",
-    "name": "WW2: Sark, Channel Islands"
+    "name": "WW2: Sark, Channel Islands",
+    "mod": "JANFU",
+    "author": "Hyde & DontShootMe!!"
   },
   {
     "world": "Staszow",
-    "name": "WW2: Staszow, Poland 1944"
+    "name": "WW2: Staszow, Poland 1944",
+    "mod": "JANFU",
+    "author": "AWAR"
   },
   {
     "world": "SWU_Germany_Streets_of_Berlin",
-    "name": "WW2: Streets of Berlin, Germany"
+    "name": "WW2: Streets of Berlin, Germany",
+    "mod": "JANFU",
+    "author": "DontShootMe & swurvin"
   },
   {
     "world": "iron_excelsior_Tobruk",
-    "name": "WW2: Tobruk, Libya"
+    "name": "WW2: Tobruk, Libya",
+    "mod": "JANFU",
+    "author": "iron_excelsior"
   },
   {
     "world": "SWU_Russia_Volkhov_Forest",
-    "name": "WW2: Volkhov Forest, Russia"
+    "name": "WW2: Volkhov Forest, Russia",
+    "mod": "JANFU",
+    "author": "swurvin"
   },
   {
     "world": "EAW_Village_1",
-    "name": "Yangtze Landing Zone"
+    "name": "Yangtze Landing Zone",
+    "mod": "EAW"
   },
   {
     "world": "zargabad",
-    "name": "Zargabad"
+    "name": "Zargabad",
+    "mod": "CUP",
+    "author": "Bohemia Interactive"
   },
   {
     "world": "shc_pervoe_maya_terrain",
-    "name": "Совхоз им. 1-го Мая (Sovkhoz im. 1-go Maya)"
+    "name": "Совхоз им. 1-го Мая (Sovkhoz im. 1-go Maya)",
+    "mod": "JANFU"
   }
 ]
