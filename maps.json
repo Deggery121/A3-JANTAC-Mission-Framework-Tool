@@ -7,7 +7,8 @@
   {
     "world": "swu_kokoda_map",
     "name": "[FOW] - Kokoda Trail",
-    "mod": "FOW"
+    "mod": "FOW",
+    "author": "swurvin"
   },
   {
     "world": "fow_map_tarawa",
@@ -23,17 +24,20 @@
   {
     "world": "andy1_andianfacilityb",
     "name": "Andian Facility B2",
-    "mod": "JANFU"
+    "mod": "JANFU",
+    "author": "little andy"
   },
   {
     "world": "tem_anizay",
     "name": "Anizay",
-    "mod": "JANFU"
+    "mod": "JANFU",
+    "author": "Temppa"
   },
   {
     "world": "bro_range",
     "name": "Appalachian Range",
-    "mod": "JANFU"
+    "mod": "JANFU",
+    "author": "Bromine"
   },
   {
     "world": "Beketov",
@@ -84,7 +88,8 @@
   {
     "world": "UMB_Colombia",
     "name": "Colombia",
-    "mod": "JANFU"
+    "mod": "JANFU",
+    "author": "Chaser"
   },
   {
     "world": "Desert_E",
@@ -121,7 +126,8 @@
   {
     "world": "65frMap",
     "name": "Gueb's Mountain",
-    "mod": "JANFU"
+    "mod": "JANFU",
+    "author": "GueB.Port by ANZACSAS Steve"
   },
   {
     "world": "abramia",
@@ -147,12 +153,14 @@
   {
     "world": "EAW_JungleSkirmish",
     "name": "Jungle Skirmish",
-    "mod": "EAW"
+    "mod": "EAW",
+    "author": "East Asia War"
   },
   {
     "world": "Khoramshahr",
     "name": "Khoramshahr",
-    "mod": "JANFU"
+    "mod": "JANFU",
+    "author": "EAGLE"
   },
   {
     "world": "VTF_Korsac",
@@ -169,7 +177,8 @@
   {
     "world": "tem_kujari",
     "name": "Kujari",
-    "mod": "JANFU"
+    "mod": "JANFU",
+    "author": "Temppa"
   },
   {
     "world": "kulima",
@@ -179,7 +188,8 @@
   {
     "world": "kunduz_valley",
     "name": "Kunduz River",
-    "mod": "JANFU"
+    "mod": "JANFU",
+    "author": "SSG"
   },
   {
     "world": "VTF_Lybor",
@@ -207,12 +217,14 @@
   {
     "world": "EAW_MountainPasses",
     "name": "Mountain Passes",
-    "mod": "EAW"
+    "mod": "EAW",
+    "author": "East Asia War"
   },
   {
     "world": "swu_public_rhode_map",
     "name": "Mutambara",
-    "mod": "JANFU"
+    "mod": "JANFU",
+    "author": "swurvin"
   },
   {
     "world": "EAW_Yuhuatai",
@@ -227,17 +239,20 @@
   {
     "world": "swu_public_novogorsk_map",
     "name": "Novogorsk",
-    "mod": "JANFU"
+    "mod": "JANFU",
+    "author": "swurvin"
   },
   {
     "world": "fox_pamai",
     "name": "Pamai",
-    "mod": "JANFU"
+    "mod": "JANFU",
+    "author": "Foxhound"
   },
   {
     "world": "porto",
     "name": "Porto",
-    "mod": "CUP"
+    "mod": "CUP",
+    "author": "Bohemia Interactive"
   },
   {
     "world": "fata",
@@ -259,7 +274,8 @@
   {
     "world": "wbg_limestone",
     "name": "Project America - Limestone FL USA",
-    "mod": "Core"
+    "mod": "Core",
+    "author": "Warbirdguy1"
   },
   {
     "world": "ProvingGrounds_PMC",
@@ -270,17 +286,20 @@
   {
     "world": "pulau",
     "name": "Pulau",
-    "mod": "JANFU"
+    "mod": "JANFU",
+    "author": "Temppa"
   },
   {
     "world": "intro",
     "name": "Rahmadi",
-    "mod": "CUP"
+    "mod": "CUP",
+    "author": "Bohemia Interactive"
   },
   {
     "world": "WL_Rosche",
     "name": "Rosche, Germany (2.0)",
-    "mod": "JANFU"
+    "mod": "JANFU",
+    "author": "UnitedOperations.net Team"
   },
   {
     "world": "sara",
@@ -297,7 +316,8 @@
   {
     "world": "oski_corran",
     "name": "Scottish Highlands",
-    "mod": "JANFU"
+    "mod": "JANFU",
+    "author": "Morriski"
   },
   {
     "world": "EAW_Map",
@@ -326,17 +346,20 @@
   {
     "world": "stubbhult",
     "name": "Stubbhult",
-    "mod": "JANFU"
+    "mod": "JANFU",
+    "author": "SSG - Enfisk"
   },
   {
     "world": "sugarlake",
     "name": "Sugar Lake",
-    "mod": "JANFU"
+    "mod": "JANFU",
+    "author": "Major Desync"
   },
   {
     "world": "tem_summa",
     "name": "Summa",
-    "mod": "JANFU"
+    "mod": "JANFU",
+    "author": "Temppa"
   },
   {
     "world": "tem_summawcup",
@@ -381,12 +404,14 @@
   {
     "world": "vt7",
     "name": "Virolahti",
-    "mod": "JANFU"
+    "mod": "JANFU",
+    "author": "Furean"
   },
   {
     "world": "vol_was",
     "name": "Volcanic Wasteland",
-    "mod": "JANFU"
+    "mod": "JANFU",
+    "author": "Saudus (vnor)"
   },
   {
     "world": "Vostok",
@@ -575,7 +600,8 @@
   {
     "world": "EAW_Village_1",
     "name": "Yangtze Landing Zone",
-    "mod": "EAW"
+    "mod": "EAW",
+    "author": "East Asia War"
   },
   {
     "world": "zargabad",
@@ -586,6 +612,7 @@
   {
     "world": "shc_pervoe_maya_terrain",
     "name": "Совхоз им. 1-го Мая (Sovkhoz im. 1-go Maya)",
-    "mod": "JANFU"
+    "mod": "JANFU",
+    "author": "[СЛОН]Shemich"
   }
 ]
