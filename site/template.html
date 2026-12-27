@@ -2546,7 +2546,7 @@ legend { font-family: var(--font-display); font-weight: 700; font-size: 17px; pa
     $("tsel-other").setAttribute("aria-pressed", String(other));
     $("f-other-row").hidden = !other;
     $("tsel-name").textContent = m ? m.name : other ? "Map not listed" : "Pick a map";
-    $("tsel-by").textContent = m && m.author ? "by " + m.author : "";
+    $("tsel-by").textContent = !m ? "" : m.author ? "by " + m.author : "Author unknown";
     const go = $("tsel-go"), ready = !!worldNow();
     go.setAttribute("aria-disabled", String(!ready)); go.tabIndex = ready ? 0 : -1;
     const key = m ? m.world : other ? "__other" : "";

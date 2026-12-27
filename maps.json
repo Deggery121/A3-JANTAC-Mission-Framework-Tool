@@ -2,7 +2,8 @@
   {
     "world": "fow_map_henderson",
     "name": "[FOW] - Henderson Airfield",
-    "mod": "FOW"
+    "mod": "FOW",
+    "author": "Faces of War"
   },
   {
     "world": "swu_kokoda_map",
@@ -13,7 +14,8 @@
   {
     "world": "fow_map_tarawa",
     "name": "[FOW] - Tarawa Betio",
-    "mod": "FOW"
+    "mod": "FOW",
+    "author": "Faces of War"
   },
   {
     "world": "Altis",
@@ -60,12 +62,14 @@
   {
     "world": "Caribou",
     "name": "Caribou Frontier",
-    "mod": "JANFU"
+    "mod": "JANFU",
+    "author": "Raunhofer"
   },
   {
     "world": "mbg_celle2",
     "name": "Celle 2",
-    "mod": "JANFU"
+    "mod": "JANFU",
+    "author": "Mondkalb"
   },
   {
     "world": "chernarus",
@@ -100,7 +104,8 @@
   {
     "world": "fallujah",
     "name": "Fallujah 2.0",
-    "mod": "JANFU"
+    "mod": "JANFU",
+    "author": "Shezan74, port by ANZACSAS Steven"
   },
   {
     "world": "Farabad",
@@ -117,7 +122,8 @@
   {
     "world": "VR",
     "name": "Frozen VR",
-    "mod": "JANFU"
+    "mod": "JANFU",
+    "author": "EO"
   },
   {
     "world": "kvc_terrain",
@@ -134,12 +140,14 @@
   {
     "world": "abramia",
     "name": "Isla Abramia v3.9",
-    "mod": "Abramia"
+    "mod": "Abramia",
+    "author": "IceBreakr"
   },
   {
     "world": "isladuala3",
     "name": "Isla Duala v3.9",
-    "mod": "JANFU"
+    "mod": "JANFU",
+    "author": "IceBreakr"
   },
   {
     "world": "IslaPera",
@@ -186,7 +194,8 @@
   {
     "world": "kulima",
     "name": "Kulima v2.2",
-    "mod": "JANFU"
+    "mod": "JANFU",
+    "author": "Acutres"
   },
   {
     "world": "kunduz_valley",
@@ -215,7 +224,8 @@
   {
     "world": "gsep_mosch",
     "name": "Moschnyi",
-    "mod": "JANFU"
+    "mod": "JANFU",
+    "author": "Jakerod"
   },
   {
     "world": "EAW_MountainPasses",
@@ -232,12 +242,14 @@
   {
     "world": "EAW_Yuhuatai",
     "name": "Nanking - Yuhuatai Hills",
-    "mod": "EAW"
+    "mod": "EAW",
+    "author": "East Asia War"
   },
   {
     "world": "EAW_Nomonhan",
     "name": "Nomonhan 1939",
-    "mod": "EAW"
+    "mod": "EAW",
+    "author": "East Asia War"
   },
   {
     "world": "swu_public_novogorsk_map",
@@ -260,7 +272,8 @@
   {
     "world": "fata",
     "name": "PR FATA",
-    "mod": "JANFU"
+    "mod": "JANFU",
+    "author": "Project Reality"
   },
   {
     "world": "VTF_Prilivsko",
@@ -367,12 +380,14 @@
   {
     "world": "tem_summawcup",
     "name": "Summa winter",
-    "mod": "JANFU"
+    "mod": "JANFU",
+    "author": "Temppa"
   },
   {
     "world": "EAW_Taierzhuang",
     "name": "Taierzhuang 1938",
-    "mod": "EAW"
+    "mod": "EAW",
+    "author": "East Asia War"
   },
   {
     "world": "takistan",
