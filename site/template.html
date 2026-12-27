@@ -2573,7 +2573,10 @@ legend { font-family: var(--font-display); font-weight: 700; font-size: 17px; pa
   function bindTerrain(pick) {
     const q = $("tsel-q"), list = $("tsel-list"), go = () => { if (worldNow()) location.hash = "#mission-folder"; };
     q.addEventListener("input", renderTerrainList);
-    q.addEventListener("keydown", (e) => {
+    // Keys work anywhere on the Terrain screen, also after a click in the list; not while typing a world name.
+    document.addEventListener("keydown", (e) => {
+      if ($("view-terrain").hidden || flow.mode === "update" || e.ctrlKey || e.altKey || e.metaKey || e.target === $("f-other")) return;
+      if (e.target.closest && e.target.closest("a, button") && !e.key.startsWith("Arrow")) return; // Enter still presses the focused button
       const hits = mapHits(), at = hits.findIndex((m) => m.world === mf.world), step = { ArrowDown: 1, ArrowUp: -1, PageDown: 10, PageUp: -10 }[e.key];
       if (step && hits.length) { e.preventDefault(); pick(hits[at < 0 ? 0 : Math.max(0, Math.min(hits.length - 1, at + step))].world); showPickedMap(); }
       else if (e.key === "Enter") { e.preventDefault(); if (at < 0 && hits.length) { pick(hits[0].world); showPickedMap(); } else if (at >= 0) go(); }
