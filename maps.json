@@ -105,12 +105,14 @@
   {
     "world": "Farabad",
     "name": "Farabad",
-    "mod": "JANFU"
+    "mod": "JANFU",
+    "author": "Global Ops Terrains"
   },
   {
     "world": "go_map_fjord",
     "name": "Fjord",
-    "mod": "JANFU"
+    "mod": "JANFU",
+    "author": "Global Ops Terrains"
   },
   {
     "world": "VR",
@@ -142,7 +144,8 @@
   {
     "world": "IslaPera",
     "name": "Isla Pera",
-    "mod": "JANFU"
+    "mod": "JANFU",
+    "author": "Global Ops Terrains"
   },
   {
     "world": "isle_fortuna",
